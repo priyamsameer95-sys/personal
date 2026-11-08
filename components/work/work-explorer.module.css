@@ -1,39 +1,45 @@
 .pageIntro, .explorer { max-width: 76rem; margin-inline: auto; min-width: 0; }
 .pageIntro { padding: clamp(2.75rem, 5vw, 5rem) 0 clamp(1.75rem, 3vw, 2.75rem); }
-.pageIntro h1 { margin: 0 0 1rem; color: var(--ink); font-size: clamp(2.75rem, 5.2vw, 4.75rem); font-weight: 500; letter-spacing: -.05em; line-height: 1.08; text-wrap: balance; }
+.pageIntro h1 { margin: 0 0 1rem; color: var(--ink); font-size: clamp(2.75rem, 5.2vw, 4.75rem); font-weight: 600; letter-spacing: -.05em; line-height: 1.08; text-wrap: balance; }
 .pageIntro > p { max-width: 48ch; margin: 0; color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.25rem); line-height: 1.65; text-wrap: pretty; }
 .companyNavigation { display: flex; flex-wrap: wrap; gap: var(--space-target) clamp(1.5rem, 4vw, 3rem); padding-bottom: 1.5rem; border-bottom: 1px solid var(--rule); scroll-margin-top: 2rem; }
-.companyNavigation a { display: inline-flex; align-items: center; gap: .65rem; min-height: var(--target-size); font-size: 1rem; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .35em; }
-.companyNavigation a:hover { text-decoration-color: var(--ink); }
+.companyNavigation a { display: inline-flex; align-items: center; gap: 1rem; min-height: var(--target-size); font-size: 1.0625rem; text-decoration: none; transition: transform var(--motion-fast) ease-out; }
+.companyNavigation a:hover .companyNavLabel { text-decoration: underline; text-underline-offset: .3em; }
+.companyNavigation a:active { transform: scale(.98); }
+.companyNavLabel { display: grid; gap: .5rem; }
+.companyCount { color: var(--muted); font-size: .875rem; line-height: 1.5; font-weight: 400; font-variant-numeric: tabular-nums; text-decoration: none; }
+.companyArrow { display: inline-flex; }
 .companySection { min-width: 0; padding-top: clamp(2rem, 4vw, 3.5rem); margin-bottom: clamp(3.5rem, 6vw, 6rem); scroll-margin-top: 2rem; }
 .companySection + .companySection { border-top: 1px solid var(--rule); }
 .companyHeader { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); align-items: center; gap: 1.5rem clamp(2rem, 4vw, 4rem); margin-bottom: 2rem; }
 .companyIdentity, .companyAccount { min-width: 0; }
 .companyLink { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; width: fit-content; max-width: 100%; color: var(--ink); text-decoration: none; }
 .companyLink > div { --brand-slot-width: 148px; --brand-slot-height: 88px; margin: 0; }
-.companyLink h2 { display: inline-flex; align-items: center; gap: .5rem; margin: 0; font-size: 1.25rem; font-weight: 500; letter-spacing: -.025em; line-height: 1.35; }
+.companyLink h2 { display: inline-flex; align-items: center; gap: .5rem; margin: 0; font-size: 1.25rem; font-weight: 600; letter-spacing: -.025em; line-height: 1.35; }
 .companyLink h2:focus-visible { outline: var(--focus-ring); outline-offset: 5px; }
 a.companyLink:hover h2 { text-decoration: underline; text-underline-offset: .25em; }
 .companyIdentity > p { margin: .5rem 0 0; color: var(--muted); font-size: 1rem; line-height: 1.6; font-variant-numeric: tabular-nums; }
-.companyAccount p { max-width: 56ch; margin: 0; font-size: 1rem; line-height: 1.75; text-wrap: pretty; }
+.companyAccount p { max-width: 56ch; margin: 0; font-size: 1.0625rem; font-weight: 400; line-height: 1.6; text-wrap: pretty; }
+.companyAccount .companyRemit { margin-top: 1rem; }
+.companyRemit > span { display: block; margin-bottom: .5rem; font-size: .875rem; line-height: 1.5; font-weight: 600; }
 .companyProjects { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2.25rem, 4vw, 3.5rem); }
 .projectTarget { position: relative; min-width: 0; scroll-margin-top: 2rem; }
 .projectLead { grid-column: 1 / -1; }
 .companySection:focus-visible, .projectTarget:focus-visible, .experienceBridge:focus-visible, .companyNavigation:focus-visible { outline: var(--focus-ring); outline-offset: 7px; }
 .anchorAlias { position: absolute; top: 0; left: 0; scroll-margin-top: 2rem; }
 .productStack { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
-.productStack > h3 { margin: 0 0 1.5rem; font-size: 1.35rem; line-height: 1.4; font-weight: 500; letter-spacing: -.02em; }
+.productStack > h3 { margin: 0 0 1.5rem; font-size: 1.35rem; line-height: 1.4; font-weight: 600; letter-spacing: -.02em; }
 .supportingGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); }
 .supportingCard { display: block; min-width: 0; color: var(--ink); text-decoration: none; }
 .supportingImage { position: relative; aspect-ratio: 16 / 10; background: var(--paper-soft); border: 1px solid var(--rule); border-radius: .25rem; overflow: hidden; }
 .supportingImage img { position: absolute; inset: 1rem; display: block; width: calc(100% - 2rem); height: calc(100% - 2rem); object-fit: contain; }
-.supportingCard h4 { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; margin: 1rem 0 .4rem; font-size: 1.25rem; font-weight: 500; line-height: 1.4; letter-spacing: -.02em; }
+.supportingCard h4 { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 1rem 0 .5rem; font-size: 1.25rem; font-weight: 600; line-height: 1.4; letter-spacing: -.02em; }
 .supportingCard:hover h4 { text-decoration: underline; text-underline-offset: .25em; }
-.supportingCard p { max-width: 48ch; margin: 0; font-size: 1rem; line-height: 1.7; }
+.supportingCard p { max-width: 48ch; margin: 0; font-size: 1.0625rem; font-weight: 400; line-height: 1.6; }
 .supportingCard > span { display: block; margin-top: .65rem; font-size: .9375rem; line-height: 1.6; color: var(--muted); }
 .experienceBridge { position: relative; border-top: 1px solid var(--rule); padding-top: 2rem; scroll-margin-top: 2rem; }
-.experienceBridge h2 { margin: 0 0 .75rem; font-size: 1.5rem; font-weight: 500; line-height: 1.35; letter-spacing: -.025em; }
-.experienceBridge > p { max-width: 66ch; font-size: 1rem; line-height: 1.7; color: var(--muted); }
+.experienceBridge h2 { margin: 0 0 1rem; font-size: 1.5rem; font-weight: 600; line-height: 1.35; letter-spacing: -.025em; }
+.experienceBridge > p { max-width: 66ch; font-size: 1.0625rem; font-weight: 400; line-height: 1.6; color: var(--muted); }
 .experienceBridge > p a { color: var(--ink); text-underline-offset: .25em; }
 @media (max-width: 960px) {
   .companyHeader { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1.5rem; }
@@ -47,9 +53,10 @@ a.companyLink:hover h2 { text-decoration: underline; text-underline-offset: .25e
   .companyIdentity > p { margin-top: .25rem; }
   .companyNavigation { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; padding-bottom: 1rem; }
   .companyNavigation a { gap: .35rem; }
-  .companyNavigation a > span { display: none; }
+  .companyNavigation a > .companyArrow { display: none; }
   .productStack { margin-top: 2.5rem; }
   .supportingCard > span { font-size: 1rem; }
 }
 @media (max-width: 520px) { .supportingGrid { grid-template-columns: minmax(0, 1fr); gap: 2rem; } }
+@media (prefers-reduced-motion: reduce) { .companyNavigation a { transition: none; } .companyNavigation a:active { transform: none; } }
 @media print { .companyNavigation { display: none; } .companyProjects { display: block; } .projectTarget { margin-bottom: 2rem; } }

@@ -86,7 +86,10 @@ export default function WorkExplorer({ groups }: { groups: WorkExplorerGroup[] }
   return <div className={styles.explorer}>
     <WorkFragmentNavigation fragments={fragments} />
     <nav id="company-index" className={styles.companyNavigation} aria-label="Work by company" tabIndex={-1}>
-      {selectedCompanyIds.map(id => <a key={id} href={`#${id}`}>{companyAccounts[id].name}<span aria-hidden="true"><Icon name="arrow-down" /></span></a>)}
+      {selectedCompanyIds.filter(id => selected.some(study => study.companyId === id)).map(id => {
+        const count = selected.filter(study => study.companyId === id).length;
+        return <a key={id} href={`#${id}`}><span className={styles.companyNavLabel}>{companyAccounts[id].name}<span className={styles.companyCount}>{count} {count === 1 ? 'project' : 'projects'}</span></span><span className={styles.companyArrow} aria-hidden="true"><Icon name="arrow-down" /></span></a>;
+      })}
     </nav>
     {selectedCompanyIds.map(id => {
       const account = companyAccounts[id];
@@ -98,7 +101,7 @@ export default function WorkExplorer({ groups }: { groups: WorkExplorerGroup[] }
             {account.website ? <a className={styles.companyLink} href={account.website} target="_blank" rel="noopener noreferrer" aria-label={`${account.name} (opens in a new tab)`} data-analytics="outbound_clicked" data-analytics-target="company_website"><BrandMarks companyId={id} /><h2 id={`${id}-work-title`} tabIndex={-1}>{account.name}<Icon name="arrow-up-right" /></h2></a> : <div className={styles.companyLink}><BrandMarks companyId={id} /><h2 id={`${id}-work-title`} tabIndex={-1}>{account.name}</h2></div>}
             <p>{account.period}</p>
           </div>
-          <div className={styles.companyAccount}><p>{account.about}</p></div>
+          <div className={styles.companyAccount}><p>{account.about}</p><p className={styles.companyRemit}><span>My role</span>{account.remit}</p></div>
         </header>
         <div className={styles.companyProjects}>{companyStudies.map((study, index) => {
           const layout = study.media[0]?.category === 'diagram' ? 'diagram' : 'lead';

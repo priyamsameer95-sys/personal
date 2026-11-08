@@ -21,8 +21,8 @@
 .groupHeading h2 { margin: 0; max-width: 25ch; font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 500; line-height: 1.2; letter-spacing: -.035em; }
 .groupHeading p { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.6; }
 .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; min-width: 0; }
-.project { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--rule); background: var(--paper); transition: border-color 180ms ease-out, box-shadow 180ms ease-out; scroll-margin-top: 2rem; }
-.project:focus-within { border-color: var(--ink); box-shadow: 5px 5px 0 var(--project-colour); }
+.project { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--rule); background: var(--paper); transition: border-color 180ms ease-out; scroll-margin-top: 2rem; }
+.project:focus-within { border-color: var(--ink); }
 .projectHeader { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1.2rem 1.5rem; font-size: 1rem; line-height: 1.5; border-bottom: 1px solid var(--rule); }
 .projectNumber { color: var(--muted); font-variant-numeric: tabular-nums; }
 .projectBody { flex: 1; min-width: 0; }
@@ -35,20 +35,21 @@
 .thumbnails figcaption { display: none; }
 .account { min-width: 0; padding: 1.5rem; }
 .account h3 { margin: 0 0 1rem; font-size: clamp(1.75rem, 2.4vw, 2.3rem); font-weight: 500; line-height: 1.15; letter-spacing: -.04em; overflow-wrap: anywhere; }
-.summary { margin: 0 0 1.25rem; font-size: 1.125rem; line-height: 1.6; max-width: 60ch; }
+.summary { margin: 0 0 1.25rem; font-size: 1.0625rem; font-weight: 400; line-height: 1.6; max-width: 60ch; }
 .stack { display: flex; flex-wrap: wrap; gap: .35rem .65rem; padding: 0; margin: 0 0 1.5rem; list-style: none; }
 .stack li { padding: .15rem 0; font-size: .9375rem; line-height: 1.5; color: var(--muted); }
 .stack li + li::before { content: ' / '; margin-right: .5rem; color: var(--muted); }
 .decisions { display: grid; gap: 1.25rem; margin-bottom: 1.5rem; }
-.decisions h4, .toolContracts h4 { margin: 0 0 .35rem; font-weight: 500; font-size: 1rem; line-height: 1.5; }
+.decisions h4, .toolContracts h4 { margin: 0 0 .5rem; font-weight: 600; font-size: 1rem; line-height: 1.5; }
 .decisions p { margin: 0; font-size: 1rem; line-height: 1.65; }
 .logic { margin: 0 0 1.25rem; border-left: 3px solid var(--project-colour); background: var(--paper-soft); padding: .85rem 1rem; min-width: 0; }
 .logic dt { margin-bottom: .5rem; color: var(--muted); font-size: .9375rem; line-height: 1.5; }
 .logic dd { margin: 0; min-width: 0; }
 .logic code { display: block; white-space: normal; overflow-wrap: anywhere; font-size: 1rem; line-height: 1.65; }
 .logic dd p { margin: .6rem 0 0; font-size: .9375rem; line-height: 1.6; color: var(--muted); }
-.status { margin: 1rem 0 0; font-size: .9375rem; line-height: 1.6; color: var(--muted); }
-.try { margin-top: 1.25rem; }
+.status { margin: 0 0 1.5rem; font-size: .9375rem; line-height: 1.6; color: var(--muted); }
+.status > span { display: block; margin-bottom: .4rem; font-size: .8125rem; font-weight: 600; color: var(--ink); }
+.try { margin: 0 0 1.5rem; }
 .toolContracts { margin: 0 0 1.25rem; }
 .toolContracts ul { display: flex; flex-wrap: wrap; gap: .4rem .6rem; padding: 0; margin: .6rem 0 0; list-style: none; }
 .toolContracts code { display: block; font-size: .8125rem; padding: .25rem .4rem; border: 1px solid var(--rule); overflow-wrap: anywhere; }
@@ -70,7 +71,7 @@
 .supporting p { color: var(--muted); line-height: 1.6; }
 .supporting ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; list-style: none; padding: 0; margin: 1.5rem 0 0; }
 .supporting li > span { display: block; color: var(--muted); font-size: 1rem; line-height: 1.6; }
-@media (hover: hover) { .project:hover { border-color: var(--ink); box-shadow: 5px 5px 0 var(--project-colour); } }
+@media (hover: hover) { .project:hover { border-color: var(--ink); } }
 @media (max-width: 1000px) { .featured .projectBody { grid-template-columns: minmax(0, 1fr); } .featured .visuals { border-right: 0; border-bottom: 1px solid var(--rule); } .featured .visuals > figure { max-width: 50rem; margin-inline: auto; } .featured .decisions { grid-template-columns: repeat(3, minmax(0, 1fr)); } .groupHeading { grid-template-columns: 2rem minmax(0, 1fr); } .groupHeading p { grid-column: 2; max-width: 55ch; } }
 @media (max-width: 700px) { .intro { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-block: 2.5rem 1.5rem; } .intro h1 { font-size: clamp(2.75rem, 12vw, 4rem); } .intro > div > p { font-size: 1rem; } .profile { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; } .index { gap: .25rem 1.25rem; } .group { padding-block: 2.5rem; } .groupHeading { gap: .5rem .6rem; margin-bottom: 1.5rem; grid-template-columns: 1.8rem minmax(0, 1fr); } .projects { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; } .projectHeader { padding: 1rem; } .account, .sources { padding: 1.25rem; } .visuals, .featured .visuals { padding: .5rem; } .featured .decisions, .featured .sources ul, .supporting ul { grid-template-columns: minmax(0, 1fr); } .visuals figcaption, .stack li, .logic dd p, .logic dt, .status, .sources li > span, .sources .sourceFile, .sources > p { font-size: 1rem; } .thumbnails { gap: .4rem; } .toolContracts code { font-size: .875rem; } }
 @media (prefers-reduced-motion: reduce) { .project, .visuals figure > button img, .sources a svg { transition: none; } .sources a:hover svg { transform: none; } }
@@ -88,6 +89,6 @@
 
 .thumbnails > div > span { display: block; padding: .45rem .1rem 0; font-size: .875rem; line-height: 1.5; }
 @media(max-width:700px) { .thumbnails > div > span { font-size: 1rem; } }
-.projectHeader h3 { margin: .55rem 0 0; font-size: clamp(1.75rem,2.4vw,2.3rem); font-weight: 500; line-height: 1.15; letter-spacing: -.04em; overflow-wrap: anywhere; }
+.projectHeader h3 { margin: .55rem 0 0; font-size: clamp(1.75rem,2.4vw,2.3rem); font-weight: 600; line-height: 1.15; letter-spacing: -.03em; overflow-wrap: anywhere; }
 .projectHeader > div { min-width: 0; }
 .thumbnails figure > button > span { display: none; }

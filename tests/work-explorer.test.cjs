@@ -96,7 +96,13 @@ test('Work presents eight open accounts grouped CashKaro, Absolute and UrbanKhet
   for (const study of registry.caseStudies.filter(study => selected.includes(study.slug))) {
     const ownership = previewModule.selectedProjectOwnership[study.slug];
     assert.match(ownership, /\bI (?:owned|proposed|worked|built|shaped|connected|moved)/, `${study.slug}: personal contribution`);
-    assert.ok(html.includes(escaped(ownership)), study.slug);
+    const previewHtml = renderToStaticMarkup(createElement(preview, { study: prepared().flatMap(group => group.studies).find(item => item.slug === study.slug) }));
+    const account = previewHtml.match(/<dl class="projectDetails">([\s\S]*?)<\/dl>/)?.[1];
+    assert.ok(account, `${study.slug}: contribution and evidence are visibly structured`);
+    assert.match(account, /<dt>My contribution<\/dt>/);
+    assert.match(account, /<dt>Evidence<\/dt>/);
+    const visibleAccount = [...account.matchAll(/<dd><p[^>]*>(.*?)<\/p><\/dd>/g)].map(match => match[1]).join(' ');
+    assert.equal(visibleAccount, escaped(ownership), `${study.slug}: every original contribution and qualification is retained`);
     assert.ok(ownership.split(/\s+/).length <= 40, `${study.slug}: concise ownership and qualification`);
     assert.ok(previewModule.projectThemes[study.slug], `${study.slug}: useful project category`);
     assert.ok(previewModule.projectDecisions[study.slug], `${study.slug}: consequential choice`);
@@ -255,6 +261,16 @@ test('work types and nearby qualifications distinguish delivered flow, scripted 
 
 test('company context and named external product links remove the ambiguous Company website action', () => {
   const html = render();
+  const navigation = html.match(/<nav[^>]+aria-label="Work by company"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+  for (const [id, count] of [['cashkaro', 4], ['absolute', 3], ['urbankhet', 1]]) {
+    assert.match(navigation, new RegExp(`href="#${id}"[^>]*>[\\s\\S]*?${count} ${count === 1 ? 'project' : 'projects'}<`));
+    const section = companySection(html, id);
+    assert.ok(section.indexOf('My role') > section.indexOf('companyHeader'));
+    assert.ok(section.indexOf('My role') < section.indexOf('id="preview-'), `${id}: responsibility is introduced before the individual projects`);
+  }
+  const missingCollege = prepared().map(group => ({ ...group, studies: group.studies.filter(study => study.slug !== selected[0]) }));
+  const reducedHtml = renderToStaticMarkup(createElement(explorer.default, { groups: missingCollege }));
+  assert.match(reducedHtml.match(/<nav[^>]+aria-label="Work by company"[^>]*>([\s\S]*?)<\/nav>/)?.[1], /href="#cashkaro"[^>]*>[\s\S]*?3 projects</, 'navigation counts only projects that are actually present');
   assert.doesNotMatch(html, /Company website|Company-reported|Company milestone|Shopping network|Sources ·|Reviewed 14 October/);
   for (const [id, href] of [['cashkaro', 'https://cashkaro.com/'], ['absolute', 'https://www.absolute.bio/']]) {
     const section = companySection(html, id);

@@ -8,23 +8,28 @@
   color: var(--ink);
 }
 .projectHeading, .evidence, .story, .account { min-width: 0; }
-.brand { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-target) 1rem; margin-bottom: .65rem; }
+.brand { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-target) 1rem; margin-bottom: .5rem; }
 .brand > div { margin: 0; }
 .brand > p { margin: 0; color: var(--muted); font-size: .9375rem; line-height: 1.6; }
-.projectHeading h3 { max-width: 24ch; margin: 0; font-size: clamp(1.75rem, 2.8vw, 2.75rem); font-weight: 500; line-height: 1.15; letter-spacing: -.04em; text-wrap: balance; overflow-wrap: break-word; }
+.projectHeading h3 { max-width: 24ch; margin: 0; font-size: clamp(1.75rem, 2.8vw, 2.75rem); font-weight: 600; line-height: 1.2; letter-spacing: -.04em; text-wrap: balance; overflow-wrap: break-word; }
 .projectHeading h3:focus-visible { outline: var(--focus-ring); outline-offset: 5px; }
 .evidence { padding: 1rem; background: var(--paper-soft); border-radius: .25rem; }
 .evidence figure { margin: 0; }
 /* Intrinsic image dimensions must never enlarge a fixed preview frame. */
 .evidence figure > button { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; padding: 0; border: 0; background: transparent; }
 .evidence figure > button > img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; min-height: 0; object-fit: contain; object-position: center; }
-.evidence figcaption, .companion figcaption { margin-top: .85rem; font-size: .9375rem; line-height: 1.6; }
-.story { padding-top: 1.25rem; }
+.evidence figcaption, .companion figcaption { margin-top: 1rem; font-size: .9375rem; line-height: 1.6; }
+.story { padding-top: 1.5rem; }
 .account { display: flex; flex-direction: column; }
-.decision { max-width: 36ch; margin: 0 0 .8rem; font-size: clamp(1.125rem, 1.5vw, 1.3rem); line-height: 1.5; font-weight: 500; text-wrap: pretty; }
-.summary { max-width: 55ch; margin: 0; font-size: 1rem; line-height: 1.75; text-wrap: pretty; }
-.actions { display: flex; flex-wrap: wrap; gap: var(--space-target) 1.5rem; margin-top: 1.1rem; }
-.actions a { min-height: var(--target-size); font-size: 1rem; }
+.decision { max-width: 36ch; margin: 0 0 1.5rem; font-size: clamp(1.125rem, 1.5vw, 1.3rem); line-height: 1.5; font-weight: 600; text-wrap: pretty; }
+.projectDetails { display: grid; gap: 1rem; margin: 0; }
+.projectDetails dt { margin-bottom: .5rem; font-size: .875rem; font-weight: 600; line-height: 1.5; }
+.projectDetails dd { margin: 0; }
+.summary, .evidenceNote { max-width: 55ch; margin: 0; font-size: 1.0625rem; font-weight: 400; line-height: 1.6; text-wrap: pretty; }
+.evidenceNote { color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-target) 1.5rem; margin-top: 1.5rem; }
+.actions a { min-height: var(--target-size); font-size: 1.0625rem; transition: transform var(--motion-fast) ease-out; }
+.actions a:active { transform: scale(.98); }
 .actions a > span[aria-hidden] { display: inline-flex; transition: transform var(--motion-fast) ease-out; }
 .actions a:hover > span[aria-hidden], .actions a:focus-visible > span[aria-hidden] { transform: translate(2px, -2px); }
 .lead, .diagram { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); grid-template-rows: auto 1fr; grid-template-areas: 'heading evidence' 'story evidence'; align-items: start; gap: 0 clamp(2rem, 4vw, 4rem); }
@@ -55,13 +60,14 @@
   .projectHeading h3 { font-size: clamp(1.75rem, 6vw, 2.3rem); }
   .brand > p, .evidence figcaption, .companion figcaption { font-size: 1rem; }
   .evidence { padding: .75rem; }
-  .story { padding-top: 1.25rem; }
+  .story { padding-top: 1.5rem; }
   .portraitLead .evidence { width: min(100%, 17rem); margin-inline: auto; }
   .portraitLead .story { padding-bottom: 1.75rem; }
   .companion { width: min(100%, 24rem); margin-inline: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .actions a > span[aria-hidden] { transition: none; }
+  .actions a, .actions a > span[aria-hidden] { transition: none; }
+  .actions a:active { transform: none; }
   .actions a:hover > span[aria-hidden], .actions a:focus-visible > span[aria-hidden] { transform: none; }
 }
 @media print { .preview { break-inside: avoid; } .lead, .diagram { display: block; } }

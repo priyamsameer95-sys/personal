@@ -23,6 +23,17 @@ export const selectedProjectOwnership: Readonly<Record<string, string>> = {
  'urbankhet-farm-to-fork':'I moved from terrace farming to a produce service, building the storefront alongside sourcing, subscriptions and delivery. Historical storefront and campaign material show the customer promise and operating model.',
 };
 
+// Keep the original ownership text intact while separating the contribution
+// from the evidence qualification at its first sentence boundary.
+const projectAccount = (slug: string) => {
+  const text = selectedProjectOwnership[slug];
+  if (!text) return null;
+  const boundary = text.indexOf('. ');
+  return boundary < 0 ? { contribution: text, evidence: '' } : {
+    contribution: text.slice(0, boundary + 1), evidence: text.slice(boundary + 2),
+  };
+};
+
 export const projectThemes: Readonly<Record<string, string>> = {
  'cashkaro-college-money-education-loans': 'Education lending',
  'cashkaro-eduloans-policy-workflow': 'AI & review',
@@ -57,6 +68,7 @@ export default function WorkPreview({ study, priority = false, reveal = false, s
   const portrait = layout === 'lead' && media?.kind === 'video' && media.frame === 'portrait';
   const title = getCaseDisplayTitle(study);
   const product = productLinks[study.slug];
+  const account = projectAccount(study.slug);
   const status = study.companyId === 'absolute' && study.workType === 'delivered'
     ? 'Historical product delivery'
     : workTypeLabels[study.workType];
@@ -76,7 +88,10 @@ export default function WorkPreview({ study, priority = false, reveal = false, s
     <div className={styles.story}>
       <div className={styles.account}>
         {projectDecisions[study.slug] && <p className={styles.decision}>{projectDecisions[study.slug]}</p>}
-        <p className={styles.summary}>{selectedProjectOwnership[study.slug] || study.summary}</p>
+        {account ? <dl className={styles.projectDetails}>
+          <div><dt>My contribution</dt><dd><p className={styles.summary}>{account.contribution}</p></dd></div>
+          {account.evidence && <div><dt>Evidence</dt><dd><p className={styles.evidenceNote}>{account.evidence}</p></dd></div>}
+        </dl> : <p className={styles.summary}>{study.summary}</p>}
         <div className={styles.actions}>
           <Link href={`/product/${study.slug}`} className="ink-link">Full case study <span aria-hidden="true"><Icon name="arrow-up-right" /></span><span className="sr-only">: {title}</span></Link>
           {product && <a href={product.href} className="ink-link" target="_blank" rel="noopener noreferrer" data-analytics="outbound_clicked" data-analytics-target="live_product">{product.label}<span aria-hidden="true"><Icon name="arrow-up-right" /></span><span className="sr-only"> (opens in a new tab)</span></a>}

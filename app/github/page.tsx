@@ -50,12 +50,12 @@ export default async function GithubProjectsPage() {
               <div className={styles.account}>
                 <p className={styles.summary}>{story?.summary || project.repositories[0].description}</p>
                 {story && <>
+                  <p className={styles.status}><span>Build status</span>{story.status}</p>
+                  {story.demoPath && <div className={styles.try}><DemoLauncher title={title} path={story.demoPath} /></div>}
                   <ul className={styles.stack} aria-label={`${title} tools and technologies`}>{story.stack.map(tool => <li key={tool}>{tool}</li>)}</ul>
                   <div className={styles.decisions}>{story.decisions.map(decision => <div key={decision.title}><h4>{decision.title}</h4><p>{decision.text}</p></div>)}</div>
                   <dl className={styles.logic}><dt>{story.mechanism.label}</dt><dd><code>{story.mechanism.expression}</code><p>{story.mechanism.note}</p></dd></dl>
                   {story.tools && <div className={styles.toolContracts}><h4>The nine MCP tools</h4><ul>{story.tools.map(tool => <li key={tool}><code>{tool}</code></li>)}</ul></div>}
-                  <p className={styles.status}>{story.status}</p>
-                  {story.demoPath && <div className={styles.try}><DemoLauncher title={title} path={story.demoPath} /></div>}
                 </>}
                 {project.repositories.some(repository => repository.archived) && <p className={styles.status}>Includes a repository marked archived on GitHub.</p>}
               </div>
