@@ -1,4 +1,5 @@
 import { caseStudies, companies } from '@/content/work/case-studies';
+import pageCovers from '@/content/page-covers.json';
 import coverMedia from '@/content/social-covers.json';
 import { getCaseDisplayTitle } from './work-presentation';
 
@@ -10,20 +11,22 @@ export interface SocialCover {
   context: string;
   label: string;
   asset: string | null;
-  style: 'page' | 'project' | 'text';
+  style: 'page' | 'project' | 'text' | 'capture';
 }
 
-const mainPages: Record<string, string> = {
-  home: 'Agriculture, AI & fintech', work: 'Selected work', experience: 'Experience',
-  art: 'Paintings', github: 'GitHub projects', writing: 'Writing',
-};
 const companyNames: Record<string, string> = { cashkaro: 'CashKaro', absolute: 'Absolute', urbankhet: 'UrbanKhet', credflow: 'CredFlow' };
 
 // Only exact, published destinations can render an image. URL input never
 // becomes a file path or an outbound request.
 export function resolveSocialCover(path: readonly string[]): SocialCover | null {
-  if (path.length === 2 && path[1] === SOCIAL_COVER_VERSION && Object.hasOwn(mainPages, path[0])) {
-    return { title: mainPages[path[0]], context: 'Priyam Sameer', label: 'Original website page', asset: `/social/page-captures/${path[0]}.png`, style: 'page' };
+  if (path.length === 2) {
+    const [key, file] = path;
+    if (key === 'writing' && file === SOCIAL_COVER_VERSION) {
+      return { title: 'Writing', context: 'Priyam Sameer', label: 'Original website page', asset: '/social/page-captures/writing.png', style: 'capture' };
+    }
+    // Preserve old shared links while new shares use a fresh preview URL.
+    if (![SOCIAL_COVER_VERSION, 'cover-v2.png'].includes(file) || !Object.hasOwn(pageCovers, key)) return null;
+    return { ...pageCovers[key as keyof typeof pageCovers], context: 'Priyam Sameer', style: 'page' };
   }
   if (path.length !== 3 || path[0] !== 'product' || path[2] !== SOCIAL_COVER_VERSION) return null;
   const study = caseStudies.find(item => item.slug === path[1] && item.status !== 'draft');

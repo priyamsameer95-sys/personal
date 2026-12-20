@@ -9,7 +9,10 @@
 }
 .projectHeading, .evidence, .story, .account { min-width: 0; }
 .brand { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-target) 1rem; margin-bottom: .5rem; }
-.brand > div { margin: 0; }
+.brand > a { display: inline-flex; align-items: center; min-height: var(--target-size); gap: .25rem; }
+.brand > div, .brand a > div { --brand-slot-width: 7rem; --brand-slot-height: 3.25rem; margin: 0; }
+.brand > div { --brand-slot-width: 4rem; --brand-slot-height: 4rem; }
+.brand > a svg { width: 1rem; height: 1rem; }
 .brand > p { margin: 0; color: var(--muted); font-size: .9375rem; line-height: 1.6; }
 .projectHeading h3 { max-width: 24ch; margin: 0; font-size: clamp(1.75rem, 2.8vw, 2.75rem); font-weight: 600; line-height: 1.2; letter-spacing: -.04em; text-wrap: balance; overflow-wrap: break-word; }
 .projectHeading h3:focus-visible { outline: var(--focus-ring); outline-offset: 5px; }

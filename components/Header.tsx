@@ -10,7 +10,7 @@ import styles from './site-chrome.module.css';
 
 const navItems = [
   { label: 'Home', path: '/' }, { label: 'Work', path: '/product' },
-  { label: 'Experience', path: '/cv' }, { label: 'GitHub projects', path: '/github' },
+  { label: 'Experience', path: '/cv' }, { label: 'Experiments', path: '/github' },
   { label: 'Art', path: '/art' },
 ];
 

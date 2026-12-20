@@ -1,8 +1,8 @@
 {
   "eduloans": {
     "title": "EduLoans",
-    "kicker": "Lending workspace · three related prototypes",
-    "summary": "How can a reviewer explain why one lender matches a student and another doesn’t? I built a case view that puts lender rules beside the evidence for each match.",
+    "kicker": "How would I explain why one lender matched a student and another didn’t?",
+    "summary": "I put the lender’s rules beside the evidence for each match so a reviewer could check the result.",
     "stack": [
       "MCP SDK",
       "JSON Schema",
@@ -78,8 +78,8 @@
   },
   "theya-audio": {
     "title": "THEYA.Audio",
-    "kicker": "Voice, retrieval & generation",
-    "summary": "I built a two-speaker audio studio to turn a document into a conversation. Each line carries its own speaker, pronunciation and pause.",
+    "kicker": "Could I turn a document into a conversation between two people?",
+    "summary": "I built a two-voice studio so I could adjust a pronunciation or pause on a single line of dialogue.",
     "stack": [
       "FastAPI",
       "Pydantic",
@@ -90,7 +90,7 @@
     "decisions": [
       {
         "title": "Retrieval",
-        "text": "The retrieval step ranks passages with BM25 and TF-IDF. The dialogue model writes the exchange, then Kokoro or Edge synthesises the voices. The grounding checks are heuristics."
+        "text": "I used BM25 and TF-IDF to rank passages for the dialogue model. Kokoro or Edge voices each turn. The checks for whether the dialogue follows the source are approximate."
       }
     ],
     "mechanism": {
@@ -98,12 +98,12 @@
       "expression": "document → retrieval / dialogue → speaker turns → TTS → streamed audio",
       "note": "Optional provider integrations exist in source; no inference quality or latency benchmark is claimed."
     },
-    "status": "The screen shows sample dialogue. Models and audio services are offline in this preview.",
+    "status": "Sample dialogue only · no audio playback",
     "images": [
       {
         "src": "/github/screens/theya-audio.webp",
         "alt": "THEYA original two-voice RAG Studio interface",
-        "caption": "Original studio interface · synthetic input; services disabled.",
+        "caption": "Two speakers in the original studio. The model and voice services are offline.",
         "width": 1280,
         "height": 720
       }
@@ -121,8 +121,8 @@
   },
   "voice-screening": {
     "title": "Conversational screening",
-    "kicker": "Telephony & structured extraction",
-    "summary": "I connected a campaign’s questions to a voice interview, then used Gemini to extract structured answers from the transcript.",
+    "kicker": "Could I find an answer without replaying an entire interview?",
+    "summary": "I used the original interview questions to organise the transcript. After the call, Gemini extracts the answers.",
     "stack": [
       "Twilio",
       "ElevenLabs",
@@ -164,8 +164,8 @@
   },
   "rocket-card": {
     "title": "Rocket Card Finder",
-    "kicker": "Fintech comparison & recommendation",
-    "summary": "I put spending categories ahead of the card list so someone comparing offers can see how fees affect their savings.",
+    "kicker": "Would a card still save me money after the annual fee?",
+    "summary": "I started with spending habits so someone comparing cards could judge each offer against what they actually buy.",
     "stack": [
       "React",
       "TypeScript",
@@ -203,8 +203,8 @@
   },
   "equity-simulator": {
     "title": "EquitySim",
-    "kicker": "Exit economics",
-    "summary": "Change the exit price and see what a common shareholder gets after investors take their preference.",
+    "kicker": "If I own 1% of a company, do I get 1% of the sale price?",
+    "summary": "I built a calculator that pays investors their preference first. Change the sale price to see what’s left for common shareholders.",
     "stack": [
       "JavaScript",
       "Chart.js",
@@ -235,8 +235,8 @@
   },
   "json-atlas": {
     "title": "JSON Atlas",
-    "kicker": "Structural code generation",
-    "summary": "Paste a JSON object once. Compare the TypeScript interfaces, Python dataclasses and Go structs it generates.",
+    "kicker": "Could I write one example and get code in three languages?",
+    "summary": "I built JSON Atlas to infer the structure once. Paste an example, then switch between TypeScript interfaces, Python dataclasses and Go structs.",
     "stack": [
       "Recursive inference",
       "Type registry",
@@ -267,8 +267,8 @@
   },
   "regex-matcher": {
     "title": "Magic Text Matcher",
-    "kicker": "Visual debugging",
-    "summary": "Try a pattern on sample text. Edit the expression or its flags and see exactly which words match.",
+    "kicker": "Can I see which words a pattern catches as I type?",
+    "summary": "I put the expression and its matches on one screen. Change a single character or flag and watch the highlights move.",
     "stack": [
       "ECMAScript RegExp",
       "Capture groups",
@@ -299,8 +299,8 @@
   },
   "csv-streamer": {
     "title": "StreamCSV",
-    "kicker": "Browser data pipeline",
-    "summary": "Convert a CSV file to JSON. Start with 250 sample rows or choose a file from your device.",
+    "kicker": "Could I turn a spreadsheet into JSON without uploading it anywhere?",
+    "summary": "I kept the whole conversion in your browser. Try it with 250 sample rows or choose a CSV from your device.",
     "stack": [
       "File.stream()",
       "TextDecoderStream",
@@ -331,8 +331,8 @@
   },
   "colour-palette": {
     "title": "Colour Palette",
-    "kicker": "Procedural exploration",
-    "summary": "Generate five colours at a time, then select a swatch to copy its hex code.",
+    "kicker": "What if I let chance pick my next five colours?",
+    "summary": "I wanted to see colours together that I’d never think to pair. Pick a swatch to copy its hex code.",
     "stack": [
       "Random hex generation",
       "Clipboard fallback",
@@ -347,7 +347,7 @@
     "mechanism": {
       "label": "Per-swatch generation",
       "expression": "floor(random × 16,777,215) → hexadecimal → pad to six digits",
-      "note": "Each colour is drawn independently at random."
+      "note": "Space generates five new colours. Each draw is independent."
     },
     "status": "Generate a palette by button or Space. Choose a swatch to copy.",
     "images": [
@@ -363,8 +363,8 @@
   },
   "tv-surf": {
     "title": "TV Surf",
-    "kicker": "Channel-based discovery",
-    "summary": "Change channels with the buttons or arrow keys. Each switch picks a clip and a starting point, as if you’d tuned in mid-show.",
+    "kicker": "Why do I like stumbling into a show halfway through?",
+    "summary": "I made a remote that picks a clip and a random starting point. Change channels and come back to the first one. See where you land this time.",
     "stack": [
       "JavaScript",
       "Keyboard navigation"
@@ -380,7 +380,7 @@
       "expression": "channel ± 1 → wrap → random video + start offset → tune",
       "note": "The isolated preview demonstrates channel controls only. Third-party video playback is disabled; inspect the source for the original embed integration."
     },
-    "status": "Controls preview only, with external playback disabled. The source shows how the original player loads video.",
+    "status": "Channel controls only, with external playback disabled.",
     "images": [
       {
         "src": "/github/screens/tv-surf.webp",
@@ -394,8 +394,8 @@
   },
   "scrambl": {
     "title": "Scrambl",
-    "kicker": "Reproducible daily play",
-    "summary": "Unscramble each word in ten seconds. Share the challenge with a friend playing on the same date.",
+    "kicker": "Could a friend and I play the same puzzle without sharing a code?",
+    "summary": "I used the date as our game code. We each get the same 18 words and ten seconds to unscramble each one.",
     "stack": [
       "Mulberry32 PRNG",
       "Fisher–Yates shuffle",
@@ -410,7 +410,7 @@
     "mechanism": {
       "label": "Daily puzzle construction",
       "expression": "YYYYMMDD → seeded PRNG → shuffled 18-word sequence → 10s rounds",
-      "note": "The date on your device sets the same sequence of 18 words for the day."
+      "note": "Use the keyboard or tap the letters. The puzzle changes with the date on your device."
     },
     "status": "Working browser game · keyboard and on-screen letter controls.",
     "images": [
@@ -426,8 +426,8 @@
   },
   "portfolio": {
     "title": "This portfolio",
-    "kicker": "Publishing & discovery",
-    "summary": "I built this site to keep each case study, its original screens and the code behind it connected.",
+    "kicker": "How do I show one experiment when the code lives in three places?",
+    "summary": "I gave EduLoans one entry here and kept a separate link for the screens, the matching engine and the MCP server.",
     "stack": [
       "Next.js",
       "React",
@@ -437,7 +437,7 @@
     "decisions": [
       {
         "title": "GitHub discovery",
-        "text": "A public GitHub feed picks up new repositories. I group related builds into one project, keeping a separate link to each version."
+        "text": "The GitHub feed adds new public repositories automatically. I decide which ones tell the same story."
       }
     ],
     "mechanism": {
@@ -445,12 +445,12 @@
       "expression": "authored registry + public repositories → grouped pages → accessible media",
       "note": "Public GitHub data only. Private repositories and backend credentials are excluded from this showcase."
     },
-    "status": "Live website. This screenshot shows an earlier local build.",
+    "status": "Earlier version of this site",
     "images": [
       {
         "src": "/github/screens/portfolio.webp",
         "alt": "Priyam Sameer original portfolio landing page with painting and agriculture AI fintech headline",
-        "caption": "Current portfolio interface · original painting.",
+        "caption": "One of my paintings on the homepage of an earlier local build.",
         "width": 1280,
         "height": 720
       }

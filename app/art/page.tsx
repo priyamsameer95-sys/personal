@@ -20,7 +20,7 @@ interface ContentItem {
   media: Array<{ blob_url: string; kind: string; alt_text: string | null; width: number | null; height: number | null }>;
 }
 
-const description = 'Paintings by Priyam Sameer in oil, acrylic and charcoal. Explore six works, their details and the artist’s original notes.';
+const description = 'Six paintings by Priyam Sameer in oil, acrylic and charcoal. Look closely at the gold in Public Compass or the movement in Tumult, with a note from me beside each work.';
 
 export const metadata: Metadata = pageMetadata({ path: '/art', title: 'Paintings in oil, acrylic & charcoal', description });
 
@@ -59,7 +59,7 @@ export default async function ArtGalleryPage() {
       <main id="main-content" className={styles.page}>
         <header className={styles.intro}>
           <h1>Paintings.</h1>
-          <p>I paint in oil, acrylic and charcoal.</p>
+          <p>I work in oil, acrylic and charcoal. In <em>Public Compass</em>, follow the patches of gold. What do they connect?</p>
         </header>
         <ArtGallery collections={artCollections} works={artworks} />
         <section id="artist-note" tabIndex={-1} className={styles.artistNote} aria-labelledby="artist-note-title">
@@ -75,6 +75,10 @@ export default async function ArtGalleryPage() {
             </div>
           </div>
         </section>
+        <aside className={styles.palette}>
+          <p>I made a little tool to find colour combinations I might never pick on my own. It chooses five colours at random.</p>
+          <Link href="/github#project-colour-palette" className={styles.contact}>Try Colour Palette <Icon name="arrow-right" /></Link>
+        </aside>
         {items.length > 0 && <section className={styles.additional} aria-labelledby="additional-art-title">
           <h2 id="additional-art-title">More from the studio</h2>
           <div className={styles.additionalGrid}>

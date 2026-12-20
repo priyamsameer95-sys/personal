@@ -7,7 +7,7 @@ import WorkExplorer, { prepareWorkGroups } from '@/components/work/WorkExplorer'
 import explorerStyles from '@/components/work/work-explorer.module.css';
 import { breadcrumbs, pageMetadata, serializeJsonLd } from '@/lib/seo';
 
-export const metadata: Metadata = pageMetadata({ path: '/product', title: 'Product work at CashKaro, Absolute & UrbanKhet', description: 'Eight product decisions from Priyam Sameer’s work at CashKaro, Absolute and UrbanKhet, from education loans to commodity trading and crop diagnosis.' });
+export const metadata: Metadata = pageMetadata({ path: '/product', title: 'Selected work and the questions behind it', description: 'How I found UrbanKhet’s first customers, helped farmers capture leaf photos offline and built a prototype that asks for help when a lender’s rules are incomplete.' });
 
 export const revalidate = 0;
 

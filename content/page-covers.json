@@ -1,0 +1,27 @@
+{
+  "home": {
+    "title": "I like figuring things out.",
+    "label": "Sometimes that takes a conversation. Sometimes a prototype. Once, an entire company.",
+    "asset": "/art/priyam/tumult-preview.webp"
+  },
+  "work": {
+    "title": "Selected work",
+    "label": "Did people want a terrace garden or just the vegetables?",
+    "asset": "/work/urbankhet/linkedin/sorted-packs-proposition.jpg"
+  },
+  "github": {
+    "title": "Things I built out of curiosity.",
+    "label": "Could a friend and I play the same puzzle without sharing a code?",
+    "asset": "/github/screens/scrambl.webp"
+  },
+  "art": {
+    "title": "Paintings.",
+    "label": "In Public Compass, follow the patches of gold. What do they connect?",
+    "asset": "/art/priyam/public-compass-preview.webp"
+  },
+  "experience": {
+    "title": "Experience.",
+    "label": "I founded UrbanKhet, built tools for farmers and traders at Absolute, launched KuberX at CredFlow and now lead lending at CashKaro.",
+    "asset": null
+  }
+}

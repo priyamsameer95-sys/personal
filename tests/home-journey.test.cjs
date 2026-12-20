@@ -72,8 +72,7 @@ const nodes = markupTree(html);
 const content = node => html.slice(node.start, node.end);
 const textContent = node => content(node).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 const study = slug => registry.caseStudies.find(item => item.slug === slug);
-const source = (slug, id) => study(slug).media.find(media => media.id === id).src;
-const image = src => nodes.find(node => node.tag === 'img' && node.attributes.src === src);
+const mediaFor = (slug, id) => study(slug).media.find(media => media.id === id);
 const project = slug => {
   const action = nodes.find(node => node.tag === 'a' && node.attributes.href === `/product/${slug}` && ancestor(node, 'article'));
   assert.ok(action, `${slug}: its essential story and optional case action are on Home`);
@@ -83,16 +82,16 @@ const descendant = (node, parent) => {
   for (let current = node.parent; current; current = current.parent) if (current === parent) return true;
   return false;
 };
-const delivered = ['cashkaro-college-money-education-loans', 'absolute-silkroute-marketplace', 'absolute-crop-health-ai'];
+const delivered = ['urbankhet-farm-to-fork', 'absolute-crop-health-ai', 'absolute-silkroute-marketplace'];
 const exploration = ['cashkaro-eduloans-policy-workflow', 'cashkaro-lending-mcp-feedback'];
 
-test('the opening establishes agriculture, AI and fintech without a repeated biography or project cards', () => {
+test('the opening introduces curiosity and hands-on work without a repeated biography or project cards', () => {
   const heading = nodes.find(node => node.tag === 'h1');
-  assert.match(textContent(heading), /Agriculture\.\s*AI\.\s*Fintech\./);
-  assert.doesNotMatch(textContent(heading), /fresh produce|lending products/);
+  assert.equal(textContent(heading), 'I like figuring things out.');
   const introduction = ancestor(heading, 'section');
   assert.match(textContent(introduction), /Product GM at CashKaro Founder of UrbanKhet Bengaluru/);
-  assert.match(textContent(introduction), /See three decisions below/);
+  assert.match(textContent(introduction), /conversation.*prototype.*entire company/);
+  assert.match(textContent(introduction), /Three problems I’ve worked on/);
   assert.doesNotMatch(textContent(introduction), /I’m|General Manager|I founded|I build/);
   assert.ok(textContent(introduction).split(/\s+/).length < 70, 'The first read stays concise');
   assert.doesNotMatch(textContent(introduction), /Priyam Sameer|Product leader|\bps\./);
@@ -137,12 +136,14 @@ test('the compact CV footer does not repeat its already complete contact record'
   assert.match(normal, /mailto:Priyam.Sameer.95@gmail.com/);
 });
 
-test('three handpicked decisions have direct links, concrete answers and original evidence', () => {
+test('three questions lead to concrete answers, direct case links and visible evidence', () => {
   const projects = delivered.map(project);
-  const assets = ['college-money-abroad-readiness', 'workflow-diagram', 'crop-delivery-boundary'];
-  const answers = [/admission letter.*income documents.*visa/, /\$100M in trade value.*nine months/, /capture a leaf.*diagnosis.*sync/];
-  let previous = 0;
+  const assets = ['urbankhet-storefront-excerpt', 'crop-delivery-boundary', 'workflow-diagram'];
+  const answers = [/growers.*first 44 customers.*to their doors/, /photo offline.*Diagnosis.*reconnected/, /terms they negotiated.*payment and shipment.*\$100M in trade value.*nine months/];
+  const selected = nodes.find(n => n.attributes.id === 'selected-work');
+  let previous = selected.start;
   for (const [i, article] of projects.entries()) {
+    assert.ok(descendant(article, selected));
     assert.ok(article.start >= previous);
     previous = article.end;
     assert.equal(article.attributes.tabindex, '-1');
@@ -151,22 +152,57 @@ test('three handpicked decisions have direct links, concrete answers and origina
     assert.match(textContent(heading), /\?$/);
     assert.match(textContent(article), answers[i]);
     assert.equal(nodes.filter(n => n.tag === 'a' && descendant(n, article)).length, 1);
-    const asset = image(source(delivered[i], assets[i]));
-    assert.ok(asset && descendant(asset, article) && asset.start > heading.end);
-    assert.equal(ancestor(asset, 'button').attributes['aria-haspopup'], 'dialog');
+    const media = mediaFor(delivered[i], assets[i]);
+    const asset = nodes.find(n => n.attributes.src === media.src && descendant(n, article));
+    assert.ok(asset && asset.start > heading.end);
     assert.ok(existsSync(path.join(root, 'public', asset.attributes.src)));
-    assert.ok(Number(asset.attributes.width) && Number(asset.attributes.height));
     for (let n = asset; n; n = n.parent) {
       assert.ok(!['details','dialog'].includes(n.tag) && n.attributes['aria-hidden'] !== 'true' && !Object.hasOwn(n.attributes, 'hidden'));
     }
-    if (i > 0) assert.match(content(article), /<ol class="steps".*Open full diagram/);
+    if (i === 0) {
+      assert.equal(asset.tag, 'source');
+      assert.equal(asset.attributes.type, 'video/mp4');
+      const video = ancestor(asset, 'video');
+      assert.ok(video && descendant(video, article));
+      assert.ok(Object.hasOwn(video.attributes, 'controls'));
+      assert.ok(Object.hasOwn(video.attributes, 'playsinline'));
+      assert.ok(!Object.hasOwn(video.attributes, 'autoplay'));
+      assert.equal(video.attributes.preload, 'none');
+      assert.equal(video.attributes.poster, media.poster);
+      assert.ok(existsSync(path.join(root, 'public', video.attributes.poster)));
+      assert.equal(video.attributes['aria-label'], media.title);
+      const caption = nodes.find(n => n.tag === 'figcaption' && n.attributes.id === video.attributes['aria-describedby']);
+      assert.ok(caption && descendant(caption, article));
+      assert.match(textContent(caption), /original storefront.*0:20/);
+    } else {
+      assert.equal(asset.tag, 'img');
+      assert.equal(ancestor(asset, 'button').attributes['aria-haspopup'], 'dialog');
+      assert.ok(Number(asset.attributes.width) && Number(asset.attributes.height));
+      assert.match(content(article), /<ol class="steps".*Open full diagram/);
+      assert.match(textContent(article), /reconstruct/i);
+    }
   }
+  assert.match(textContent(projects[1]), /chat feature was a proposal/);
   for (const slug of exploration) assert.ok(!html.includes('/product/' + slug));
-  for (const id of ['home-lending','home-agriculture','home-founder']) assert.ok(nodes.find(n => n.attributes.id === id && n.attributes.tabindex === '-1'));
-  const founder = nodes.find(n => n.attributes.id === 'home-founder');
-  assert.match(content(founder), /first 44 customers.*href="\/product\/urbankhet-farm-to-fork"/);
-  assert.ok(html.indexOf('All eight projects') > founder.end);
-  assert.match(html, /href="\/github"[^>]*>GitHub projects/);
+  for (const id of ['home-founder', 'home-agriculture', 'home-trade']) {
+    assert.ok(nodes.some(n => n.attributes.id === id && n.attributes.tabindex === '-1'), id);
+  }
+});
+
+test('Scrambl and further work follow the three stories, with a direct route to College.money', () => {
+  const experiment = nodes.find(n => n.tag === 'a' && n.attributes.href === '/github#project-scrambl');
+  assert.ok(experiment && experiment.start > projectsEnd());
+  assert.match(textContent(experiment), /Try Scrambl/);
+  assert.match(textContent(ancestor(experiment, 'aside')), /word game.*date/);
+  const more = nodes.find(n => n.tag === 'nav' && n.attributes['aria-label'] === 'More from the portfolio');
+  assert.ok(more && more.start > experiment.end);
+  const lending = nodes.find(n => n.attributes.id === 'home-lending');
+  assert.ok(lending && lending.start > projectsEnd(), 'The original lending bookmark stays available after the featured work');
+  if (lending.tag === 'a') assert.equal(lending.attributes.href, '/product/cashkaro-college-money-education-loans');
+  else assert.equal(lending.attributes.tabindex, '-1', 'Keyboard focus follows the lending bookmark');
+  for (const href of ['/product', '/cv', '/github', '/product/cashkaro-college-money-education-loans']) {
+    assert.ok(nodes.some(n => n.tag === 'a' && n.attributes.href === href && descendant(n, more)), href);
+  }
 });
 
 test('the hero shows a full original painting and the shared footer offers direct email and copying', () => {
@@ -179,7 +215,7 @@ test('the hero shows a full original painting and the shared footer offers direc
   const introduction = ancestor(nodes.find(node => node.tag === 'h1'), 'section');
   assert.ok(descendant(painting, introduction), 'The painting is part of the introduction rather than another work card');
   assert.ok(ancestor(painting, 'figure'), 'The full painting keeps its visible caption');
-  assert.match(html, /Original painting/);
+  assert.match(textContent(ancestor(painting, 'figure')), /Tumult One of my paintings/);
   const footer = nodes.find(node => node.tag === 'footer');
   assert.ok(footer && footer.start > projectsEnd(), 'The contact invitation follows the work and experience');
   assert.match(content(footer), /mailto:Priyam.Sameer.95@gmail.com/);

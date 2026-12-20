@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import Icon from '@/components/Icon';
 import styles from './demo.module.css';
 
-export default function DemoLauncher({ title, path }: { title: string; path: string }) {
+export default function DemoLauncher({ title, path, label }: { title: string; path: string; label?: string }) {
   const [open, setOpen] = useState(false);
   const modal = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -31,7 +31,7 @@ export default function DemoLauncher({ title, path }: { title: string; path: str
   const slug = safePath.split('/')[2];
   const analyticsId = /^[a-z0-9][a-z0-9-]{0,89}$/.test(slug) ? `demo:${slug}` : undefined;
   return <>
-    <button type="button" ref={trigger} className={styles.launch} aria-haspopup="dialog" aria-expanded={open} aria-controls={`${id}-demo`} data-analytics={open ? undefined : 'demo_started'} data-analytics-target="github" data-analytics-id={analyticsId} onClick={() => setOpen(true)}>Try {title}<Icon name="arrow-up-right" /></button>
+    <button type="button" ref={trigger} className={styles.launch} aria-haspopup="dialog" aria-expanded={open} aria-controls={`${id}-demo`} data-analytics={open ? undefined : 'demo_started'} data-analytics-target="github" data-analytics-id={analyticsId} onClick={() => setOpen(true)}>{label ?? `Try ${title}`}<Icon name="arrow-up-right" /></button>
     <dialog ref={modal} id={`${id}-demo`} className={styles.dialog} aria-labelledby={`${id}-title`} onClose={() => { setOpen(false); trigger.current?.focus({ preventScroll: true }); }}>
       {open && <div className={styles.layout}>
         <header className={styles.header}><div><h2 id={`${id}-title`}>{title}</h2><p>Runs locally in your browser</p></div><button ref={close} type="button" onClick={() => modal.current?.close()}>Close<Icon name="close" /></button></header>

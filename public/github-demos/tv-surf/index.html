@@ -8,12 +8,13 @@
     <title>TV Surf</title>
     <style>
         * { box-sizing: border-box; }
+        html, body { height: 100%; }
         body { margin: 0; background: #111; color: white; font-family: 'Courier New', monospace; }
-        #tv-screen { min-height: 100svh; padding: clamp(1rem, 4vw, 3rem); display: grid; justify-items: center; grid-template-rows: 1fr auto; text-align: center; }
+        #tv-screen { min-height: 100%; padding: 1rem; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; grid-template-rows: 1fr auto; text-align: center; }
         #player-container { align-self: center; }
-        #osd { font-size: clamp(1.25rem, 4vw, 2rem); font-weight: bold; color: #9cfdb2; }
-        #channel { font-size: clamp(2.5rem, 12vw, 7rem); margin: .25em 0; }
-        .hint { font-size: 1rem; line-height: 1.5; }
+        #osd { font-size: 1.25rem; font-weight: bold; color: #9cfdb2; }
+        #channel { font-size: clamp(2.25rem, 11vw, 4rem); margin: .2em 0; }
+        .hint { font-size: 1rem; line-height: 1.4; margin: .75rem auto; max-width: 34ch; }
         .buttons { display: flex; gap: .75rem; justify-content: center; }
         button { background: #9cfdb2; color: #111; font: bold 1.2rem 'Courier New', monospace; border: none; cursor: pointer; min-height: 48px; padding: .75rem 1.5rem; }
         button:focus-visible { outline: 3px solid white; outline-offset: 4px; }

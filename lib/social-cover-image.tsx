@@ -23,7 +23,33 @@ async function localImage(path: string): Promise<string> {
 export async function renderSocialCover(cover: SocialCover): Promise<ImageResponse> {
   const src = cover.asset ? await localImage(cover.asset) : null;
   const headers = { 'Cache-Control': 'public, max-age=3600, s-maxage=86400', 'X-Content-Type-Options': 'nosniff' };
-  if (cover.style === 'page' && src) {
+  if (cover.style === 'page') {
+    const wide = cover.asset?.startsWith('/github/');
+    const portrait = cover.asset?.includes('tumult');
+    const lines = portrait ? cover.label.split(/(?<=\.) /) : [cover.label];
+    return new ImageResponse(
+      <div style={{ display: 'flex', width: '100%', height: '100%', padding: 10, backgroundImage: 'linear-gradient(115deg, #f59dc6 0%, #f59dc6 28%, #ff7628 28%, #ff7628 78%, #2657ef 78%, #2657ef 100%)' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', width: '100%', height: '100%', padding: '36px 54px 42px', background: '#faf7f0', color: '#171717' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid #d5d0c6', paddingBottom: 22 }}>
+            <span style={{ fontSize: 30, fontWeight: 700, letterSpacing: -1 }}>{cover.context}</span>
+            <span style={{ fontSize: 23, color: '#625e56' }}>priyamsameer.com</span>
+          </div>
+          <div style={{ display: 'flex', flexGrow: 1, alignItems: 'center', justifyContent: 'space-between', paddingTop: 26 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', width: wide ? 505 : src ? 595 : 900 }}>
+              <div style={{ display: 'flex', fontSize: wide ? 72 : 94, lineHeight: 1.04, fontWeight: 700, letterSpacing: -4 }}>{cover.title}</div>
+              <div style={{ display: 'flex', flexDirection: 'column', marginTop: 32, fontSize: 30, lineHeight: 1.42, color: '#56534e' }}>
+                {lines.map(line => <span key={line}>{line}</span>)}
+              </div>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {src && <img src={src} alt="" width={wide ? 528 : portrait ? 310 : 395} height={wide ? 297 : cover.asset?.includes('public-compass') ? 347 : 395} style={{ objectFit: 'contain', boxShadow: '8px 8px #c5e875' }} />}
+          </div>
+        </div>
+      </div>,
+      { ...SOCIAL_COVER_SIZE, headers },
+    );
+  }
+  if (cover.style === 'capture' && src) {
     return new ImageResponse(
       <div style={{ display: 'flex', width: '100%', height: '100%', background: '#faf7f0' }}>
         {/* These are captures of the actual destination, not a second design. */}

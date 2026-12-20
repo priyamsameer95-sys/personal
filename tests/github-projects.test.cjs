@@ -405,21 +405,30 @@ test('all seven opaque demo frames send only the Escape close contract to their 
   assert.equal(checked, 7);
 });
 
-test('shortcuts open two real tools and link to one lending project before long content begins', async () => {
+test('Experiments leads with hands-on questions and labels samples separately from runnable tools', async () => {
   const { load } = fixture(async () => { throw Error('offline'); });
   const html = renderToStaticMarkup(await load('app/github/page.tsx').default());
   const shortcuts = html.slice(0, html.indexOf('<section'));
-  assert.match(shortcuts, /Try EquitySim/);
-  assert.match(shortcuts, /Try JSON Atlas/);
-  assert.match(shortcuts, /href="#project-eduloans">Inspect EduLoans/);
-  const tools = html.slice(html.indexOf('id="tools-experiments"'), html.indexOf('id="controls-heading"'));
-  assert.equal((tools.match(/data-analytics="demo_started"/g) || []).length, 6);
-  assert.doesNotMatch(tools, /tv-surf/);
-  assert.match(html, /TV Surf channel controls, no video playback/);
-  const previews = html.slice(html.indexOf('id="source-previews"'));
-  assert.doesNotMatch(previews, /data-analytics="demo_started"/);
-  assert.match(previews, /href="\/product\/cashkaro-eduloans-policy-workflow"/);
-  assert.match(previews, /href="\/product\/cashkaro-lending-mcp-feedback"/);
+  assert.match(shortcuts, /<h1>Things I built out of curiosity\.<\/h1>/);
+  assert.match(shortcuts, /Play Scrambl/);
+  assert.match(shortcuts, /Pick five colours/);
+  const items = new Map([...html.matchAll(/data-github-project="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)].map(([, id, content]) => [id, content]));
+  assert.deepEqual([...items.keys()].slice(0, 5), ['tv-surf', 'scrambl', 'theya-audio', 'colour-palette', 'json-atlas']);
+  const editorial = load('lib/github-editorial.ts').githubEditorial;
+  for (const [id, content] of items) {
+    const entry = editorial[id];
+    assert.match(entry.kicker, /\?$/);
+    assert.ok(content.includes(entry.kicker), id);
+    assert.ok(content.indexOf(entry.kicker) < content.search(/<(?:img|iframe)\b/), id);
+    const launchers = content.match(/data-analytics="demo_started"/g) || [];
+    assert.equal(launchers.length, entry.demoPath && id !== 'tv-surf' ? 1 : 0, id);
+  }
+  assert.match(items.get('tv-surf'), /TV Surf channel controls, no video playback/);
+  assert.match(items.get('theya-audio'), /Sample dialogue only · no audio playback/);
+  assert.match(items.get('colour-palette'), /href="\/art"/);
+  assert.match(items.get('eduloans'), /href="\/product\/cashkaro-eduloans-policy-workflow"/);
+  assert.match(items.get('eduloans'), /href="\/product\/cashkaro-lending-mcp-feedback"/);
+  for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(`id="${id}"`), id);
 });
 
 test('new public code has stable links without publishing remote descriptions as product copy', async () => {

@@ -72,10 +72,22 @@ test('social previews cover exactly six main destinations and all 25 published c
   assert.equal(titles.size, 31, 'A distinct destination must not silently reuse the generic personal cover');
 });
 
+test('new shares reflect the personal site and existing preview links remain valid', () => {
+  const { resolveSocialCover } = fixture().load('lib/social-covers.ts');
+  for (const [key, source] of Object.entries(require('../content/page-covers.json'))) {
+    const cover = resolveSocialCover([key, 'cover-v2.png']);
+    assert.equal(cover.title, source.title);
+    assert.equal(cover.asset, source.asset);
+    assert.equal(resolveSocialCover([key, 'cover-v1.png']).title, cover.title);
+  }
+  assert.equal(resolveSocialCover(['home', 'cover-v2.png']).title, 'I like figuring things out.');
+  assert.match(resolveSocialCover(['home', 'cover-v2.png']).asset, /tumult/);
+});
+
 test('unknown, draft, retired, alias, version-mismatched and arbitrary file paths never resolve to a cover', () => {
   const { resolveSocialCover } = fixture().load('lib/social-covers.ts');
   const invalid = [
-    [], ['home'], ['home', 'cover-v2.png'], ['constructor', 'cover-v1.png'], ['__proto__', 'cover-v1.png'],
+    [], ['home'], ['home', 'cover-v3.png'], ['constructor', 'cover-v1.png'], ['__proto__', 'cover-v1.png'],
     ['product', 'missing', 'cover-v1.png'], ['product', 'moneylion-wow-strategy', 'cover-v1.png'],
     ['product', 'independent-moneylion-wow-strategy', 'cover-v1.png'],
     ['product', '../.env', 'cover-v1.png'], ['product', '%2e%2e%2f.env', 'cover-v1.png'],
@@ -219,7 +231,7 @@ async function regionPixels(bytes, region) {
   };
 }
 
-test('main-page captures contain visible destination content rather than an empty cream rectangle', async () => {
+test('main-page covers contain visible destination content rather than an empty cream rectangle', async () => {
   // The central panel excludes the outer page frame, so a border alone cannot
   // make a dropped image appear valid. Every supplied capture has real content.
   const center = { left: 120, top: 180, width: 960, height: 320 };

@@ -1,9 +1,11 @@
 import { readFileSync, readdirSync } from 'node:fs';
 
 const coverMedia = JSON.parse(readFileSync(new URL('./content/social-covers.json', import.meta.url), 'utf8'));
+const pageCovers = JSON.parse(readFileSync(new URL('./content/page-covers.json', import.meta.url), 'utf8'));
 const selectedCoverFiles = new Set([
+  ...Object.values(pageCovers).flatMap(page => page.asset ? [`public${page.asset}`] : []),
   ...Object.values(coverMedia).flatMap(media => media.src ? [`public${media.rasterSrc || media.src}`] : []),
-  ...['home', 'work', 'experience', 'art', 'github', 'writing'].map(key => `public/social/page-captures/${key}.png`),
+  'public/social/page-captures/writing.png',
 ]);
 function publicFiles(directory, prefix = 'public') {
   return readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
@@ -20,10 +22,7 @@ const nextConfig = {
   },
   // Only the selected originals are needed in the social-image function.
   outputFileTracingIncludes: {
-    '/social/**': [
-      './public/social/page-captures/*.png',
-      ...Object.values(coverMedia).flatMap(media => media.src ? [`./public${media.rasterSrc || media.src}`] : []),
-    ],
+    '/social/**': Array.from(selectedCoverFiles, path => `./${path}`),
   },
   // PDF.js resolves its worker and native support relative to the package.
   serverExternalPackages: ['pdf-parse', 'pdfjs-dist', '@napi-rs/canvas'],

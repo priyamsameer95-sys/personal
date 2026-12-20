@@ -138,6 +138,10 @@ test('the Experience document preserves the full chronology, 25 proof links and 
   assert.match(visible, /Lenders made the credit decisions/);
   assert.match(visible, /programme reported \$100M in gross merchandise value over nine months/);
   assert.match(visible, /first 44 customers/);
+  assert.match(visible, /35 field workers/);
+  assert.match(visible, /How I work/);
+  assert.match(visible, /MoEngage/);
+  assert.match(visible, /mandi prices/);
   const published = registry.caseStudies.filter(study => study.status !== 'draft');
   assert.equal(published.length, 25);
   for (const study of published) assert.equal(occurrences(html, `href="/product/${study.slug}"`), 1, `One on-site proof destination: ${study.slug}`);
@@ -321,6 +325,10 @@ test('six paintings retain original source notes while edited public notes and d
   assert.doesNotMatch(html, />Detail<\/figcaption>/);
   assert.match(html, /href="\/product"[^>]*>View product work/);
   assert.match(html, /Talk about a painting/);
+  const palette = 'href="/github#project-colour-palette"';
+  assert.equal(occurrences(html, palette), 1, 'One link to the colour tool');
+  assert.ok(html.indexOf(palette) > html.lastIndexOf('</article>'), 'All paintings come before the palette experiment');
+  assert.match(html, /five colours at random/);
   assert.doesNotMatch(html, /ANNA|anna-cover|From the portfolio cover|Not for Sale/);
 });
 

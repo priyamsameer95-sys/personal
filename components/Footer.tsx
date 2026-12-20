@@ -7,7 +7,7 @@ export default function Footer({ compact = false }: { compact?: boolean } = {}) 
   if (compact) return <footer id="global-footer" className={`${styles.compactFooter} no-print`}><p>© {new Date().getFullYear()} Priyam Sameer</p></footer>;
   return <footer id="global-footer" className={`${styles.footer} no-print`}>
     <div>
-      <p className={styles.footerLabel}>Have something in mind?</p>
+      <p className={styles.footerLabel}>What are you working on?</p>
       <h2>Let’s talk.</h2>
       <EmailContact linkClassName={styles.email}>Priyam.Sameer.95@gmail.com <span aria-hidden="true"><Icon name="arrow-up-right" /></span></EmailContact>
     </div>

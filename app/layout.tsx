@@ -18,22 +18,24 @@ const geistMono = localFont({
   display: "swap",
 });
 
+const description = "I founded UrbanKhet, built tools for farmers and traders, and now lead lending products at CashKaro. Here are the questions behind my work, experiments and paintings.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
-  title: { default: "Priyam Sameer — Product Leader & Former Founder", template: "%s — Priyam Sameer" },
-  description: "Priyam Sameer’s product work across lending, agricultural technology and marketplaces. Explore the products, decisions, evidence and career behind the work.",
+  title: { default: "Priyam Sameer — I like figuring things out.", template: "%s — Priyam Sameer" },
+  description,
   openGraph: {
-    title: "Priyam Sameer — Product Leader & Former Founder",
-    description: "Lending products, agricultural technology and a farm-to-customer business. Explore product decisions, system design and the original evidence.",
+    title: "Priyam Sameer — I like figuring things out.",
+    description,
     type: "website",
     locale: "en_IN",
     siteName: 'Priyam Sameer',
-    images: [{ url: absoluteUrl('/opengraph-image'), width: 1200, height: 630, alt: 'Priyam Sameer — product leadership' }],
+    images: [{ url: absoluteUrl('/opengraph-image'), width: 1200, height: 630, alt: 'Priyam Sameer — I like figuring things out.' }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Priyam Sameer — Product Leader & Former Founder",
-    description: "Product work and experience across lending, agricultural technology and marketplaces.",
+    title: "Priyam Sameer — I like figuring things out.",
+    description,
     images: [absoluteUrl('/twitter-image')],
   },
   authors: [{ name: 'Priyam Sameer', url: absoluteUrl('/') }],

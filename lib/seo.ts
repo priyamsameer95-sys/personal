@@ -26,7 +26,7 @@ function defaultSocialImage(path: string): string {
     product: 'work', cv: 'experience', art: 'art', github: 'github', blog: 'writing',
   };
   const key = Object.prototype.hasOwnProperty.call(sections, segments[0]) ? sections[segments[0]] : 'home';
-  return `/social/${key}/cover-v1.png`;
+  return `/social/${key}/${key === 'writing' ? 'cover-v1.png' : 'cover-v2.png'}`;
 }
 
 export function pageMetadata({ path, title, description, image, noIndex = false }: {

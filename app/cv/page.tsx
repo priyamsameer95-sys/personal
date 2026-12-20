@@ -15,7 +15,7 @@ import content from './content.json';
 import styles from './cv.module.css';
 import { pageMetadata, profileStructuredData, serializeJsonLd } from '@/lib/seo';
 
-const description = 'Priyam Sameer’s CV, from founding UrbanKhet to leading lending at CashKaro. See dates, promotions and projects at CashKaro, CredFlow and Absolute.';
+const description = 'Priyam Sameer’s CV. I founded UrbanKhet, built tools for farmers and traders at Absolute, launched KuberX at CredFlow and now lead lending at CashKaro.';
 export const metadata: Metadata = pageMetadata({ path: '/cv', title: 'Product leadership experience & CV', description });
 
 function Section({ id, title, children, nested = false }: { id: string; title: string; children: ReactNode; nested?: boolean }) {
@@ -158,7 +158,7 @@ export default function ExperiencePage() {
             <ExternalLink href={certification.credentialUrl}>View credential<span className="sr-only"> for {certification.title}</span></ExternalLink>
           </li>)}</ul>
         </Section>
-        <Section id="skills" title="Core capabilities">
+        <Section id="skills" title="How I work">
           <dl className={styles.skills}>{content.skills.map(skill => <div key={skill.area}>
             <dt>{skill.area}</dt><dd>{skill.description}</dd>
           </div>)}</dl>

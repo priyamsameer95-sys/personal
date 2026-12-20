@@ -1,8 +1,10 @@
-.hero, .selected, .founder, .next { max-width: 76rem; margin-inline: auto; }
+.hero, .selected, .experiment, .next { max-width: 76rem; margin-inline: auto; }
 .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .8fr); grid-template-rows: 1fr auto; align-items: center; column-gap: clamp(2rem, 8vw, 8rem); row-gap: 2rem; min-height: calc(100svh - 7.25rem - var(--page-gutter)); padding: clamp(2rem, 5vw, 5rem) 0 2rem; }
 .introduction { min-width: 0; }
-.hero h1 { margin: 0 0 2rem; font-size: clamp(4rem, 7.7vw, 7.5rem); font-weight: 500; line-height: 1.04; letter-spacing: -.065em; text-wrap: initial; }
+.hero h1 { margin: 0 0 2rem; font-size: clamp(3.5rem, 7.45vw, 7rem); font-weight: 500; line-height: 1.04; letter-spacing: -.065em; text-wrap: initial; }
 .hero h1 span { display: block; }
+.pitch span { display: block; }
+.pitch { max-width: 38ch; margin: 0 0 1.5rem; color: var(--muted); font-size: clamp(1.125rem, 1.7vw, 1.5rem); line-height: 1.5; letter-spacing: -.018em; text-wrap: pretty; }
 .workAction { display: inline-flex; align-items: center; gap: 1.5rem; min-height: 48px; font-size: 1rem; font-weight: 500; text-decoration: underline; text-underline-offset: .4em; }
 .workAction span { transition: transform 180ms ease-out; }
 .workAction:hover span, .workAction:focus-visible span { transform: translateY(4px); }
@@ -23,17 +25,19 @@
 .byline span::before { content: '/'; margin-inline: .75rem; }
 .decision figure { width: 100%; max-width: none; min-width: 0; padding: clamp(1rem, 2.5vw, 2rem); background: var(--paper-soft); }
 .decision figure > button { border: 0; }
+.decision figure > video { display: block; width: min(100%, 13rem); height: auto; max-height: none; aspect-ratio: 332 / 720; margin-inline: auto; }
+.decision figure:has(video) figcaption { max-width: 34ch; margin-inline: auto; }
 .tradeResult strong { font-weight: 600; }
 .caseLink { display: inline-flex; align-items: center; gap: .7rem; min-height: 44px; color: var(--ink); font-size: 1.0625rem; text-decoration: underline; text-underline-offset: .3em; }
 .caseLink svg { transition: transform 180ms ease-out; }
 .caseLink:is(:hover, :focus-visible) svg { transform: translateX(.25rem); }
-.founder { border-block: 1px solid var(--rule); padding-block: clamp(2rem, 5vw, 4rem); }
-.founder p { max-width: 45ch; margin: 0 0 1.25rem; font: italic clamp(1.6rem, 3vw, 2.5rem)/1.25 var(--font-editorial); letter-spacing: -.025em; text-wrap: pretty; }
+.experiment { border-block: 1px solid var(--rule); padding-block: clamp(2rem, 5vw, 4rem); }
+.experiment p { max-width: 45ch; margin: 0 0 1.25rem; font: italic clamp(1.6rem, 3vw, 2.5rem)/1.25 var(--font-editorial); letter-spacing: -.025em; text-wrap: pretty; }
 .next { display: flex; flex-wrap: wrap; gap: .5rem 2.5rem; padding-top: 1.5rem; }
 .next .caseLink:first-child { font-weight: 600; }
 @media (max-width: 840px) {
   .hero { column-gap: 2rem; min-height: calc(100svh - 12rem); }
-  .hero h1 { font-size: clamp(3.25rem, 8.45vw, 4.5rem); }
+  .hero h1 { font-size: clamp(2.6rem, 7.3vw, 4rem); }
   .personalArt { max-width: 16rem; }
 }
 @media (max-width: 720px) {
@@ -45,7 +49,8 @@
 @media (max-width: 600px) {
  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: end; gap: 1.75rem 1rem; min-height: calc(100svh - 10rem); padding: 1.5rem 0 1.5rem; }
  .introduction { grid-column: 1 / -1; }
- .hero h1 { margin: 0 0 1.25rem; font-size: clamp(3rem, 15vw, 5.5rem); line-height: 1.03; }
+ .pitch { margin-bottom: .875rem; font-size: clamp(1rem, 4.5vw, 1.125rem); }
+ .hero h1 { margin: 0 0 1.25rem; font-size: clamp(2.5rem, 13.7vw, 5rem); line-height: 1.03; }
  .personalArt { grid-column: 2; width: 100%; max-width: 13rem; justify-self: end; margin: 0 .5rem 0 0; }
  .painting img { box-shadow: 5px 5px 0 var(--colour-lime); }
  .personalArt figcaption { display: block; margin-top: .5rem; font-size: .9375rem; line-height: 1.5; }

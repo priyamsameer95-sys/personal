@@ -74,7 +74,7 @@ test('metadata consistently names the person and publishes absolute canonical an
     assert.ok(metadata.description.length > 60 && metadata.description.length < 200);
     for (const image of [...metadata.openGraph.images.map(image => image.url), ...metadata.twitter.images]) assert.ok(image.startsWith(`${origin}/`), image);
     const image = metadata.openGraph.images[0];
-    assert.equal(image.url, `${origin}/social/${coverKeys[index]}/cover-v1.png`);
+    assert.equal(image.url, `${origin}/social/${coverKeys[index]}/cover-v${coverKeys[index] === 'writing' ? 1 : 2}.png`);
     assert.equal(image.width, 1200);
     assert.equal(image.height, 630);
     assert.deepEqual(Array.from(metadata.twitter.images), [image.url]);

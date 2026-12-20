@@ -37,7 +37,7 @@ const explorer = load('components/work/WorkExplorer.tsx', stubs);
 const selected = [
   'cashkaro-college-money-education-loans', 'cashkaro-eduloans-policy-workflow',
   'cashkaro-lending-mcp-feedback', 'cashkaro-lender-integration-operations',
-  'absolute-silkroute-marketplace', 'absolute-crop-health-ai', 'absolute-rural-credit-uli', 'urbankhet-farm-to-fork',
+  'absolute-silkroute-marketplace', 'absolute-crop-health-ai', 'absolute-rural-credit-uli', 'urbankhet-farm-to-fork', 'absolute-rainfall-grid-insurance', 'urbankhet-covid-pivot',
 ];
 const supporting = ['absolute-upaj-farmer-experience', 'absolute-farm-os-iot-gis'];
 const companyOrder = ['cashkaro', 'absolute', 'urbankhet'];
@@ -50,12 +50,6 @@ const fragments = [...Object.keys(legacyTargets), 'other-contexts', 'company-ind
 function prepared() { return explorer.prepareWorkGroups(groups); }
 function render() { return renderToStaticMarkup(createElement(explorer.default, { groups: prepared() })); }
 function previewAt(html, study) { return html.indexOf(`id="preview-${study.id}"`); }
-function companySection(html, companyId) {
-  const start = html.indexOf(`<section id="${companyId}"`);
-  const next = companyOrder.slice(companyOrder.indexOf(companyId) + 1).map(id => html.indexOf(`<section id="${id}"`)).find(position => position > start);
-  return html.slice(start, next || html.indexOf('<section id="other-contexts"'));
-}
-
 // A minimal tree suffices to test whether initially rendered evidence has been
 // put inside hidden/disclosure/modal content, without adding a DOM dependency.
 function nodes(html) {
@@ -78,44 +72,56 @@ function nodes(html) {
   return result;
 }
 
-test('Work presents eight open accounts grouped CashKaro, Absolute and UrbanKhet without company interleaving', () => {
+test('Work leads with problems and keeps a direct route to every featured case', () => {
   const html = render();
-  assert.deepEqual(Array.from(explorer.selectedWorkSlugs), selected);
-  assert.equal((html.match(/<h3 id="preview-/g) || []).length, 8);
+  const index = html.split('</nav>')[0];
+  const expected = [
+    ['starting-out', [selected[7], selected[0]]],
+    ['understanding-people', [selected[4]]],
+    ['working-with-data', [selected[5], selected[8], selected[6]]],
+    ['building-systems', [selected[1], selected[2], selected[3]]],
+    ['running-a-business', [selected[9]]],
+  ];
+  assert.deepEqual(Array.from(explorer.selectedWorkSlugs), expected.flatMap(([, cases]) => cases));
+  assert.equal((html.match(/<h3 id="preview-/g) || []).length, selected.length);
   let previous = -1;
-  for (const id of companyOrder) {
+  for (const [id, cases] of expected) {
     const position = html.indexOf(`<section id="${id}"`);
-    assert.ok(position > previous, `${id}: company sections have one consistent order`);
+    assert.ok(position > previous && index.includes(`href="#${id}"`));
     previous = position;
-    assert.match(html, new RegExp(`href="#${id}"`));
-    const section = companySection(html, id);
-    for (const study of registry.caseStudies.filter(study => selected.includes(study.slug))) {
-      assert.equal(section.includes(`id="preview-${study.id}"`), study.companyId === id, `${study.slug}: stays in its company context`);
+    const section = html.slice(position).split('<section id=')[1];
+    for (const slug of cases) {
+      const study = registry.caseStudies.find(item => item.slug === slug);
+      const project = previewModule.projectDetails[slug];
+      const row = index.split('href="/product/' + slug + '"')[1]?.split('</a>')[0];
+      assert.ok(row && row.includes(`data-analytics-id="index-${slug}"`));
+      assert.ok(row.includes(escaped(presentation.getCaseDisplayTitle(study))));
+      assert.ok(row.includes(escaped(project.question)) && row.includes(previewModule.projectStatus(study)));
+      assert.match(project.account, /\bI\b/);
+      assert.ok(project.account.split(/\s+/).length <= 48);
+      assert.ok(section.includes(`data-analytics-id="preview-${slug}"`) && section.includes(escaped(project.account)));
     }
   }
-  for (const study of registry.caseStudies.filter(study => selected.includes(study.slug))) {
-    const project = previewModule.projectDetails[study.slug];
-    const index = html.slice(html.indexOf('aria-label="Case studies by company"'), html.indexOf('<section id="cashkaro"'));
-    const row = index.split('href="/product/' + study.slug + '"')[1]?.split('</a>')[0];
-    assert.ok(row && row.includes(`data-analytics-id="index-${study.slug}"`));
-    assert.ok(html.includes(`data-analytics-id="preview-${study.slug}"`));
-    assert.ok(row && row.includes(escaped(presentation.getCaseDisplayTitle(study))), study.slug);
-    assert.ok(row.includes(escaped(project.question)) && row.includes(previewModule.projectStatus(study)));
-    assert.match(project.account, /\bI (?:led|owned|proposed|worked|built|shaped|connected|recruited|separated)/);
-    assert.ok(project.account.split(/\s+/).length <= 48);
-    assert.ok(companySection(html, study.companyId).includes(escaped(project.account)));
+  const tree = nodes(html);
+  for (const study of registry.caseStudies) {
+    const anchor = study.presentation.workAnchor;
+    if (anchor) assert.equal(tree.filter(node => node.attrs.id === anchor).length, 1, anchor);
+    if (!selected.includes(study.slug)) assert.equal(previewAt(html, study), -1);
   }
-  for (const study of registry.caseStudies.filter(study => !selected.includes(study.slug))) assert.ok(!html.includes(`id="preview-${study.id}"`), `${study.slug}: not silently promoted into the main selection`);
+  for (const theme of explorer.workThemes) for (const item of theme.related) {
+    assert.ok(html.includes(`href="/product/${item.slug}"`));
+    assert.equal(registry.caseStudies.find(s => s.slug === item.slug).presentation.workAnchor, 'project-' + item.slug);
+  }
   assert.doesNotMatch(html, /<details|<summary|<select|\shidden=|role="tabpanel"|aria-pressed|Read more|How I can help|work-conversation/);
   assert.doesNotMatch(html, /autoplay|<a[^>]+download=/i);
 });
 
-test('server preparation keeps eight accounts and two supporting media records while preserving the complete registry', () => {
+test('server preparation keeps ten accounts and two supporting media records while preserving the complete registry', () => {
   const before = JSON.stringify(groups);
   const result = prepared();
   const chosen = result.filter(group => group.studies.length);
   assert.deepEqual(Array.from(chosen, group => group.company.id), companyOrder);
-  assert.deepEqual(Array.from(chosen, group => group.studies.length), [4, 5, 1]);
+  assert.deepEqual(Array.from(chosen, group => group.studies.length), [4, 6, 2]);
   assert.deepEqual(Array.from(chosen).flatMap(group => Array.from(group.studies, study => study.slug)).sort(), [...selected, ...supporting].sort());
   assert.deepEqual(Array.from(result, group => group.company.id), groups.map(group => group.company.id));
   for (const group of result) {
@@ -136,7 +142,7 @@ test('server preparation keeps eight accounts and two supporting media records w
   assert.equal(registry.caseStudies.length, 25);
   assert.deepEqual(Array.from(explorer.prepareWorkGroups([])), []);
   const missing = groups.map(group => ({ ...group, studies: group.studies.filter(study => study.slug !== selected[0]) }));
-  assert.equal(explorer.prepareWorkGroups(missing).flatMap(group => group.studies).length, 9);
+  assert.equal(explorer.prepareWorkGroups(missing).flatMap(group => group.studies).length, 11);
   assert.doesNotMatch(readFileSync(path.join(root, 'components/work/WorkExplorer.tsx'), 'utf8'), /^["']use client["']/);
 });
 
@@ -170,14 +176,14 @@ test('all image and video evidence is rendered outside hidden or folded ancestor
   }
 });
 
-test('the opening uses company anchors and each full project visual appears once without a duplicate rail', () => {
+test('the opening uses problem anchors and each full project visual appears once without a duplicate rail', () => {
   const html = render();
-  assert.match(html, /aria-label="Work by company"/);
+  assert.match(html, /aria-label="Case studies by problem"/);
   assert.doesNotMatch(html, /Project previews|Previous project previews|Next project previews|Find a project/);
   for (const slug of selected) {
     assert.ok(html.includes(`id="project-${slug}"`));
     const study = registry.caseStudies.find(study => study.slug === slug);
-    assert.ok(previewAt(html, study) > html.indexOf('aria-label="Work by company"'));
+    assert.ok(previewAt(html, study) > html.indexOf('aria-label="Case studies by problem"'));
     const primary = prepared().flatMap(group => group.studies).find(item => item.slug === slug).media[0];
     assert.equal(html.split(`src="${primary.src}"`).length - 1, 1, `${slug}: one useful visual rather than an overview duplicate`);
     assert.equal(html.split(`href="/product/${slug}"`).length - 1, 2, `${slug}: one index link and one preview action`);
@@ -258,20 +264,17 @@ test('work types and nearby qualifications distinguish delivered flow, scripted 
 
 test('company context and named external product links remove the ambiguous Company website action', () => {
   const html = render();
-  const navigation = html.match(/<nav[^>]+aria-label="Work by company"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
-  for (const id of companyOrder) {
-    assert.ok(navigation.includes(`href="#${id}"`));
-    const section = companySection(html, id);
-    assert.ok(section.indexOf('My role') > section.indexOf('companyHeader'));
-    assert.ok(section.indexOf('My role') < section.indexOf('id="preview-'));
+  for (const [id, period] of [['cashkaro', '2025–Present'], ['absolute', '2021–2024'], ['urbankhet', '2019–2021']]) {
+    const study = prepared().find(group => group.company.id === id).studies[0];
+    const account = renderToStaticMarkup(createElement(preview, { study }));
+    assert.ok(account.includes(period) && account.indexOf(period) < account.indexOf('<h3'));
   }
   const reducedHtml = renderToStaticMarkup(createElement(explorer.default, { groups: prepared().map(group => ({ ...group, studies: group.studies.filter(study => study.slug !== selected[0]) })) }));
   assert.ok(!reducedHtml.includes('href="/product/' + selected[0] + '"'), 'only available cases receive a link');
   assert.doesNotMatch(html, /Company website|Company-reported|Company milestone|Shopping network|Sources ·|Reviewed 14 October/);
   for (const [id, href] of [['cashkaro', 'https://cashkaro.com/'], ['absolute', 'https://www.absolute.bio/']]) {
-    const section = companySection(html, id);
-    const firstStudy = registry.caseStudies.find(study => study.slug === selected.find(slug => slug.startsWith(`${id}-`)));
-    assert.ok(section.indexOf('companyHeader') < section.indexOf(`id="preview-${firstStudy.id}"`));
+    const study = prepared().find(group => group.company.id === id).studies[0];
+    const section = renderToStaticMarkup(createElement(preview, { study }));
     assert.ok(section.includes(`href="${href}"`));
   }
   for (const slug of ['cashkaro-college-money-education-loans', 'absolute-rural-credit-uli', 'absolute-crop-health-ai']) {
@@ -282,12 +285,12 @@ test('company context and named external product links remove the ambiguous Comp
     assert.ok(previewHtml.includes(destination.label));
     assert.match(previewHtml, /target="_blank" rel="noopener noreferrer"/);
   }
-  assert.doesNotMatch(companySection(html, 'urbankhet'), /https:\/\/(?:www\.)?urbankhet/);
+  assert.doesNotMatch(html, /https:\/\/(?:www\.)?urbankhet/);
 });
 
-test('Upaj supporting images stay inside Absolute before UrbanKhet and link to the original cases', () => {
+test('Upaj supporting images stay with the stories about behaviour and link to the original cases', () => {
   const html = render();
-  const absolute = companySection(html, 'absolute');
+  const absolute = html.split('<section id="understanding-people"')[1].split('<section id="working-with-data"')[0];
   const stack = absolute.slice(absolute.indexOf('id="upaj-stack-title"'));
   assert.ok(absolute.includes('id="upaj-stack-title"'));
   for (const slug of supporting) {
@@ -296,7 +299,7 @@ test('Upaj supporting images stay inside Absolute before UrbanKhet and link to t
   }
   assert.equal((stack.match(/<img/g) || []).length, 2);
   assert.match(stack, /Public product page · October 2026/);
-  assert.ok(html.indexOf('id="upaj-stack-title"') < html.indexOf('<section id="urbankhet"'));
+
 });
 
 test('Work retains brand identities with an ink Absolute wordmark and no retired extra marks', () => {
@@ -304,7 +307,7 @@ test('Work retains brand identities with an ink Absolute wordmark and no retired
   assert.doesNotMatch(html, /src="\/brands\/bankkaro\.png"|src="\/brands\/upaj-black\.svg"/);
   for (const src of ['/brands/cashkaro.svg', '/brands/absolute.svg', '/brands/urbankhet.png']) assert.ok(html.includes(`src="${src}"`));
   assert.doesNotMatch(html, /100K\s*→\s*600K|100,000 to 600,000|500K\+.*Under 30|1 days|Reported settlement cycle/);
-  assert.equal((html.match(/Full case study/g) || []).length, 8);
+  assert.equal((html.match(/Full case study/g) || []).length, selected.length);
   const sample = prepared().flatMap(group => group.studies).find(study => study.slug === selected[0]);
   assert.doesNotMatch(renderToStaticMarkup(createElement(preview, { study: sample, showBrand: false })), /src="\/brands\//);
   const brandCss = readFileSync(path.join(root, 'components/brand-marks.module.css'), 'utf8');

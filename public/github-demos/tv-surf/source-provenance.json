@@ -26,7 +26,8 @@
     "Sandbox keyboard correction: Escape posts only the priyam-demo-close intent to the parent. The parent must verify event.source against the active iframe before closing.",
     "Mobile-only compatibility CSS at 600px and below preserves desktop styling while fitting the original controls and content within a phone viewport.",
     "Publishing normalization: trailing whitespace removed; final newline normalized. No logic or layout change.",
-    "Show the channel, clip number and random offset for each step, including first load. The controls preview uses local colours in place of external video and announces channel changes."
+    "Show the channel, clip number and random offset for each step, including first load. The controls preview uses local colours in place of external video and announces channel changes.",
+    "Fit the channel display and buttons to the embedded player so the controls stay visible on a phone."
   ],
-  "indexSha256": "26bdd4e7ea64344b2db8e77d0bef9e660dfa8fb625d532a7b7d7c9fa9845825b"
+  "indexSha256": "b14e78735a81612186a54d2a3a0785d1c5d5dda78f30303d2af1321eae4067ef"
 }

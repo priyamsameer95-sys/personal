@@ -29,10 +29,10 @@
       ],
       "responsibilities": [
         {
-          "text": "I lead personal and education lending, including lender partnerships, operations and P&L. I worked with engineers and lenders to connect eligibility checks, application status and payouts."
+          "text": "I lead personal and education lending, including partnerships, operations and P&L. I worked with engineers and lenders so borrowers could check several loan options with one application."
         },
         {
-          "text": "I mapped 62 rules, eight lender configurations and 23 workflow states for the EduLoans prototype. I required confirmation of 13 missing thresholds before five lenders could go live."
+          "text": "For the EduLoans prototype, I mapped 62 rules, eight lender configurations and 23 workflow states. I required confirmation of 13 missing thresholds before five lenders could go live."
         }
       ],
       "cases": [
@@ -67,10 +67,10 @@
       ],
       "responsibilities": [
         {
-          "text": "I owned the KuberX launch and P&L. I introduced MoEngage and app analytics to track which sign-ups led to activation."
+          "text": "I owned the KuberX launch and P&L. I introduced MoEngage and app analytics to see where small business owners dropped out of onboarding."
         },
         {
-          "text": "I worked with engineers to launch Pay via Credit Card, giving small businesses a way to pay by card inside KuberX."
+          "text": "I led the launch of Pay via Credit Card with engineering so owners could make business payments inside KuberX."
         }
       ],
       "cases": [
@@ -104,10 +104,10 @@
       ],
       "responsibilities": [
         {
-          "text": "I led product for SilkRoute, connecting negotiation, orders and settlement. The programme reported $100M in gross merchandise value over nine months."
+          "text": "I led product for SilkRoute. We let traders negotiate directly and carried the agreed terms through to orders and settlement. The programme reported $100M in gross merchandise value over nine months."
         },
         {
-          "text": "I redesigned Upaj around farm monitoring and crop advice. I also led the farm risk assessment product and helped adapt it for ULI. Lenders made the credit decisions."
+          "text": "After 13 months of flat retention, I redesigned Upaj around mandi prices, crop monitoring and advice. I also led the farm risk assessment product and helped adapt it for ULI. Lenders made the credit decisions."
         }
       ],
       "cases": [
@@ -160,10 +160,10 @@
       ],
       "responsibilities": [
         {
-          "text": "I signed up our first 44 customers, recruited growers and built the storefront for subscriptions and business orders. I managed sourcing, delivery and P&L."
+          "text": "I signed up our first 44 customers myself, recruited growers and built the storefront for subscriptions and business orders. I ran sourcing, deliveries and the P&L."
         },
         {
-          "text": "I shifted deliveries towards households during lockdown and replanned routes around daily demand. I wound down the business after the second wave."
+          "text": "When lockdown disrupted business orders, I shifted deliveries towards households and replanned routes each day. After the second wave, I wound down the business."
         }
       ],
       "cases": [
@@ -188,7 +188,7 @@
     "company": "Water Farmers / Madhavi Farms",
     "title": "Farm operations intern",
     "dates": "May–July 2018",
-    "description": "Worked on harvest, packing, supply-chain coordination and field workflows in aquaponics operations in Bengaluru.",
+    "description": "I coordinated daily tasks with 35 field workers on an aquaponics farm in Bengaluru and helped set up harvesting, packing and supply routines.",
     "caseSlug": "water-farmers-aquaponics",
     "website": "https://waterfarmers.com/"
   },
@@ -198,7 +198,7 @@
       "title": "Volunteer",
       "organisation": "Gujarat Action Group",
       "dates": "April–June 2021",
-      "description": "I created a shared database of hospital beds, oxygen and medicines and coordinated updates with volunteers during the second COVID wave.",
+      "description": "During the second COVID wave, I built a shared database of hospital beds, oxygen and medicines. I worked with volunteers to keep availability up to date.",
       "caseSlug": "gujarat-action-group-covid-resource-database"
     },
     {
@@ -206,7 +206,7 @@
       "title": "Independent founder support",
       "organisation": "Founder advisory",
       "dates": "",
-      "description": "Supported early-stage founders with product strategy, unit economics, go-to-market and fundraising narratives.",
+      "description": "I helped early-stage founders work out who to serve first, how to reach them, what each sale would cost and how to explain the business to investors.",
       "caseSlug": "independent-founder-advisory"
     }
   ],
@@ -214,26 +214,26 @@
     "institution": "CEPT University",
     "degree": "BS in Construction Technology",
     "dates": "2014–2019",
-    "description": "I captained FC Sparta during three consecutive championship wins. I also paint in my own time.",
+    "description": "I captained FC Sparta through three consecutive championship wins. I also paint, mostly in oils.",
     "caseSlug": "cept-football-creative-practice",
     "website": "https://cept.ac.in/"
   },
   "skills": [
     {
-      "area": "Customer & operating journeys",
-      "description": "Lending applications, B2B trade and fresh-food fulfilment."
+      "area": "Customer research",
+      "description": "I trace what happens after someone places an order, submits an application or agrees to a trade."
     },
     {
-      "area": "Partner platforms",
-      "description": "Eligibility, KYC handoffs, status, payments and reconciliation."
+      "area": "Prototyping",
+      "description": "I build prototypes with AI. In EduLoans, I mapped where a missing rule or an unclear document needs human review."
     },
     {
-      "area": "AI & data work",
-      "description": "AI-assisted prototyping, deterministic lender-rule models, document-review workflows and funnel analysis."
+      "area": "Partner integrations",
+      "description": "I work with engineers and partners to agree who checks eligibility, verifies identity, tracks status and reconciles payments."
     },
     {
-      "area": "Commercial & team leadership",
-      "description": "Product strategy, lender relationships, P&L, unit economics, cross-functional delivery, partner negotiations and hiring participation."
+      "area": "Running a business",
+      "description": "I track costs per customer, negotiate partner terms and help hire across product, sales and operations."
     }
   ],
   "recognitionDetails": [
