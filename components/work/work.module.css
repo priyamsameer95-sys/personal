@@ -61,9 +61,9 @@
 .outcomeValue { margin: .5rem 0; font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 550; letter-spacing: -.04em; overflow-wrap: break-word; }
 .outcomeDetail { margin: .5rem 0 0; font-size: 1rem; line-height: 1.7; }
 .tableBlock { min-width: 0; margin: 1.75rem 0; }
-.tableHint { display: none; margin: 0 0 .75rem; font-size: 1rem; line-height: 1.5; color: var(--muted); }
-.tableScroll { width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-gutter: stable; }
-.tableScroll table { border-collapse: collapse; width: 100%; min-width: 42rem; font-size: 1rem; line-height: 1.65; }
+.fieldName { display: none; }
+.tableScroll { width: 100%; container-type: inline-size; }
+.tableScroll table { border-collapse: collapse; width: 100%; min-width: 0; font-size: 1rem; line-height: 1.65; }
 .tableScroll caption { text-align: left; color: var(--ink); font-weight: 550; padding-bottom: .85rem; }
 .tableScroll caption > span { display: block; max-width: min(70ch, calc(100vw - 4rem)); }
 .tableScroll th, .tableScroll td { padding: 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
@@ -76,11 +76,12 @@
 .referenceList > li { min-width: 0; padding-top: 1rem; border-top: 1px solid var(--rule); scroll-margin-top: 2rem; font-size: 1rem; line-height: 1.7; overflow-wrap: anywhere; }
 .anchorAlias { display: block; height: 0; scroll-margin-top: 2rem; }
 .caseStudy [data-case-section] { scroll-margin-top: 2rem; }
-.referenceEntry { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem 2rem; padding: 2rem 0; margin-top: 1.5rem; border-top: 1px solid var(--rule); }
+.referenceEntry { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); align-items: center; gap: 1rem 2rem; padding: 2rem 0; margin-top: 1.5rem; border-top: 1px solid var(--rule); }
 .referenceEntry h2 { margin: 0 0 .4rem; font-size: 1.25rem; font-weight: 500; line-height: 1.35; letter-spacing: -.025em; }
-.referenceEntry p { max-width: 65ch; margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.7; }
-.referenceEntry > a { font-size: 1rem; }
-.caseActions { display: flex; flex-wrap: wrap; gap: var(--space-target) 2rem; padding-block: 1rem; }
+.referenceLinks { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.5rem; }
+.referenceLinks a, .caseActions a { display: inline-flex; align-items: center; gap: .45rem; font-size: 1rem; line-height: 1.45; min-height: var(--target-size); }
+.referenceLinks a + a { color: var(--muted); }
+.caseActions { width: 100%; max-width: 68rem; margin-inline: auto; display: flex; flex-wrap: wrap; gap: var(--space-target) 2rem; padding-block: 1rem; }
 .backgroundNote .caseHeader { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
 .backgroundNote .caseRemit { border: 0; padding: 0; }
 .backgroundNote .decisionBeat { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
@@ -109,7 +110,7 @@
 .image { display: block; width: 100%; height: auto; max-height: 32rem; object-fit: contain; }
 .longImage { height: 28rem; object-position: top; }
 .portraitDiagram { max-width: 32.5rem; margin-inline: auto; }
-.imageHint { position: absolute; right: .65rem; bottom: .65rem; display: inline-flex; align-items: center; gap: .5rem; padding: .45rem .65rem; border: 1px solid var(--rule); border-radius: .2rem; background: var(--paper); color: var(--ink); font-size: .9375rem; transition: background-color var(--motion-fast), color var(--motion-fast); }
+.imageHint { display: flex; width: fit-content; max-width: 100%; margin: .65rem .65rem .65rem auto; align-items: center; gap: .5rem; padding: .45rem .65rem; border: 1px solid var(--rule); border-radius: .2rem; background: var(--paper); color: var(--ink); font-size: .9375rem; transition: background-color var(--motion-fast), color var(--motion-fast); }
 .imageButton:hover .imageHint, .imageButton:focus-visible .imageHint { background: var(--ink); color: var(--paper); }
 .figure figcaption { margin-top: .75rem; color: var(--muted); font-size: .9375rem; line-height: 1.6; overflow-wrap: break-word; }
 .provenance { display: block; margin-top: .3rem; }
@@ -132,8 +133,15 @@
 .imageButton:focus-visible, .dialogClose:focus-visible, .dialogImageScroll:focus-visible, .dialogCaption:focus-visible, .tableScroll:focus-visible, .storyNav a:focus-visible, .sourceLinks a:focus-visible, .productLink:focus-visible { outline: var(--focus-ring); outline-offset: 4px; }
 .dialogImageScroll:focus-visible, .dialogCaption:focus-visible { outline-offset: -3px; }
 .caseStudy [data-case-heading]:focus { outline: var(--focus-ring); outline-offset: 5px; }
-@media (max-width: 1119px) {
-  .tableHint { display: flex; align-items: center; gap: .5rem; }
+/* Long rows become labelled records even in the narrow column beside a decision. */
+@container (max-width: 43rem) {
+  .stackedTable, .stackedTable caption, .stackedTable tbody, .stackedTable tr, .stackedTable td { display: block; }
+  .stackedTable thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .stackedTable tr { border-block-start: 1px solid var(--rule); padding-block: 1rem; }
+  .tableScroll .stackedTable td { border: 0; padding: 0; }
+  .stackedTable td + td { margin-top: .7rem; }
+  .stackedTable td:first-child { font-weight: 550; }
+  .fieldName { display: block; color: var(--muted); font-size: .875rem; font-weight: 500; line-height: 1.45; margin-bottom: .18rem; }
 }
 @media (max-width: 960px) {
   .caseHeader { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 1.5rem; }
@@ -142,7 +150,9 @@
   .decisionBeat { grid-template-columns: minmax(10rem, 1fr) minmax(0, 2fr); gap: 1.5rem; }
 }
 @media (max-width: 760px) {
-  .caseHeader { gap: 1.25rem; padding: 1.5rem 0 2rem; }
+  .backNavigation { padding-top: 0; }
+  .caseHeader { gap: 1rem; padding: .75rem 0 1.5rem; }
+  .caseIdentity > div { --brand-slot-height: 3rem; }
   .caseIdentity { flex-direction: column; align-items: flex-start; gap: .65rem; }
   .caseBrands { --brand-slot-width: 112px; --brand-slot-height: 48px; gap: .75rem; flex-wrap: nowrap; }
   .caseHeader h1 { margin-bottom: 1rem; font-size: clamp(2.25rem, 8vw, 3rem); }
@@ -170,4 +180,20 @@
   .dialogCaption { max-height: 9rem; padding: .75rem .85rem; }
 }
 @media (prefers-reduced-motion: reduce) { .imageHint, .dialogClose { transition: none; } }
-@media print { .storyNav, .imageHint, .tableHint { display: none; } .portraitCase { display: block; } .tableScroll { overflow: visible; } }
+@media print { .storyNav, .imageHint { display: none; } .portraitCase { display: block; } .tableScroll { overflow: visible; } }
+
+/* Give the visible workflow real type at phone and preview-column sizes. */
+.workflow { container-type: inline-size; }
+.steps { display: none; }
+@container (max-width: 54rem) {
+  .workflow > .steps { display: grid; counter-reset: step; margin: 0; padding: 0; }
+  .steps li { position: relative; display: grid; grid-template-columns: 2rem 1fr; gap: .1rem .625rem; padding-block: .6rem; font-size: 1rem; line-height: 1.4; }
+  .steps li:not(:last-child)::after { content: ''; position: absolute; left: 1rem; top: 2.6rem; bottom: -.6rem; border-left: 1px solid #b9b1a3; }
+  .steps li:first-child::before { background: var(--colour-yellow); border-color: transparent; }
+  .steps li::before { counter-increment: step; content: counter(step, decimal-leading-zero); grid-row: 1 / 3; display: grid; place-items: center; align-self: start; height: 2rem; border: 1px solid #b9b1a3; border-radius: 50%; color: var(--ink); font-size: .875rem; font-variant-numeric: tabular-nums; }
+  .steps strong { font-weight: 600; }
+  .steps li > span { color: var(--muted); grid-column: 2; }
+  .workflow > .imageButton { display: flex; align-items: center; width: fit-content; background: transparent; border: none; }
+  .workflow > .imageButton > .image { display: none; }
+  .workflow > .imageButton > .imageHint { margin: 0; min-height: var(--target-size); }
+}

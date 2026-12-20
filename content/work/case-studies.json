@@ -200,7 +200,7 @@
       },
       "visualSummary": {
         "title": "Making a loan application reach a suitable lender",
-        "summary": "A completed form was not enough. I joined the shared application to lender-specific eligibility and operating follow-through.",
+        "summary": "Borrowers entered their details once. Income, credit history, location and employment then determined which lender could review the application.",
         "challenge": "An applicant could finish a loan form and still reach a lender whose policy did not fit. The product needed to make lender fit part of the journey without asking the borrower to understand each bank’s requirements.",
         "role": "I owned the application journey, lender partnerships, operations and P&L, working with engineering, growth and lender teams.",
         "decision": "Share borrower inputs, retain partner policy and make the handoff accountable.",
@@ -228,37 +228,36 @@
           "note": "Routing and partner operations were delivered together; lenders retain the credit decision."
         }
       },
-      "primaryMediaIds": [],
+      "primaryMediaIds": [
+        "workflow-diagram"
+      ],
       "presentation": {
         "format": "case",
-        "resultsTitle": "What changed and what remains uncertain",
+        "resultsTitle": "What the team could track",
         "decisionBeats": [
           {
             "id": "decision",
-            "title": "One application, different lender requirements",
+            "title": "Ask once, branch by lender",
             "sectionIds": [
               "build",
               "routing"
             ],
             "body": [
-              "I chose a common first application rather than a separate journey for each lender. Income band, bureau score, employment type and geography could be captured once and compared with partner eligibility. The alternative was to move policy differences into the borrower’s task: choose a lender first, discover its requirements and repeat work if the fit was wrong.",
-              "The shared form could not make the lenders interchangeable. Eligibility, the KYC handoff, service commitments and rejection feedback remained lender-specific. I ran those partner conversations alongside engineering’s work on the application, with growth connecting the journey to CashKaro rewards surfaces. That joined the customer-facing entry point to a destination the team could actually operate.",
-              "This was a choice about where to handle complexity, not a claim that the platform made a credit decision. Lenders retained review and approval. My responsibility covered the application, routing, partner commercials, operations and P&L; the product boundary extended to understanding what happened after submission."
+              "I chose one application for the details that every partner needed. The application branched at the eligibility check. A borrower whose income or location fell outside one lender’s policy could be assessed against another without entering the same details again.",
+              "Each lender still owned its identity checks and credit decision. I worked with engineering and lender teams to agree on the handoff. The operations team could follow up on missing information with the partner and borrower."
             ],
             "mainMediaIds": []
           },
           {
             "id": "delivery",
-            "title": "Follow the case beyond submission",
+            "title": "Follow up after submission",
             "sectionIds": [
               "delivery",
               "operating-rhythm",
               "takeaway"
             ],
             "body": [
-              "I established lender-wise MIS and a daily operations view so application progress, partner service levels, payout reconciliation and disputes could be discussed together. Weekly reviews used stage-level drop-offs to decide what needed investigation. A submission acknowledgement, an underwriting decision and a partner payout answered different questions and could not substitute for one another.",
-              "That operating model was more demanding than launching a form and treating the lender handoff as completion. It required engineering, growth, lender teams and operations to keep a case understandable after it left the interface. The record describes the review cadence; it does not include a shareable experiment showing a particular hypothesis, intervention and isolated effect.",
-              "The lesson I carry forward is concrete: a common application helps only if someone can explain whether the case reached its lender, what stopped it and what the partner owes next. That follow-through belonged alongside the product, rather than becoming an unowned queue after launch."
+              "My daily report tracked applications by lender, partner response times, disputes and payouts. In weekly reviews we looked for the stage where applicants stopped progressing. A submission receipt, a credit decision and a payout each required their own evidence."
             ],
             "mainMediaIds": []
           }
@@ -269,7 +268,20 @@
             "id": "chapter-judgment",
             "sectionId": "takeaway"
           }
-        ]
+        ],
+        "referenceGuide": {
+          "title": "Personal loan routing",
+          "chapters": [
+            {
+              "id": "routing",
+              "title": "Lender selection"
+            },
+            {
+              "id": "operating-rhythm",
+              "title": "Operations and partner reviews"
+            }
+          ]
+        }
       },
       "engagement": {
         "title": "Connect the application to the service after it",
@@ -766,7 +778,7 @@
           "kind": "image",
           "src": "/work/college-money/screenshots/abroad-readiness.webp",
           "alt": "Documents and readiness guidance for starting an application",
-          "caption": "Documents a student needs before starting an application. Current public reference; authenticated application stages were not inspected.",
+          "caption": "The public checklist marks the visa or I-20 for later. Signed-in screens were outside this review.",
           "width": 1348,
           "height": 926,
           "provenance": {
@@ -902,8 +914,8 @@
       "featured": true,
       "heroMediaId": "college-money-abroad-readiness",
       "relatedSlugs": [
-        "cashkaro-eduloans-policy-workflow",
-        "cashkaro-lender-integration-operations"
+        "cashkaro-personal-loan-marketplace",
+        "cashkaro-eduloans-policy-workflow"
       ],
       "workType": "delivered",
       "executiveBrief": {
@@ -914,9 +926,9 @@
       },
       "visualSummary": {
         "title": "Helping students reach a lender with an assessable case",
-        "summary": "Students needed more than a loan enquiry: the right evidence, a suitable lender and a clear next step.",
+        "summary": "What does a student need today, and which documents can wait? I used that distinction to prepare an education loan application a lender could assess.",
         "challenge": "An education-loan enquiry is only the beginning. Students still need the right evidence, a suitable lender and a clear next action. Repeated document requests and uncertain handoffs can leave an interested applicant without a case the lender can assess.",
-        "role": "I owned the education-loan journey, integrations, operations, stage-level measurement and partner commercials.",
+        "role": "I owned the application, lender integrations, operations and commercial terms with partners.",
         "decision": "Design for case readiness as well as application effort, with clear lender and operating handoffs.",
         "impact": "Delivered education-lending service work; cohort attribution, disbursement scope and profitability remain unresolved.",
         "workflow": {
@@ -948,19 +960,19 @@
       ],
       "presentation": {
         "format": "case",
-        "resultsTitle": "What changed and what remains uncertain",
+        "resultsTitle": "From enquiry to lender review",
         "decisionBeats": [
           {
             "id": "decision",
-            "title": "Prepare a case the lender can use",
+            "title": "Which documents can wait?",
             "sectionIds": [
               "build",
               "borrower-to-case"
             ],
             "body": [
-              "I organized the journey around preparing an assessable case, rather than stopping at lead capture. Common inputs, document collection, eligibility pre-checks and a defined lender handoff formed a thin origination layer. The point was to make case preparation part of the product instead of leaving the applicant to discover the process independently.",
-              "A shorter form can appear successful while passing an incomplete case to the next team. I therefore treated student effort and lender readiness as one design tension. Collecting everything up front would also create unnecessary work; the useful question was what the student needed to provide now and which requirement belonged to the receiving lender or a later step.",
-              "The historical education-lending remit included upskilling and tier-2/3 applicants. The current College.money study-abroad pages are a later public reference, not a record of every historical feature. In those references, destination constrains university choice and readiness guidance separates evidence needed to begin from visa or I-20 items that may follow. They illustrate the case-preparation questions, rather than prove an authenticated historical journey."
+              "The readiness checklist above shows the choice I had to make. Ask for everything and a student may stall on paperwork they cannot yet obtain. Ask for too little and the next team has to request the basics all over again.",
+              "I grouped common details and initial evidence into one application, then connected eligibility checks to the lender handoff. A destination narrows the university search. Visa or I-20 documents can follow later.",
+              "The October 2026 public study-abroad screens illustrate that decision. My education lending work also covered upskilling and applicants in tier 2 and 3 cities."
             ],
             "mainMediaIds": [
               "college-money-abroad-country-selector"
@@ -968,16 +980,15 @@
           },
           {
             "id": "delivery",
-            "title": "Balance student effort, case readiness and operating cost",
+            "title": "Follow the application through to payout",
             "sectionIds": [
               "delivery",
               "business-and-team",
               "takeaway"
             ],
             "body": [
-              "I worked with engineering on the application and lender handoff, growth on CashKaro distribution, and operations on submitted cases. MoEngage and internal dashboards exposed abandonment and delay at individual stages. That let the team examine where applicants were getting stuck and whether the next team had usable information, rather than discuss only a final conversion total.",
-              "I also owned lender pricing, payout discussions, KYC responsibilities and service levels. More enquiries were useful only if cases could progress at a workable processing cost and satisfy agreed commercial conditions. Loan principal, earned partner revenue and contribution after acquisition and processing costs were different measures. A completed application could not stand in for all three.",
-              "At each handoff, the student and the receiving team need to know what is missing and who acts next. That is the lesson of this work: a completed form matters only when the lender can use the case it receives, and the operating team can follow its progress."
+              "I worked with growth on CashKaro distribution, engineering on routing and operations on submitted applications. We used MoEngage and internal dashboards to see where students abandoned a step or waited for a response.",
+              "I negotiated lender pricing, payouts, identity checks and service commitments. The amount a student borrows is the principal. What the platform earns depends on partner terms. Acquisition and processing costs then determine how much of that revenue remains."
             ],
             "mainMediaIds": [
               "college-money-abroad-comparison-verified"
@@ -1016,7 +1027,37 @@
             "id": "chapter-judgment",
             "sectionId": "takeaway"
           }
-        ]
+        ],
+        "referenceGuide": {
+          "title": "College.money records",
+          "chapters": [
+            {
+              "id": "lending-revenue-and-pnl",
+              "title": "Partner revenue and costs"
+            },
+            {
+              "id": "acquisition-to-revenue-funnel",
+              "title": "Enquiry to payout"
+            },
+            {
+              "id": "college-money-walkthroughs",
+              "title": "Public walkthroughs · October 2026"
+            },
+            {
+              "id": "published-application-reference",
+              "title": "Readiness checklist"
+            },
+            {
+              "id": "public-discovery-reference",
+              "title": "University search"
+            },
+            {
+              "id": "borrower-protection-reference",
+              "title": "Borrower protections"
+            }
+          ]
+        },
+        "workAnchor": "project-cashkaro-college-money-education-loans"
       },
       "engagement": {
         "title": "Unblock the journey between interest and a usable case",
@@ -1118,6 +1159,10 @@
             "version": "Working builds and release backlog"
           },
           "mediaIds": [
+            "eduloans-prototype-student",
+            "eduloans-prototype-partner",
+            "eduloans-prototype-kam",
+            "eduloans-prototype-inspector",
             "college-money-lead-workflow",
             "college-money-document-pipeline"
           ]
@@ -1529,9 +1574,9 @@
       },
       "visualSummary": {
         "title": "A lending prototype that exposes missing policy",
-        "summary": "I made missing lender thresholds, uncertain documents and human verification inspectable before allowing a confident match.",
+        "summary": "I found 13 missing policy thresholds across five lenders. Before release, each affected lender needed a relationship manager to confirm its rules with a policy screenshot.",
         "challenge": "Thirteen lender thresholds were missing. A polished interface could still produce a convincing match, but it could not supply the policy evidence behind that answer. I treated those gaps as restrictions on affected-lender release rather than letting the prototype guess.",
-        "role": "I authored the rule model, PRD and role journeys, using separate working builds for policy exploration and interaction design.",
+        "role": "I wrote the policy model and product requirements, then prototyped how students, partners and reviewers would handle a case.",
         "decision": "Restrict affected-lender release until policy is confirmed; verify uncertain evidence before matching.",
         "impact": "Original prototype and documented model; live lender/model decisions and completed release validation are not established.",
         "workflow": {
@@ -1563,25 +1608,24 @@
       ],
       "presentation": {
         "format": "case",
-        "resultsTitle": "Prototype scope and release restrictions",
+        "resultsTitle": "Prototype scope and open checks",
         "decisionBeats": [
           {
             "id": "decision",
-            "title": "Block a confident answer when policy is missing",
+            "title": "Hold a match until the rules are known",
             "sectionIds": [
               "build",
               "policy-and-launch"
             ],
             "body": [
-              "I chose deterministic lender gates for the first version and deferred machine-learning scoring until outcome data existed. The alternative would have made a plausible score easier to display while leaving the underlying eligibility uncertain. Relationship-manager confirmation, backed by a policy screenshot, was required before the five affected lenders could be released.",
-              "The model keeps each lender’s conditions visible: eligibility gates first, then a score bounded at 0–100 and five result tiers. Premium-university income exceptions, course factors and urgency adjustments remain policy inputs rather than reasons to improvise an answer. The same verified facts and rule version should produce the same result.",
-              "I separated policy exploration from interface scaffolding so each could be inspected independently. AI-assisted building describes how the working artifacts were produced; it does not mean the captured interface runs a live document model or makes a lender’s credit decision. The original role screens use sample data and scripted responses."
+              "The prototype checks lender eligibility first, then scores a case from 0 to 100 across five result tiers. A missing threshold blocks release for the lender concerned. I deferred machine learning until we had outcomes to learn from.",
+              "A relationship manager would confirm the lender policy. The account manager shown above has a different job. They inspect evidence in an individual application and can resolve exceptions before matching."
             ],
             "mainMediaIds": []
           },
           {
             "id": "delivery",
-            "title": "Make verification a real handoff",
+            "title": "Send uncertain documents to a reviewer",
             "sectionIds": [
               "delivery",
               "people-and-exceptions",
@@ -1589,10 +1633,9 @@
               "takeaway"
             ],
             "body": [
-              "A document can be recognized without its contents being reliable. The design separates classification, validation and verification. For example, an uncertain regional marksheet or scanned tax return must go to a KAM—an account manager reviewing the case—rather than silently becoming verified information. This is the intended handling of the documented example types, not an executed document-quality evaluation.",
-              "The role views explore different actions against one case model. A student supplies information; a partner submits and manages cases in bulk with payout context; a KAM inspects risk and service-level signals, checks evidence and resolves exceptions. The scripted screenshots show those jobs individually; they are not a recording of one case completing the full journey.",
-              "That choice adds a review step instead of maximizing apparent automation. It also makes unfinished work visible. The archived backlog includes rule-source consistency, a specified Punjab pincode rejection not yet wired into the application, 32 unsecured lender–applicant checklist combinations and a separate operational dashboard. None is presented as subsequently completed.",
-              "Before release, I would require approved lender fixtures, verification that cannot be bypassed and matching policy versions across builds. These are proposed gates. Document quality, permissions, score boundaries and recovery need their own evaluation; a software-test pass count cannot establish those results."
+              "A system can recognise a marksheet and still misread a grade. I separated document classification, validation and verification. An uncertain scan would go to an account manager for a human check.",
+              "Students supply information. Partners manage batches of applications and track payouts. Reviewers inspect risk flags and verify evidence. I used AI-assisted tools to build separate policy and interface prototypes. Each screen uses scripted responses and sample records.",
+              "A March 2026 archive records 145 passing assertions with mocked dependencies. I have not rerun those tests. They cover selected software behaviour and leave document accuracy, end-to-end checks and deployment unverified."
             ],
             "mainMediaIds": [
               "eduloans-prototype-student",
@@ -1637,7 +1680,39 @@
             "id": "chapter-judgment",
             "sectionId": "takeaway"
           }
-        ]
+        ],
+        "referenceGuide": {
+          "title": "EduLoans prototype records",
+          "chapters": [
+            {
+              "id": "software-validation-record",
+              "title": "Archived tests · March 2026"
+            },
+            {
+              "id": "evaluation-plan",
+              "title": "Proposed evaluation"
+            },
+            {
+              "id": "interaction-design",
+              "title": "Student, partner and reviewer screens"
+            },
+            {
+              "id": "release-backlog",
+              "title": "Open release checks"
+            },
+            {
+              "id": "defended-policy-choices",
+              "title": "Lender rules and scoring"
+            }
+          ]
+        },
+        "links": [
+          {
+            "href": "/github#project-eduloans",
+            "label": "Explore the public EduLoans prototype"
+          }
+        ],
+        "workAnchor": "project-cashkaro-eduloans-policy-workflow"
       },
       "engagement": {
         "title": "Make uncertainty explicit before automating it",
@@ -2031,7 +2106,7 @@
           "kind": "image",
           "src": "/work/architecture/lender-integration-handshake.svg",
           "alt": "A reference lending API handshake, from agreed partner metadata and caller identity through case permission, routing, lender status and reconciliation.",
-          "caption": "Authored integration reference: authentication, idempotency and callback controls illustrate review requirements; the exact delivered mechanisms are not established.",
+          "caption": "Illustrative bank handoff. The authentication, retry and callback controls are examples. The production implementation is unverified.",
           "width": 1440,
           "height": 760,
           "category": "diagram",
@@ -2066,9 +2141,9 @@
       },
       "visualSummary": {
         "title": "A lender connection that preserves the differences operations need",
-        "summary": "A common status is useful only if someone can still explain the lender’s response and the next action.",
+        "summary": "A bank says “received for review”. The borrower needs to know what happens next. The operations team needs the original lender reference, reason and response time.",
         "challenge": "Each lender brought different eligibility rules, status language and commercial commitments. A shared customer journey still needed to explain those differences after handoff. The question was what the platform could normalize without losing the context needed to act on a case.",
-        "role": "I joined engineering requirements, lender responsibilities and service commitments with daily reporting, disputes and payout reconciliation.",
+        "role": "I worked with lenders and engineering to agree on application stages, identity checks, service levels and payout reconciliation.",
         "decision": "Share eligibility, KYC, status and payout concerns while preserving partner-specific policy and response context.",
         "impact": "Documented integration requirements and operating ownership; exact deployed contracts and measured integration gains are not established.",
         "workflow": {
@@ -2094,22 +2169,23 @@
           "note": "The broader panel differs from the eight lender configurations in the EduLoans model."
         }
       },
-      "primaryMediaIds": [],
+      "primaryMediaIds": [
+        "lender-integration-handshake"
+      ],
       "presentation": {
         "format": "case",
-        "resultsTitle": "What changed and what remains uncertain",
+        "resultsTitle": "What we delivered",
         "decisionBeats": [
           {
             "id": "decision",
-            "title": "Normalize the meaning; retain the lender context",
+            "title": "Keep the lender’s exact response",
             "sectionIds": [
               "build",
               "contract"
             ],
             "body": [
-              "I identified eligibility, KYC handoff, application status and payout information as recurring concerns across lender connections. I worked with engineering on a common structure and with lender teams on policy, responsibilities and service commitments. That was an alternative to making each new partner another unrelated borrower journey.",
-              "The cost of a common status is that it can hide information. A platform stage has to remain understandable to the customer while retaining the lender’s reason, reference and timing for operations. The comparison below is illustrative: “received for review” is a successful handoff, not approval; “needs information” should identify the next evidence task without making the borrower start again.",
-              "The status example is illustrative, not a production schema."
+              "I worked with lenders and engineering to map eligibility checks, identity checks and status updates to steps a borrower could understand. The operations team still needed the original reason, reference and timestamp to investigate a delay.",
+              "For example, “received for review” means the bank has the case. Approval is a later decision. If a lender needs another document, the applicant should know which one to send and the team should know who will follow up. The examples below illustrate the mapping."
             ],
             "mainMediaIds": [],
             "mainTableCaptions": [
@@ -2118,16 +2194,15 @@
           },
           {
             "id": "delivery",
-            "title": "Own the exceptions after the endpoint responds",
+            "title": "Resolve the exceptions",
             "sectionIds": [
               "delivery",
               "team-and-records",
               "takeaway"
             ],
             "body": [
-              "I worked directly with engineering and partners on the modular lending stack, KYC responsibility, service levels and commercials. Rejection feedback could inform routing and product priorities. I also recruited across product, sales and operations, helping build the cross-functional capability for continuing partner follow-through.",
-              "Daily MIS joined lender-wise funnel performance, service-level tracking, payout reconciliation and disputes. The operating question continued after a request was accepted: which case was waiting, which partner commitment needed attention, and which commercial record remained unresolved? Those queues belonged in partner reviews as well as in the interface.",
-              "A successful API handoff does not mean a loan was approved, and disbursement does not prove marketplace revenue was earned or collected. That distinction is the practical reason for an operating owner around the shared contract. Reuse should reduce inconsistent handling without making it harder to explain what the lender actually said."
+              "I hired across product, sales and operations. With the team, I reviewed the funnel by lender, monitored service commitments, reconciled payouts and followed up on disputes each day.",
+              "A rejection could point to a routing problem. A recorded disbursement still needed to be checked against the partner’s payout terms. Those questions shaped our reviews with lender teams. The technical note reconstructs how an API could support those handoffs."
             ],
             "mainMediaIds": []
           }
@@ -2156,7 +2231,33 @@
             "id": "chapter-judgment",
             "sectionId": "takeaway"
           }
-        ]
+        ],
+        "referenceGuide": {
+          "title": "Lender handoff and operating notes",
+          "chapters": [
+            {
+              "id": "integration-auth-handshake",
+              "title": "Illustrative API handshake"
+            },
+            {
+              "id": "integration-metadata-contract",
+              "title": "Partner metadata"
+            },
+            {
+              "id": "integration-api-example",
+              "title": "Request and response"
+            },
+            {
+              "id": "integration-operating-controls",
+              "title": "Proposed controls"
+            },
+            {
+              "id": "integration-regulatory-boundary",
+              "title": "Review boundaries"
+            }
+          ]
+        },
+        "workAnchor": "project-cashkaro-lender-integration-operations"
       },
       "engagement": {
         "title": "Define the shared contract and the owner of exceptions",
@@ -2470,9 +2571,9 @@
       },
       "visualSummary": {
         "title": "Sharing lending rules without silently changing them",
-        "summary": "An architecture exploration: reuse a versioned evaluation while keeping policy changes behind a separate human decision.",
+        "summary": "I proposed a Model Context Protocol (MCP) server so chat and reviewer tools could check the same lending rules. Only an authorised reviewer could approve a change.",
         "challenge": "If a chat and reviewer tool depend on the same lending policy, separate rule implementations can disagree or require duplicate updates. I explored a common evaluation boundary; cross-interface demand and the choice of transport still need validation.",
-        "role": "I explored a reusable policy boundary from the EduLoans rule model and reviewed how feedback could inform a separately approved change.",
+        "role": "I used the EduLoans rules to design a shared check and a separate process for investigating lender feedback.",
         "decision": "Keep evaluation, feedback and policy approval as different operations.",
         "impact": "Architecture and illustrative contracts only; deployment, reuse and achieved outcomes are unverified.",
         "workflow": {
@@ -2504,34 +2605,32 @@
       ],
       "presentation": {
         "format": "note",
-        "resultsTitle": "What exists and what remains unverified",
+        "resultsTitle": "What still needs testing",
         "decisionBeats": [
           {
             "id": "decision",
-            "title": "Reuse an evaluation, not an interface",
+            "title": "Ask for a decision",
             "sectionIds": [
               "build",
               "service-boundary"
             ],
             "body": [
-              "I proposed letting intended clients—the student interaction, reviewer tools and possible future interfaces—ask the same versioned lending-policy service for an evaluation. The architecture direction places two business-rule engines behind one Model Context Protocol (MCP) server. A business-rule engine applies the explicit eligibility and scoring policy; MCP is one possible interface for exposing that capability to tool-using clients.",
-              "An illustrative contract takes an authorized, verified case and an explicit product and policy version. A chat and a reviewer could present the answer differently while receiving the same pre-check reasons and missing-input flags. This is a proposed example, not an executed cross-client comparison or a lender approval.",
-              "A conventional service API is a real alternative. Shared evaluation does not require MCP by itself. MCP would earn its added interface and authorization work only if intended tool-using clients need it and the service can demonstrate consistent versioned behaviour. That choice remains unresolved rather than being presented as an architectural inevitability."
+              "I proposed putting two rule engines behind a single server. A permitted client supplies a verified case, a product and a policy version. The tool would return the same pre-check reasons and missing details to a chat or a reviewer, even if the two interfaces present them differently.",
+              "A standard API could also share the rules. I would only add MCP if the intended tools needed that interface and could handle failures without inventing a decision."
             ],
             "mainMediaIds": []
           },
           {
             "id": "feedback",
-            "title": "Feedback requests review; it does not change policy",
+            "title": "Require approval to change a rule",
             "sectionIds": [
               "delivery",
               "feedback",
               "takeaway"
             ],
             "body": [
-              "A lender rejection might indicate missing information, unsuitable routing or an outdated rule. In an illustrative review, the first task is to identify which explanation fits the original case and policy version. A rejection should create evidence for investigation; it should not silently alter the next applicant’s evaluation.",
-              "I separated consumer evaluation from privileged policy change. Feedback can create a review item, but approval belongs to a separately authorized human workflow. The precise owner, operating procedure, version history and rollback mechanism still need to be defined and tested. Ordinary applicant clients must not inherit that authority.",
-              "A system can explain today’s evaluation without being allowed to rewrite tomorrow’s policy. Before a release claim, I would require consistent results for authorized inputs and versions, explicit failure handling without fabricated decisions, and reviewed changes with rollback. These are proposed checks, not measured results."
+              "A rejection might mean that a document is missing, the case went to the wrong lender, or a rule is out of date. A feedback event would open a review against the original case and rule version.",
+              "I would keep permission to evaluate cases separate from permission to approve a change. A human reviewer would have to authorise a new policy version. Approvals, version history and rollback all need testing before release."
             ],
             "mainMediaIds": []
           }
@@ -2561,6 +2660,30 @@
           {
             "id": "chapter-judgment",
             "sectionId": "takeaway"
+          }
+        ],
+        "referenceGuide": {
+          "title": "Proposed policy service",
+          "chapters": [
+            {
+              "id": "mcp-tool-contract-reference",
+              "title": "Tool contract"
+            },
+            {
+              "id": "mcp-authorisation-and-state",
+              "title": "Failure handling and approvals"
+            },
+            {
+              "id": "evaluation-plan",
+              "title": "Proposed evaluation"
+            }
+          ]
+        },
+        "workAnchor": "project-cashkaro-lending-mcp-feedback",
+        "links": [
+          {
+            "label": "Explore the separate EduLoans prototype",
+            "href": "/github#project-eduloans"
           }
         ]
       },
@@ -2689,43 +2812,58 @@
       },
       "visualSummary": {
         "title": "KuberX launch",
-        "summary": "Acquisition, onboarding, analytics and a business-payment action in one launch.",
+        "summary": "KuberX brought lending and payments into one app for small businesses. I followed the journey from the acquisition channel through sign-up to a first useful action.",
         "challenge": "Follow what happened after an SME user arrived.",
-        "role": "Launch journey, lending analytics, payments and P&L.",
+        "role": "I led onboarding, lending analytics and the payments launch, with responsibility for the P&L.",
         "decision": "Connect acquisition instrumentation and onboarding with product use.",
         "impact": "Reported first-month CAC reduction and savings are defined in the account, not added together.",
         "workflow": {
           "label": "Context",
-          "steps": [],
+          "steps": [
+            {
+              "title": "Reach a business",
+              "detail": "Track where each new sign-up came from."
+            },
+            {
+              "title": "Guide the first visit",
+              "detail": "Tailor onboarding to the needs of a small business."
+            },
+            {
+              "title": "Check activation",
+              "detail": "Review in-app actions alongside acquisition cost."
+            }
+          ],
           "note": "The written account describes the contribution; historical and retrospective evidence is identified separately."
         }
       },
-      "primaryMediaIds": [],
+      "primaryMediaIds": [
+        "workflow-diagram"
+      ],
       "presentation": {
         "format": "note",
         "resultsTitle": "Reported first-month acquisition results",
         "decisionBeats": [
           {
             "id": "decision",
-            "title": "Analytics and onboarding",
+            "title": "Follow the first action",
             "sectionIds": [
               "build",
               "events"
             ],
             "body": [
-              "I introduced MoEngage and app analytics across acquisition and activation. I worked with product and growth on targeted, gamified sign-up events and personalised SME onboarding. Those activities formed part of the same launch programme."
+              "I introduced MoEngage and app analytics to connect acquisition channels to sign-up, onboarding and activation. Product and growth then tailored onboarding to the needs of small businesses. The launch records do not identify the exact event used to count activation."
             ],
             "mainMediaIds": []
           },
           {
             "id": "delivery",
-            "title": "A payment action within KuberX",
+            "title": "Give a business a reason to return",
             "sectionIds": [
               "delivery",
               "launch-execution"
             ],
             "body": [
-              "I also partnered with engineering on Pay via Credit Card, while owning the launch journey and P&L. The capability let SME users make a business payment within the app. Its transaction value is a separate payments measure, not evidence that the acquisition cohort stayed or became profitable."
+              "A business could use KuberX to make a credit card payment. I worked with engineering on that feature alongside the onboarding changes. We tracked acquisition cost separately from payment volume."
             ],
             "mainMediaIds": []
           }
@@ -2738,7 +2876,24 @@
               "takeaway"
             ]
           }
-        ]
+        ],
+        "referenceGuide": {
+          "title": "KuberX launch record",
+          "chapters": [
+            {
+              "id": "launch-execution",
+              "title": "Launch sequence"
+            },
+            {
+              "id": "events",
+              "title": "Acquisition and activation"
+            },
+            {
+              "id": "results",
+              "title": "Costs and measurement limits"
+            }
+          ]
+        }
       },
       "engagement": {
         "title": "Connecting acquisition with the product journey",
@@ -2847,9 +3002,9 @@
       },
       "visualSummary": {
         "title": "KuberX credit-card payments",
-        "summary": "The SME business-payment capability within the wider launch.",
+        "summary": "KuberX let a small business use a credit card to make a business payment. The launch record reports ₹10 crore in first-week transactions.",
         "challenge": "Let an SME initiate a business payment through a credit card.",
-        "role": "Payment launch and customer journey, with engineering.",
+        "role": "I led the payment launch and designed the customer journey with engineering.",
         "decision": "Bring the payment capability into KuberX’s customer flow.",
         "impact": "Reported first-week transaction value: ₹10 crore; transaction state is unresolved.",
         "workflow": {
@@ -2865,14 +3020,13 @@
         "decisionBeats": [
           {
             "id": "decision",
-            "title": "The payment capability",
+            "title": "Preparing for launch",
             "sectionIds": [
               "build",
               "customer-and-capacity"
             ],
             "body": [
-              "I owned the launch and customer journey, partnering with engineering on a custom capability for SME business payments. The work covered business-payment requirements and expected launch traffic.",
-              "Pay via Credit Card launched within KuberX’s wider acquisition and onboarding programme. The companion launch note covers that work; this account concentrates on the customer payment task and the definition of the reported transaction value."
+              "I worked with engineering to define what a small business needed to pay by card and to plan for expected traffic. The launch record gives transaction volume without a throughput benchmark."
             ],
             "mainMediaIds": []
           }
@@ -2893,7 +3047,20 @@
               "takeaway"
             ]
           }
-        ]
+        ],
+        "referenceGuide": {
+          "title": "Payment note",
+          "chapters": [
+            {
+              "id": "customer-and-capacity",
+              "title": "Payment requirements"
+            },
+            {
+              "id": "results",
+              "title": "How to read transaction value"
+            }
+          ]
+        }
       },
       "engagement": {
         "title": "Working through a payment journey",
@@ -3109,7 +3276,7 @@
           "kind": "image",
           "src": "/work/workflows/absolute-silkroute-marketplace.svg",
           "alt": "Catalogue and discovery → Negotiation and price matching → Trade and compliance checks → Payment and operations → Shipment and transaction completion",
-          "caption": "Reconstructed orientation to the documented marketplace scope: discovery, negotiated terms and transaction execution. This is not a historical interface or proof of a specific schema.",
+          "caption": "Reconstructed trade workflow. The original screens and technical schema are unavailable.",
           "width": 1400,
           "height": 780,
           "provenance": {
@@ -3129,8 +3296,7 @@
       "featured": true,
       "relatedSlugs": [
         "absolute-trade-payments-erp",
-        "absolute-rural-credit-uli",
-        "absolute-ondc-credit-infrastructure"
+        "absolute-agri-input-institutional-commerce"
       ],
       "workType": "delivered",
       "executiveBrief": {
@@ -3141,9 +3307,9 @@
       },
       "visualSummary": {
         "title": "Helping commodity traders complete the trade",
-        "summary": "A digital catalogue could introduce two traders. Completing their trade still required negotiated terms, payment, documents and operations.",
+        "summary": "Commodity traders needed to agree on price and terms before checkout. SilkRoute connected those negotiations to payment and shipment. The trading programme reported $100M in GMV over nine months.",
         "challenge": "Farmers, farmer producer organisations and traders already found counterparties through brokers and messages. Moving discovery online would leave much of a large-ticket commodity transaction outside the product.",
-        "role": "Trader research, product requirements and delivery across the marketplace and transaction workflow.",
+        "role": "I researched how traders made deals and led product requirements across the marketplace, payments and trade operations.",
         "decision": "Keep direct negotiation and connect agreed terms to the trade record, payment and operational requirements, rather than model the transaction as a fixed-price retail checkout.",
         "impact": "$100M reported programme GMV over nine months; transaction value, not revenue.",
         "workflow": {
@@ -3171,45 +3337,44 @@
         "charts": []
       },
       "featuredOrder": 5,
-      "primaryMediaIds": [],
+      "primaryMediaIds": [
+        "workflow-diagram"
+      ],
       "presentation": {
         "decisionBeats": [
           {
             "id": "decision",
-            "title": "Negotiation before checkout",
+            "title": "Let the buyer and seller negotiate",
             "sectionIds": [
               "build",
               "discovery-to-negotiation"
             ],
             "body": [
-              "I researched farmers, farmer producer organisations and rural and small-town traders, including their existing processes and payment failures. Buyers and sellers already used brokers, messages and offline contracts. The problem was not simply making a larger catalogue available online; it was carrying an agreement through the rest of the trade.",
-              "I retained direct buyer–seller negotiation in the requirements. Large-ticket B2B terms had to be agreed before payment and operations could proceed. A fixed-price retail checkout was a poor model for that task.",
-              "That decision expanded the marketplace scope. Catalogue, discovery, negotiation and matching needed to connect with the trade record and payment requirements. I led product development across those mobile and web modules with the teams that operated the transaction."
+              "A listing can show what is available. A trader still needs to agree a price with the other party. In my research with farmers, producer organisations and small-town traders, those conversations happened through brokers, messages and offline contracts.",
+              "I kept direct negotiation in the mobile and web requirements. Both parties needed to reach an agreement before a payment request made sense. The agreed terms then had to follow the order through matching, payment and shipment."
             ],
             "mainMediaIds": []
           },
           {
             "id": "delivery",
-            "title": "Operating failures shaped the backlog",
+            "title": "Follow a failed payment",
             "sectionIds": [
               "delivery",
               "delivery-and-rollout"
             ],
             "body": [
-              "Live trading exposed issues that crossed product, finance and operations. I investigated payment failures and used that work to inform engineering priorities. The gateway and in-house ERP became part of the same transaction lifecycle, alongside customs and shipping documentation.",
-              "I managed the backlog in Jira and ran daily scrum with engineering. These were the delivery mechanisms around the product work, rather than evidence that meeting cadence itself improved performance.",
-              "Regional execution workshops with leadership brought local operating requirements into the common platform across India, Southeast Asia and the Middle East. Product, engineering, finance, operations and country teams participated. My responsibility was cross-functional product coordination, not line management of every participating team."
+              "When a payment failed, I investigated with finance, operations and engineering. We had to connect the gateway response to the right trade in our internal ERP and check what that meant for customs and shipping documents. I used those investigations to prioritise fixes in Jira and ran daily reviews with engineering."
             ],
             "mainMediaIds": []
           },
           {
             "id": "judgment",
-            "title": "Find where the transaction stops",
+            "title": "Keep regional requirements visible",
             "sectionIds": [
               "takeaway"
             ],
             "body": [
-              "For this marketplace, discovery was useful only if traders could carry agreed terms into execution. In similar work, I would start where a promising match stops becoming a completed transaction, then examine the payment, document and ownership handoffs around that point."
+              "I coordinated workshops with leadership and country teams across India, Southeast Asia and the Middle East. We had to decide which local operating requirements belonged in the shared platform. The question I kept coming back to was where a promising match stopped becoming a completed trade."
             ],
             "mainMediaIds": []
           }
@@ -3225,8 +3390,26 @@
           }
         ],
         "format": "case",
-        "resultsTitle": "Results and evidence",
-        "periodLabel": "Absolute tenure"
+        "resultsTitle": "Programme transaction value",
+        "periodLabel": "Absolute tenure",
+        "referenceGuide": {
+          "title": "SilkRoute trade records",
+          "chapters": [
+            {
+              "id": "silkroute-trade-lifecycle",
+              "title": "Trade lifecycle"
+            },
+            {
+              "id": "silkroute-marketplace-economics",
+              "title": "Marketplace economics"
+            },
+            {
+              "id": "delivery-and-rollout",
+              "title": "Regional rollout"
+            }
+          ]
+        },
+        "workAnchor": "project-absolute-silkroute-marketplace"
       },
       "engagement": {
         "title": "Discuss a similar problem",
@@ -3342,8 +3525,7 @@
       "featured": false,
       "relatedSlugs": [
         "absolute-silkroute-marketplace",
-        "absolute-agri-input-institutional-commerce",
-        "absolute-rural-credit-uli"
+        "absolute-agri-input-institutional-commerce"
       ],
       "workType": "delivered",
       "executiveBrief": {
@@ -3354,9 +3536,9 @@
       },
       "visualSummary": {
         "title": "Connecting commodity payments to the trade record",
-        "summary": "Finance and operations had to reconcile customer payments, internal trade records and shipping documents. I worked on gateway and ERP requirements across that workflow.",
+        "summary": "A buyer has paid, but the trade still looks open. I worked with finance and operations to trace the payment through the trade record and its shipping documents.",
         "challenge": "Cross-border payments, currencies and shipping requirements left transaction information spread across records. Finance and operations needed to understand what had been paid, what trade it belonged to and which operating checks remained.",
-        "role": "Payment-gateway and ERP requirements with engineering, finance, business and operations.",
+        "role": "I defined payment gateway and enterprise resource planning (ERP) requirements with engineering, finance and operations.",
         "decision": "Connect the customer transaction to its internal trade record and required documents, rather than treat successful payment as the end of the transaction.",
         "impact": "Historical records report operating improvements across the connected gateway, ERP and process programme; baselines and clock definitions are limited.",
         "workflow": {
@@ -3383,7 +3565,9 @@
         },
         "charts": []
       },
-      "primaryMediaIds": [],
+      "primaryMediaIds": [
+        "workflow-diagram"
+      ],
       "presentation": {
         "decisionBeats": [
           {
@@ -3416,12 +3600,12 @@
           },
           {
             "id": "judgment",
-            "title": "Investigate a transaction across records",
+            "title": "Trace a mismatch",
             "sectionIds": [
               "takeaway"
             ],
             "body": [
-              "For similar work, I would follow an unresolved transaction across the customer view, finance record and operational documents. First establish what each team believes happened, which reference or responsibility is missing, and who can resolve the difference."
+              "For an unresolved payment, I would start with what the buyer saw, match that transaction to its trade in the finance system and check which shipping records were still missing. A buyer receipt alone cannot settle all three questions."
             ],
             "mainMediaIds": []
           }
@@ -3429,7 +3613,30 @@
         "supportingGroups": [],
         "format": "case",
         "resultsTitle": "Reported operating changes",
-        "periodLabel": "Absolute tenure"
+        "periodLabel": "Absolute tenure",
+        "referenceGuide": {
+          "title": "Settlement workflow",
+          "chapters": [
+            {
+              "id": "trade-state",
+              "title": "Matching a payment to a trade"
+            },
+            {
+              "id": "documentation-and-service",
+              "title": "Documents and exceptions"
+            },
+            {
+              "id": "results",
+              "title": "Settlement timing and limits"
+            }
+          ]
+        },
+        "links": [
+          {
+            "label": "Background on the separate enterprise trade pilot",
+            "href": "/product/absolute-supporting-portfolio/references#reference-supporting-workstreams"
+          }
+        ]
       },
       "engagement": {
         "title": "Discuss a similar problem",
@@ -3547,7 +3754,7 @@
         },
         {
           "id": "upaj-walkthroughs",
-          "title": "Archived current RiskStac montage",
+          "title": "RiskStac walkthrough · October 2026",
           "body": [
             "Silent generated overview of the 13 October 2026 public RiskStac pages, not authenticated lender use."
           ],
@@ -3954,7 +4161,7 @@
         },
         {
           "id": "riskstac-current-journey",
-          "title": "Archived current RiskStac evaluation surface",
+          "title": "RiskStac product screens · October 2026",
           "body": [
             "The 2026 public page lets an institution inspect farm-credit reporting, monitoring and the advertised repayment-risk/insurance proposition, then reach an enquiry or business-login entry.",
             "The gallery records those current panels and their stated satellite, IoT, weather, climate and soil-health inputs. No authenticated lender journey, live risk calculation, backend recommendation or testimonial outcome was tested."
@@ -4673,9 +4880,8 @@
       ],
       "featured": false,
       "relatedSlugs": [
-        "absolute-upaj-international",
-        "absolute-rainfall-grid-insurance",
-        "cashkaro-lender-integration-operations"
+        "absolute-ondc-credit-infrastructure",
+        "absolute-farm-os-iot-gis"
       ],
       "workType": "delivered",
       "executiveBrief": {
@@ -4686,9 +4892,9 @@
       },
       "visualSummary": {
         "title": "Making farm information usable in lender appraisal",
-        "summary": "A functioning farm may have little formal income evidence. I led product work connecting agricultural assessment to a lender’s appraisal workflow.",
+        "summary": "A farmer has a productive plot and incomplete income records. What can a lender use to assess the farm? I helped turn parcel, weather and crop data into an assessment the bank could review.",
         "challenge": "A functioning farm could lack conventional income evidence, consistent land records or bureau history. Specialist agricultural information needed to become something an institution could interpret within its appraisal process.",
-        "role": "Agricultural assessment product and standardised lender-information handoff.",
+        "role": "I led the agricultural assessment product and the information exchange with lenders through the Unified Lending Interface (ULI). The lender made the credit decision.",
         "decision": "Connect the assessment output to the receiving lender’s information needs, while keeping national infrastructure and the lender’s approval decision under their respective owners.",
         "impact": "Documented assessment-product and lender-handoff contribution; unresolved programme reach and timing are not headline proof.",
         "workflow": {
@@ -4715,22 +4921,21 @@
         },
         "charts": []
       },
-      "primaryMediaIds": [],
+      "primaryMediaIds": [
+        "upaj-riskstac-data-inputs"
+      ],
       "presentation": {
         "decisionBeats": [
           {
             "id": "decision",
-            "title": "Agricultural evidence into an appraisal output",
+            "title": "Turn farm signals into an assessment",
             "sectionIds": [
               "build",
               "bank-information",
               "assessment-responsibility-boundary"
             ],
             "body": [
-              "The agricultural context combined weather, soil moisture, vegetation, historical yield and parcel-level signals. The product task was to connect specialist analysis with the output a lender needed, rather than ask the institution to assemble disconnected indicators.",
-              "I led the assessment-product work and its standardised information-sharing requirements with lender and data partners. The receiving appraisal workflow mattered as much as the availability of the underlying agricultural data.",
-              "The responsibility map separates the assessment product, permitted information exchange and the lender’s decision. It explains ownership at the handoff; it is not an implementation schema.",
-              "The Professional Profile reports 167 satellite indices. This is input scope, not predictive quality, calibrated credit risk or personal model authorship."
+              "Weather, soil moisture, vegetation and past yields each say something about a plot. I worked with lenders and data partners to define what an appraisal team could use from those observations. The team’s records mention 167 satellite indices. That number tells us how many inputs were available, without measuring credit risk or predictive accuracy."
             ],
             "mainMediaIds": [],
             "mainTableCaptions": [
@@ -4739,26 +4944,25 @@
           },
           {
             "id": "delivery",
-            "title": "Assessment, access and approval have different owners",
+            "title": "Separate the assessment from approval",
             "sectionIds": [
               "delivery",
               "integration"
             ],
             "body": [
-              "The integration work moved agricultural assessment towards information a lender could access in its own workflow. I worked on the standardised APIs and ULI information-sharing requirements described in the career record.",
-              "My responsibility was the risk-information product and partner handoff. RBIH supplied national infrastructure and data/service providers supplied permitted information or services. Lenders retained appraisal, approval and disbursement; the borrower supplied information and applicable consent.",
-              "Those are different contributions. The current RiskStac proposition, national ULI catalogue and my newly authored contract model are separate reference layers, rather than proof of a historical schema or every later capability."
+              "I worked on the standardised APIs and ULI requirements for passing an assessment into a bank’s workflow. The borrower provided information and consent. Data providers supplied the permitted records. RBIH provided the national infrastructure. The bank decided whether to approve and disburse a loan.",
+              "The October 2026 RiskStac screens show the public product after my time at Absolute. I have labelled my later proposed handoff separately in the supporting notes."
             ],
             "mainMediaIds": []
           },
           {
             "id": "judgment",
-            "title": "Begin with what the receiving team needs",
+            "title": "What happens when a record is incomplete?",
             "sectionIds": [
               "takeaway"
             ],
             "body": [
-              "A useful integration carries information the next team can act on. For another specialist-data product I would begin with the receiving workflow, then define the output, responsibility and exception questions at that handoff. Data volume alone would not answer whether the institution could use it."
+              "For a handoff today, I would first ask the lender which missing records require follow-up and who can resolve each one. I would then test whether a reviewer could distinguish a missing observation from an adverse assessment."
             ],
             "mainMediaIds": []
           }
@@ -4803,8 +5007,56 @@
           }
         ],
         "format": "case",
-        "resultsTitle": "Documented contribution",
-        "periodLabel": "Absolute tenure"
+        "resultsTitle": "What the assessment established",
+        "periodLabel": "Absolute tenure",
+        "referenceGuide": {
+          "title": "RiskStac and the lending handoff",
+          "chapters": [
+            {
+              "id": "riskstac-current-journey",
+              "title": "RiskStac screens · October 2026"
+            },
+            {
+              "id": "upaj-walkthroughs",
+              "title": "RiskStac walkthrough"
+            },
+            {
+              "id": "risk-information-layer-contract",
+              "title": "Proposed handoff"
+            },
+            {
+              "id": "uli-walkthroughs",
+              "title": "ULI videos"
+            },
+            {
+              "id": "uli-actors-and-journey",
+              "title": "ULI participants"
+            },
+            {
+              "id": "uli-asynchronous-land-records",
+              "title": "Land records"
+            },
+            {
+              "id": "uli-service-map",
+              "title": "Services"
+            },
+            {
+              "id": "uli-current-updates",
+              "title": "Updates"
+            },
+            {
+              "id": "uli-history-and-scale",
+              "title": "National figures"
+            }
+          ]
+        },
+        "workAnchor": "project-absolute-rural-credit-uli",
+        "links": [
+          {
+            "label": "Institutional data flow proposal",
+            "href": "/product/absolute-supporting-portfolio/references#reference-institutional-data-flow"
+          }
+        ]
       },
       "engagement": {
         "title": "Discuss a similar problem",
@@ -4926,37 +5178,39 @@
       },
       "visualSummary": {
         "title": "Exploring agricultural-risk capability for SME credit",
-        "summary": "During my Absolute tenure, I contributed to product definition and collaboration with ONDC leadership around a different borrower and partner ecosystem.",
+        "summary": "Could a partner use agricultural risk information when assessing a small business on the Open Network for Digital Commerce (ONDC)? This proposal explored what would need to change.",
         "challenge": "The work explored whether agricultural-risk capability could serve SME credit. The first question was what would have to change when borrower evidence and partner requirements changed.",
-        "role": "Product-definition collaboration with ONDC leadership; deployment is not established.",
+        "role": "I worked with ONDC leadership on product definition. The available records cover discussions and design only.",
         "decision": "Examine the receiving user, evidence and partner requirements before assuming an agricultural configuration can transfer.",
         "impact": "Documented exploration and product-definition workstream; pilot acceptance and production release are not established.",
         "workflow": {
           "label": "How the work connects",
           "steps": [
             {
-              "title": "Review",
-              "detail": "Existing risk primitives"
+              "title": "Check the evidence",
+              "detail": "Which facts can a small business supply?"
             },
             {
-              "title": "Adapt",
-              "detail": "SME evidence and ecosystem requirements"
+              "title": "Ask the partner",
+              "detail": "What does the lender need to assess that business?"
             },
             {
-              "title": "Define",
-              "detail": "Institutional product workstream"
+              "title": "Define the proposal",
+              "detail": "Identify which risk checks could be adapted."
             }
           ],
           "note": "Proposal scope; rural-credit outcomes are not transferred to this workstream."
         },
         "charts": []
       },
-      "primaryMediaIds": [],
+      "primaryMediaIds": [
+        "workflow-diagram"
+      ],
       "presentation": {
         "decisionBeats": [
           {
             "id": "workstream",
-            "title": "Product-definition workstream",
+            "title": "What would a partner need?",
             "sectionIds": [
               "build",
               "changed-context",
@@ -4965,17 +5219,14 @@
               "takeaway"
             ],
             "body": [
-              "This was a different borrower setting, not a claim to have launched ONDC lending. The documented contribution is collaboration and product definition; the evidence does not identify a reusable module, changed requirement or accepted architecture in enough detail to present it as a delivery case.",
-              "The Professional Profile records collaboration with ONDC leadership and a risk-adaptation workstream. A historical workshop output, specification excerpt or partner acceptance record is not available for publication.",
-              "Current reflection: begin with what an SME borrower can evidence, what the receiving partner requires and where responsibility lies. These are questions I would use to test reuse, not a historical design comparison supplied by the source.",
-              "My current approach is to test the receiving workflow before the existing capability. The fuller agricultural-risk case shows a documented assessment-to-lender product remit."
+              "A small business and a farm can present very different evidence of income. Before reusing an assessment, I would check which facts the borrower could provide, which ones a partner needed and who was responsible for resolving gaps."
             ],
             "mainMediaIds": []
           }
         ],
         "supportingGroups": [],
         "format": "note",
-        "resultsTitle": "Workstream status",
+        "resultsTitle": "Partner discussions",
         "periodLabel": "Absolute tenure",
         "legacyChapterTargets": [
           {
@@ -4990,7 +5241,20 @@
             "id": "chapter-judgment",
             "sectionId": "takeaway"
           }
-        ]
+        ],
+        "referenceGuide": {
+          "title": "ONDC proposal",
+          "chapters": [
+            {
+              "id": "changed-context",
+              "title": "Partner requirements"
+            },
+            {
+              "id": "scope",
+              "title": "Proposal scope"
+            }
+          ]
+        }
       },
       "engagement": {
         "title": "Discuss a similar problem",
@@ -5252,9 +5516,9 @@
       },
       "visualSummary": {
         "title": "Giving farmers a reason to return to Upaj",
-        "summary": "Retention had remained flat for thirteen months. I led a revamp around useful farm information, simpler entry and reasons to return.",
+        "summary": "Farmers opened Upaj to check a field or look up a market price. A later account reports that we cut the steps to enter the app from 11 to 3.",
         "challenge": "Day-14 and Day-30 retention had stayed flat for thirteen months. Monitoring a farm, checking mandi prices and finding relevant information were recurring tasks, but usefulness also depended on reaching them from a constrained phone.",
-        "role": "Farmer experience, creator content, lifecycle communication and platform monetisation.",
+        "role": "I led the redesign of the farmer experience, including market information, creator content and notifications.",
         "decision": "Organise the experience around repeated farmer tasks, with content distribution, contextual notifications and access work supporting the route to those tasks.",
         "impact": "Reported D14 and D30 improvement over three months; definitions and feature-level attribution are limited.",
         "workflow": {
@@ -5279,47 +5543,63 @@
           ],
           "note": "Experience and communication changes formed one programme; individual feature effects were not isolated."
         },
-        "charts": []
+        "charts": [
+          {
+            "id": "upaj-entry-steps",
+            "title": "Steps to enter Upaj",
+            "kind": "comparison",
+            "unit": "steps",
+            "values": [
+              {
+                "label": "Earlier entry",
+                "value": 11
+              },
+              {
+                "label": "Revised entry",
+                "value": 3
+              }
+            ],
+            "note": "A later account describes these step counts. The breakdown of the eight steps removed or deferred is unavailable."
+          }
+        ]
       },
-      "primaryMediaIds": [],
+      "primaryMediaIds": [
+        "upaj-growstac-personalised"
+      ],
       "presentation": {
         "decisionBeats": [
           {
             "id": "decision",
-            "title": "Useful tasks and content distribution",
+            "title": "Make the next visit useful",
             "sectionIds": [
               "build",
               "recurring-use"
             ],
             "body": [
-              "We organised the revamp around three repeated tasks: observing the farm, checking mandi prices and finding relevant information. Monitoring, market information and a new notification structure belonged to that experience, rather than treating the visual refresh as a separate result.",
-              "Content had its own distribution choice. Rural creators and influencers contributed to the library. Videos longer than a minute used YouTube; shorter formats used a custom CDN. The choice connected content length, distribution and the mobile experience.",
-              "I joined information features and creator content with design, engineering and lifecycle communication. The programme addressed the route to useful information and the reason to return to it together."
+              "Farmers could check a plot, look up mandi prices or watch a short clip from a rural creator. I worked with design, engineering and the communications team to make those tasks easy to reach. Videos over a minute went to YouTube. We served shorter clips through a custom content delivery network."
             ],
             "mainMediaIds": []
           },
           {
             "id": "delivery",
-            "title": "Access on constrained phones",
+            "title": "Make entry easier on low-end phones",
             "sectionIds": [
               "delivery",
               "constraints"
             ],
             "body": [
-              "Useful information still had to be reachable on constrained Android phones. Later portfolio material describes entry reducing from eleven steps to three, alongside attention to app size and cold-start behaviour. These were access changes, not a separately measured onboarding-conversion result.",
-              "The same later material describes crop-cycle triggers for notifications. The intended mechanism was to bring a farmer back when information became relevant. This is distinct from assuming that more prompts alone create a reason to return.",
-              "Platform monetisation remained in my remit. The historical result concerns the combined experience programme; it does not isolate revenue or engagement effects for one notification, content format or entry change."
+              "We worked on app size, the time it took to open the app and the number of steps before someone could use it. A later account also describes alerts timed to the crop cycle so a farmer had a reason to check the app that day."
             ],
             "mainMediaIds": []
           },
           {
             "id": "judgment",
-            "title": "Reason to return, then route to the task",
+            "title": "Check whether farmers come back",
             "sectionIds": [
               "takeaway"
             ],
             "body": [
-              "For another retention problem I would begin with the task worth repeating, then inspect the effort between the user and that task. In Upaj, farm information, market prices and content gave that investigation a concrete starting point; lifecycle messages helped people reach it."
+              "I would compare repeat visits across similar groups of users on different phones and network conditions. We changed several parts of Upaj together, so the retention figures cannot tell us how much one alert, video format or entry change contributed."
             ],
             "mainMediaIds": []
           }
@@ -5336,7 +5616,25 @@
         ],
         "format": "case",
         "resultsTitle": "Reported programme results",
-        "periodLabel": "Absolute tenure"
+        "periodLabel": "Absolute tenure",
+        "referenceGuide": {
+          "title": "Upaj product notes",
+          "chapters": [
+            {
+              "id": "constraints",
+              "title": "Entry steps on constrained phones"
+            },
+            {
+              "id": "upaj-engagement-measurement",
+              "title": "Retention and cohorts"
+            },
+            {
+              "id": "upaj-product-and-data-layers",
+              "title": "Product and data layers"
+            }
+          ]
+        },
+        "workAnchor": "upaj-stack-title"
       },
       "engagement": {
         "title": "Discuss a similar problem",
@@ -5655,9 +5953,8 @@
       ],
       "featured": false,
       "relatedSlugs": [
-        "absolute-upaj-farmer-experience",
         "absolute-crop-health-ai",
-        "absolute-rural-credit-uli"
+        "absolute-upaj-farmer-experience"
       ],
       "workType": "delivered",
       "executiveBrief": {
@@ -5668,9 +5965,9 @@
       },
       "visualSummary": {
         "title": "Designing monitoring for indoor and open-field farms",
-        "summary": "Both settings needed a view of farm conditions, but indoor sensors and outdoor parcel information could not be treated as interchangeable inputs.",
+        "summary": "Indoors, a grower needs a reading from a particular sensor. Outdoors, the same grower needs to know which parcel a satellite observation describes.",
         "challenge": "Indoor growers and open-field farmers needed information about conditions in different environments. One setting supplied sensor/controller information; the other depended on parcel-level geospatial monitoring.",
-        "role": "Farm OS product requirements and farmer-facing monitoring workflows.",
+        "role": "I defined the monitoring requirements and how growers would see the condition of their farms.",
         "decision": "Preserve each environment’s information needs rather than assume one sensor, data view or action model fits every farm.",
         "impact": "Documented indoor sensor/controller information and parcel-level outdoor monitoring; no isolated performance result.",
         "workflow": {
@@ -5693,7 +5990,9 @@
         },
         "charts": []
       },
-      "primaryMediaIds": [],
+      "primaryMediaIds": [
+        "workflow-diagram"
+      ],
       "presentation": {
         "decisionBeats": [
           {
@@ -5761,7 +6060,29 @@
             "id": "chapter-judgment",
             "sectionId": "takeaway"
           }
-        ]
+        ],
+        "referenceGuide": {
+          "title": "Farm OS monitoring notes",
+          "chapters": [
+            {
+              "id": "monitoring-scope-comparison",
+              "title": "Indoor and outdoor data"
+            },
+            {
+              "id": "two-environments",
+              "title": "Grower tasks"
+            },
+            {
+              "id": "upaj-walkthroughs",
+              "title": "Later GrowStac walkthrough"
+            },
+            {
+              "id": "growstac-current-journey",
+              "title": "GrowStac screens · October 2026"
+            }
+          ]
+        },
+        "workAnchor": "upaj-stack-title"
       },
       "engagement": {
         "title": "Discuss a similar problem",
@@ -5995,7 +6316,7 @@
           "kind": "image",
           "src": "/work/workflows/absolute-crop-health-ai-delivery.svg",
           "alt": "Delivered: offline leaf capture, compression and synchronisation after reconnection, then diagnosis. Separate intended extension: agronomy playbooks and conversational advice.",
-          "caption": "Capture offline; receive diagnosis after reconnection. The advisory extension is shown separately as intended work.",
+          "caption": "Reconstructed field workflow. Farmers received a diagnosis after reconnecting. Conversational advice was a proposed extension.",
           "width": 520,
           "height": 620,
           "provenance": {
@@ -6015,8 +6336,7 @@
       "featured": true,
       "relatedSlugs": [
         "absolute-farm-os-iot-gis",
-        "absolute-upaj-farmer-experience",
-        "absolute-rainfall-grid-insurance"
+        "absolute-upaj-farmer-experience"
       ],
       "workType": "delivered",
       "executiveBrief": {
@@ -6027,9 +6347,9 @@
       },
       "visualSummary": {
         "title": "Making crop diagnosis usable in the field",
-        "summary": "A farmer could capture a leaf offline. The product still had to return an answer after reconnection and make the next step understandable.",
+        "summary": "Farmers could photograph a leaf offline and receive a diagnosis when the phone reconnected. The team worked with 500K+ images across 14 crops. Those figures describe the dataset.",
         "challenge": "A diagnosis product had to work where the farmer needed help, including on constrained phones with uneven connectivity. A crop label alone would not resolve the practical question of what to do next.",
-        "role": "Product delivery across the farmer journey, with engineering, modelling and agronomy teams.",
+        "role": "I led delivery of the farmer journey with engineers, modelling specialists and agronomists. Conversational advice remained planned work.",
         "decision": "Separate the moment of image capture from network availability, then distinguish delivered diagnosis from intended advisory extensions.",
         "impact": "Reported offline capture and diagnosis after reconnection, with 500K+ images across 14 crops; no diagnostic-quality result is established.",
         "workflow": {
@@ -6064,16 +6384,13 @@
         "decisionBeats": [
           {
             "id": "decision",
-            "title": "Offline capture, diagnosis after reconnection",
+            "title": "Take the photo when the problem is visible",
             "sectionIds": [
               "build",
               "capture-to-advice"
             ],
             "body": [
-              "The delivered flow let a farmer photograph a leaf offline and receive the diagnosis when the phone reconnected. That separated evidence collection from connection availability, rather than require both to happen at the same moment.",
-              "The product question extended beyond whether a model could identify a condition. A usable journey needed an obtainable photograph, a path back to the answer and a clear boundary around what that answer established.",
-              "Crop-specific field playbooks and an OpenAI API-powered conversational layer were intended to connect the diagnosis to practical guidance. The records do not establish their production release. They are not presented as a delivered assistant or a measured reduction in support work.",
-              "Low-end phones and inference efficiency were delivery constraints alongside connectivity. The account does not include a publishable retry/recovery trace or a defined low-confidence threshold, so those details remain proposed validation questions rather than historical controls."
+              "A farmer standing next to a damaged plant might have no signal. We let the farmer capture the leaf there and then. The diagnosis came back once the phone reconnected. We also had to account for low-end devices and the time needed to process an image."
             ],
             "mainMediaIds": [
               "workflow-diagram"
@@ -6081,26 +6398,24 @@
           },
           {
             "id": "delivery",
-            "title": "Connect specialist review to the farmer journey",
+            "title": "Work with agronomists on the evidence",
             "sectionIds": [
               "delivery",
               "dataset-and-experts"
             ],
             "body": [
-              "The project included image curation, labelling and an agronomist review loop. Specialists helped establish the meaning of labels while engineering and modelling colleagues delivered the technical capability.",
-              "My product remit connected that work with the farmer’s help-seeking flow: what evidence could be collected, when an answer could return and how the result could be understood. It does not imply that I personally trained the models or created every annotation.",
-              "The reported dataset covered more than 500,000 images across fourteen crops. That demonstrates the described data scope, not class balance, held-out performance or suitability for every image quality and field condition. The source does not contain a publishable requirement example from the agronomy review."
+              "Agronomists helped curate, label and review the images. I worked with the engineering and modelling teams on how someone could collect a usable photograph, get back to the answer and understand its limits. Dataset size alone cannot tell us how the model handles a blurred leaf or an underrepresented condition."
             ],
             "mainMediaIds": []
           },
           {
             "id": "judgment",
-            "title": "The path from prediction to action",
+            "title": "Decide when to ask for a better image",
             "sectionIds": [
               "takeaway"
             ],
             "body": [
-              "For an AI product like this I would examine the point of action: can someone collect usable evidence, recover from a failed connection, understand the answer’s limits and take an appropriate next step? Those product decisions belong beside the model output, rather than follow it as interface polish."
+              "For a future evaluation, I would compare the model’s answers with expert assessments for each crop, including poor-quality photographs. I would test when to request a new image and when to escalate uncertainty. Crop-specific playbooks and conversational guidance were planned extensions."
             ],
             "mainMediaIds": []
           }
@@ -6122,8 +6437,30 @@
           }
         ],
         "format": "case",
-        "resultsTitle": "Documented delivery scope",
-        "periodLabel": "Absolute tenure"
+        "resultsTitle": "Delivery and dataset scope",
+        "periodLabel": "Absolute tenure",
+        "referenceGuide": {
+          "title": "Crop-health records",
+          "chapters": [
+            {
+              "id": "evaluation-plan",
+              "title": "Proposed image-quality and expert checks"
+            },
+            {
+              "id": "dataset-and-experts",
+              "title": "Dataset and expert review"
+            },
+            {
+              "id": "capture-to-advice",
+              "title": "Offline capture and diagnosis"
+            },
+            {
+              "id": "growstac-advisory",
+              "title": "Later GrowStac material"
+            }
+          ]
+        },
+        "workAnchor": "project-absolute-crop-health-ai"
       },
       "engagement": {
         "title": "Discuss a similar problem",
@@ -6387,7 +6724,7 @@
       },
       "visualSummary": {
         "title": "Connecting local rainfall data to insurance pricing",
-        "summary": "The starting rainfall data used a 25 km grid. My product work connected a finer 10 km × 10 km model with validation and an actuarial pricing task.",
+        "summary": "How local should rainfall data be for an insurance pricing table? We combined satellite and weather station readings to move from a 25 km grid to 10 km × 10 km cells.",
         "challenge": "A rainfall grid can group nearby locations even when their conditions differ. More local information would matter only if it was valid and usable for the insurance-pricing decision.",
         "role": "Rainfall-data requirements, ground-truth validation and actuarial collaboration.",
         "decision": "Develop a finer grid from the available rainfall inputs and connect validation to premium tables, rather than treat spatial resolution as an accuracy or business result.",
@@ -6412,7 +6749,9 @@
         },
         "charts": []
       },
-      "primaryMediaIds": [],
+      "primaryMediaIds": [
+        "workflow-diagram"
+      ],
       "presentation": {
         "decisionBeats": [
           {
@@ -6475,7 +6814,28 @@
             "id": "chapter-judgment",
             "sectionId": "takeaway"
           }
-        ]
+        ],
+        "referenceGuide": {
+          "title": "Rainfall and insurance records",
+          "chapters": [
+            {
+              "id": "data-to-pricing",
+              "title": "From grid to pricing"
+            },
+            {
+              "id": "results",
+              "title": "Historical scope and sandbox"
+            },
+            {
+              "id": "upaj-walkthroughs",
+              "title": "Later FinStac walkthrough"
+            },
+            {
+              "id": "finstac-current-distribution",
+              "title": "FinStac screens · October 2026"
+            }
+          ]
+        }
       },
       "engagement": {
         "title": "Discuss a similar problem",
@@ -6641,9 +7001,9 @@
       },
       "visualSummary": {
         "title": "Adapting Upaj for Brazil and Malaysia",
-        "summary": "Taking an Indian product configuration abroad meant revisiting language, units, environmental information and institutional requirements together.",
+        "summary": "What changes when a farm product crosses borders? We adapted units, local weather and soil information alongside Portuguese in Brazil and Bahasa Malaysia in Malaysia.",
         "challenge": "An existing product configuration could not simply be translated and shipped. The meaning of its inputs and the institutional workflow around its outputs could change with the market.",
-        "role": "Product adaptation and regional partner delivery with engineering and data teams.",
+        "role": "I worked with regional partners, engineering and data teams. The production status of individual modules is unknown.",
         "decision": "Treat language and local information as part of the product configuration, and check the receiving institution’s requirements before assuming the Indian setup can be reused.",
         "impact": "Self-reported deployment in Brazil and Malaysia; partner milestones are not a verified regional adoption or revenue result.",
         "workflow": {
@@ -6670,7 +7030,9 @@
         },
         "charts": []
       },
-      "primaryMediaIds": [],
+      "primaryMediaIds": [
+        "workflow-diagram"
+      ],
       "presentation": {
         "decisionBeats": [
           {
@@ -6724,7 +7086,24 @@
             "id": "chapter-judgment",
             "sectionId": "takeaway"
           }
-        ]
+        ],
+        "referenceGuide": {
+          "title": "Regional product notes",
+          "chapters": [
+            {
+              "id": "country-scope-comparison",
+              "title": "Brazil and Malaysia"
+            },
+            {
+              "id": "localisation",
+              "title": "Local data requirements"
+            },
+            {
+              "id": "institutional-delivery",
+              "title": "Partner milestones"
+            }
+          ]
+        }
       },
       "engagement": {
         "title": "Discuss a similar problem",
@@ -6920,7 +7299,7 @@
       },
       "visualSummary": {
         "title": "Launching an agri-input store with the operations behind it",
-        "summary": "A catalogue was useful only if purchasing, stock and store operations could fulfil the offer. I led the commerce launch with operations, purchasing and finance.",
+        "summary": "A customer can only buy what a store can supply. For a launch covering 2,000+ SKUs and 200 stores, I tied the catalogue to procurement, stock availability and fulfilment.",
         "challenge": "An agri-input catalogue makes a promise about what a customer can obtain. Purchasing, available stock, store operations and finance had to support the offer on the screen.",
         "role": "Commerce product launch with operations, purchasing and finance.",
         "decision": "Define the customer surface and its physical fulfilment dependencies together, rather than treat the catalogue as a standalone digital launch.",
@@ -6945,32 +7324,32 @@
         },
         "charts": []
       },
-      "primaryMediaIds": [],
+      "primaryMediaIds": [
+        "workflow-diagram"
+      ],
       "presentation": {
         "decisionBeats": [
           {
             "id": "decision",
-            "title": "Launch the offer and its physical dependencies together",
+            "title": "Make stock part of the offer",
             "sectionIds": [
               "build",
               "commerce-launch"
             ],
             "body": [
-              "The product decision was to treat catalogue delivery and physical readiness as one launch problem. A listing could not be useful if the purchasing, stock and store network could not support the customer offer.",
-              "I coordinated that work with operations, purchasing and finance alongside the digital surface. Product definition therefore crossed the catalogue, the commercial operation and the physical network that would fulfil it."
+              "I worked with purchasing, operations and finance on what a store could actually fulfil. We had to align catalogue entries with procurement, stock and physical distribution as part of the same launch."
             ],
             "mainMediaIds": []
           },
           {
             "id": "delivery",
-            "title": "What this launch establishes",
+            "title": "Keep institutional work separate",
             "sectionIds": [
               "delivery",
               "takeaway"
             ],
             "body": [
-              "A customer-facing catalogue is an operating promise. In a similar launch I would define purchasing, stock, store and finance dependencies with the customer journey, then agree what must be ready before that promise is made.",
-              "The wider institutional remit involved different product settings. World Bank, JICA, Assam fisheries monitoring and Bank of Brazil are recorded separately in the supporting archive. Their names and a Tamil Nadu capability deck are not evidence of the store-launch result."
+              "I also worked on institutional products with different users and operating requirements. The accompanying proposals describe those settings separately from the store launch."
             ],
             "mainMediaIds": []
           }
@@ -6998,6 +7377,29 @@
           {
             "id": "chapter-judgment",
             "sectionId": "takeaway"
+          }
+        ],
+        "referenceGuide": {
+          "title": "Store launch and institutional work",
+          "chapters": [
+            {
+              "id": "commerce-launch",
+              "title": "Store launch"
+            },
+            {
+              "id": "results",
+              "title": "Reported sales and limits"
+            },
+            {
+              "id": "institutional-service-map",
+              "title": "Separate institutional proposals"
+            }
+          ]
+        },
+        "links": [
+          {
+            "label": "Institutional proposal and pilot scope",
+            "href": "/product/absolute-supporting-portfolio/references#reference-institutional-proposal-boundaries"
           }
         ]
       },
@@ -7065,7 +7467,7 @@
         },
         {
           "id": "supporting-workstreams",
-          "title": "Workstream and source index",
+          "title": "Research and operating notes · dates vary",
           "body": [
             "The following index lists each additional workstream once. Where the compilation does not establish individual ownership or a complete delivery record, the item remains team/company context."
           ],
@@ -7122,7 +7524,7 @@
         },
         {
           "id": "institutional-data-flow",
-          "title": "Historical institutional data-flow proposal",
+          "title": "Institutional data proposal · date unrecorded",
           "body": [
             "The proposal describes permissioned farmer/land information and analytical observations feeding institutional APIs. Its six layers are farmer entry; consent and registries; observations; analysis; institutional APIs; and commercial operation. Access and billing concepts remain proposed.",
             "The source names Sentinel-1/2, Landsat, SRTM, MODIS, ERA, IMD and MOSDAC, plus proprietary IoT, soil samples and crop-recipe work. These are company data-stack descriptions, not personal authorship of every layer. The architecture is retained as historical proposal context."
@@ -7177,7 +7579,7 @@
         },
         {
           "id": "institutional-proposal-boundaries",
-          "title": "Tamil Nadu institutional proposal",
+          "title": "Proposed pilot · date unrecorded",
           "body": [
             "The historical proposal targets institutional access to farm information, advisory and monitoring. Its proposed pilot includes geofencing, KYC/transliteration, farm-health information, monitoring, loan/SOP alerts, insurance, bank-lien and input-loan information, and seven-day weather advisory.",
             "API/wrapper and acceptance expectations are included with timing “as mutually agreed”. Potential users include banks, rural NBFCs, fintechs, government bodies, NGOs, farmers and insurers. The source does not establish acceptance, production deployment or NPA impact.",
@@ -7312,9 +7714,9 @@
       },
       "visualSummary": {
         "title": "Absolute / Upaj: background and source archive",
-        "summary": "Historical presentations and workstream notes behind selected cases, with proposal, company-context and contribution boundaries attached to each item.",
+        "summary": "This index connects Absolute’s historical institutional proposals and team research to the decisions behind farm monitoring, commerce and credit.",
         "challenge": "These materials provide background for selected product cases. They include company capability presentations, proposals and additional workstream notes with different dates and ownership records.",
-        "role": "Background material; contribution and maturity are identified per item.",
+        "role": "The accompanying cases identify what I owned. The presentation describes the company’s wider capabilities.",
         "decision": "Use the material to inspect a particular case or institutional proposal, not to infer a consolidated personal impact total.",
         "impact": "Artifact status is recorded per item; no consolidated impact total.",
         "workflow": {
@@ -7337,7 +7739,9 @@
         },
         "charts": []
       },
-      "primaryMediaIds": [],
+      "primaryMediaIds": [
+        "absolute-institutional-overview-2"
+      ],
       "presentation": {
         "decisionBeats": [],
         "supportingGroups": [
@@ -7392,7 +7796,39 @@
             "id": "chapter-judgment",
             "sectionId": "takeaway"
           }
-        ]
+        ],
+        "referenceGuide": {
+          "title": "Absolute research index",
+          "chapters": [
+            {
+              "id": "institutional-data-flow",
+              "title": "Proposed data flow"
+            },
+            {
+              "id": "institutional-proposal-boundaries",
+              "title": "Pilot proposal"
+            },
+            {
+              "id": "supporting-workstreams",
+              "title": "Workstream table"
+            }
+          ]
+        },
+        "links": [
+          {
+            "href": "/product/absolute-agri-input-institutional-commerce",
+            "label": "Store launch and inventory"
+          },
+          {
+            "href": "/product/absolute-rural-credit-uli",
+            "label": "Lender appraisal"
+          },
+          {
+            "href": "/product/absolute-trade-payments-erp",
+            "label": "Trade settlement"
+          }
+        ],
+        "suppressPeriod": true
       },
       "engagement": {
         "title": "Discuss a similar problem",
@@ -7991,7 +8427,7 @@
       "heroMediaId": "urbankhet-storefront-excerpt",
       "relatedSlugs": [
         "urbankhet-covid-pivot",
-        "absolute-silkroute-marketplace"
+        "urbankhet-incubation-funding"
       ],
       "workType": "delivered",
       "executiveBrief": {
@@ -8002,9 +8438,9 @@
       },
       "visualSummary": {
         "title": "UrbanKhet: fresh-produce orders and delivery",
-        "summary": "From the first 44 customers to a web storefront and distributed fulfilment.",
+        "summary": "I found UrbanKhet’s first 44 customers by hand. Then I built a storefront where households could choose a produce pack and schedule delivery, alongside a supply business for larger buyers.",
         "challenge": "A produce order depends on perishable supply and delivery.",
-        "role": "Founder: product, sourcing, fulfilment and P&L.",
+        "role": "I founded UrbanKhet and ran the product, sourcing, fulfilment and P&L.",
         "decision": "Move into produce supply and build the operating service around the order.",
         "impact": "Household subscriptions and business supply; operating results are qualified in the case.",
         "workflow": {
@@ -8039,15 +8475,14 @@
         "decisionBeats": [
           {
             "id": "decision",
-            "title": "From the first customers to household packs",
+            "title": "One harvest, two types of order",
             "sectionIds": [
               "build",
               "early-demand"
             ],
             "body": [
-              "I acquired the first 44 customers manually. Farmer supply developed through cold outreach and local relationships, so I was building the two sides of the service before there was an established customer base. Moving from terrace farming into produce supply meant taking responsibility for what arrived at someone’s door, rather than asking that customer to do the growing.",
-              "I built household subscriptions and business supply around that operation. They were different relationships: a household pack served a recurring domestic need, while a hotel or marketplace ordered for a different volume and specification. Both still depended on the same perishable supply reaching the customer in usable condition.",
-              "The two company posts show the offer at different moments. Sorted-Packs, published in April 2020, explains curated vegetable combinations and household proportions. The October 2020 Khet Direct launch presents subscription packs and an eight-hour harvest-to-home promise. They show how the service was packaged and communicated; they do not tell us which campaign caused demand or whether every delivery met its promise."
+              "I built the first customer base manually and contacted farmers directly and through local relationships. A household needed a useful mix of vegetables each week. A hotel or marketplace could require a very different volume and specification.",
+              "The April 2020 Sorted-Packs post shows how we sized packs for households. By October, the Khet Direct subscription campaign advertised an eight-hour harvest-to-home service. The posts document the offers. Their individual effect on demand is unknown."
             ],
             "mainMediaIds": [
               "urbankhet-linkedin-sorted-packs",
@@ -8056,15 +8491,13 @@
           },
           {
             "id": "delivery",
-            "title": "Making the order work beyond the screen",
+            "title": "Turn a checkout choice into a delivery",
             "sectionIds": [
               "delivery"
             ],
             "body": [
-              "I built the web product and operating workflows for decentralised distribution in Maharashtra and Gujarat. An order connected sourcing, inventory, harvest timing, packing and last-mile delivery. A customer-facing pack or delivery choice therefore had an operating commitment behind it, and I owned both sides as founder.",
-              "In the storefront excerpt, watch the move from produce to a custom pack and then to the cart, alongside the delivery calendar. That is the visible customer journey. The corresponding work was organising the supply and fulfilment routines needed to keep the order moving. I established SOPs and coordinated the team rather than treating the website as a separate finished project.",
-              "My responsibilities included acquisition, farmer relationships, business development, fulfilment and P&L. The founder account reports a 28-person team and names Marriott, BigBasket, Udaan and Ninjacart among business customers. Those details describe operating scope, rather than proving an isolated product effect.",
-              "The later COVID response and wind-down are a separate part of this story. I changed the demand and delivery model during the first wave, then later faced the question of whether the business could continue. The companion case follows those two periods."
+              "In the storefront recording, the customer picks produce, builds a custom pack and sees the delivery calendar. Each choice had to work with harvest timing, available stock, packing capacity and a route to that household.",
+              "I built the storefront and coordinated decentralised distribution in Maharashtra and Gujarat. My responsibilities included sourcing, team procedures, business development and the P&L. The founder account names Marriott, BigBasket, Udaan and Ninjacart among business customers."
             ],
             "mainMediaIds": []
           }
@@ -8100,6 +8533,38 @@
               "urbankhet-customer-model",
               "urbankhet-unit-economics-and-controls"
             ]
+          }
+        ],
+        "referenceGuide": {
+          "title": "UrbanKhet operating records",
+          "chapters": [
+            {
+              "id": "early-demand",
+              "title": "First customers"
+            },
+            {
+              "id": "urbankhet-customer-model",
+              "title": "Households and business buyers"
+            },
+            {
+              "id": "physical-system",
+              "title": "Sourcing and delivery"
+            },
+            {
+              "id": "campaign-credit-reference",
+              "title": "Original campaign credits"
+            },
+            {
+              "id": "urbankhet-unit-economics-and-controls",
+              "title": "Operating costs"
+            }
+          ]
+        },
+        "workAnchor": "project-urbankhet-farm-to-fork",
+        "links": [
+          {
+            "label": "The 15-day logistics rebuild and wind-down",
+            "href": "/product/urbankhet-covid-pivot"
           }
         ]
       },
@@ -8276,7 +8741,7 @@
       "featured": false,
       "relatedSlugs": [
         "urbankhet-farm-to-fork",
-        "absolute-silkroute-marketplace"
+        "urbankhet-incubation-funding"
       ],
       "workType": "delivered",
       "executiveBrief": {
@@ -8287,9 +8752,9 @@
       },
       "visualSummary": {
         "title": "UrbanKhet through lockdown",
-        "summary": "The first-wave delivery response and the later viability decision.",
+        "summary": "During the first COVID wave we rebuilt delivery in 15 days. During the second wave I closed UrbanKhet when the economics could no longer support the business.",
         "challenge": "Business demand and delivery access changed together.",
-        "role": "Founder: customer commitments, routes, partners and viability.",
+        "role": "As founder I was responsible for delivery partners, customer commitments and the decision to close.",
         "decision": "Rebalance demand and delivery, then reassess viability.",
         "impact": "A reported fifteen-day rebuild and first-wave continuity; later wind-down is separate.",
         "workflow": {
@@ -8298,34 +8763,34 @@
           "note": "The written account describes the contribution; historical and retrospective evidence is identified separately."
         }
       },
-      "primaryMediaIds": [],
+      "primaryMediaIds": [
+        "urbankhet-linkedin-sorted-packs"
+      ],
       "presentation": {
         "format": "note",
         "resultsTitle": "What continued, and what later stopped",
         "decisionBeats": [
           {
             "id": "decision",
-            "title": "The first-wave delivery response",
+            "title": "The first wave",
             "sectionIds": [
               "build",
               "demand-and-routes"
             ],
             "body": [
-              "I shifted greater emphasis toward direct consumer demand and revised distribution around daily volume. The founder record describes a fifteen-day logistics rebuild, including decentralised delivery collaboration with Amul. A different order mix still needed sourcing and a route that could fulfil it.",
-              "As founder, I coordinated the team and customer commitments through that change. The first-wave response was about keeping the service moving under the changed demand and delivery constraints."
+              "As business orders changed, I shifted towards households and rebuilt routes around daily volumes. We worked with Amul on decentralised delivery so produce could still reach customers."
             ],
             "mainMediaIds": []
           },
           {
             "id": "delivery",
-            "title": "The later viability decision",
+            "title": "The second wave",
             "sectionIds": [
               "delivery",
               "team-and-viability"
             ],
             "body": [
-              "Later, second-wave economics became unsustainable and I wound down the venture. That was a different decision from the first-wave delivery response. The larger venture team and the closure-period team describe different moments.",
-              "Restoring operations had not settled the question of whether to continue. I had to return to business viability, rather than assume that a working logistics response was enough."
+              "The revised routes kept orders moving. When costs later became unsustainable, I had to decide whether the venture could continue. I wound it down."
             ],
             "mainMediaIds": []
           }
@@ -8345,7 +8810,24 @@
               "wind-down-reference"
             ]
           }
-        ]
+        ],
+        "referenceGuide": {
+          "title": "UrbanKhet operating timeline",
+          "chapters": [
+            {
+              "id": "demand-and-routes",
+              "title": "Changing demand and routes"
+            },
+            {
+              "id": "team-and-viability",
+              "title": "Team and economics"
+            },
+            {
+              "id": "wind-down-reference",
+              "title": "Wind-down"
+            }
+          ]
+        }
       },
       "engagement": {
         "title": "When the operating model no longer fits the promise",
@@ -8475,9 +8957,9 @@
       },
       "visualSummary": {
         "title": "UrbanKhet venture support",
-        "summary": "Incubation, seed backing, grants and recognition around the operating venture.",
+        "summary": "CIIE.CO incubated UrbanKhet and provided seed support. TIDE 2.0 and Gujarat SSIP provided innovation grants. GUSEC recognised the venture in 2021.",
         "challenge": "Explain the customer, service and economics to venture supporters.",
-        "role": "Founder-led incubation and fundraising.",
+        "role": "I led incubation and fundraising while running the produce business.",
         "decision": "Make the operating business clear to outside readers.",
         "impact": "Venture relationships, with investment, grants and recognition kept distinct.",
         "workflow": {
@@ -8486,21 +8968,21 @@
           "note": "The written account describes the contribution; historical and retrospective evidence is identified separately."
         }
       },
-      "primaryMediaIds": [],
+      "primaryMediaIds": [
+        "urbankhet-UrbanKhet-Original-Interpretation"
+      ],
       "presentation": {
         "format": "note",
         "resultsTitle": "Documented venture support",
         "decisionBeats": [
           {
             "id": "decision",
-            "title": "Support around an operating produce business",
+            "title": "Incubation and backing",
             "sectionIds": [
               "build"
             ],
             "body": [
-              "Alongside building UrbanKhet, I led its incubation and fundraising work. The business being discussed was the produce service: the customer offer, the operation needed to deliver it and its economics.",
-              "The support record includes CIIE.CO incubation and seed backing, mentoring on go-to-market, pricing and operating scale, and separate TIDE 2.0 and Gujarat SSIP innovation grants.",
-              "GUSEC’s public history also records Continuity Accelerator participation. The operating story behind those conversations is the produce service: acquiring customers, developing farmer supply and building the delivery operation. The main UrbanKhet case follows that work."
+              "I worked with CIIE.CO, on our offer, pricing and scale. GUSEC’s Continuity Accelerator supported the business during the pandemic. The historical records distinguish seed backing from grants and awards."
             ],
             "mainMediaIds": []
           }
@@ -8527,7 +9009,20 @@
               "takeaway"
             ]
           }
-        ]
+        ],
+        "referenceGuide": {
+          "title": "UrbanKhet funding and recognition",
+          "chapters": [
+            {
+              "id": "programme-history-reference",
+              "title": "IIMA Ventures, CIIE.CO and GUSEC"
+            },
+            {
+              "id": "results",
+              "title": "Types of support"
+            }
+          ]
+        }
       },
       "engagement": {
         "title": "Explaining an operating venture",
@@ -8633,32 +9128,45 @@
       },
       "visualSummary": {
         "title": "Aquaponics operations internship",
-        "summary": "Operating procedures and daily coordination under farm leadership.",
+        "summary": "A harvest has to reach the packing team in time for supply. At Water Farmers, I helped document that handoff and coordinated daily work with 35 women in the field.",
         "challenge": "Farm inputs, fish systems, crops and harvest had connected routines.",
-        "role": "Intern: operating procedures and field coordination.",
+        "role": "I was an intern working under the farm leadership team.",
         "decision": "Work on inputs-to-supply procedures alongside farm leadership.",
         "impact": "Reported internship context: 1.5 acres and daily coordination with 35 women field workers.",
         "workflow": {
           "label": "Context",
-          "steps": [],
+          "steps": [
+            {
+              "title": "Harvest",
+              "detail": "Coordinate the day’s harvest with the field team."
+            },
+            {
+              "title": "Pack",
+              "detail": "Follow the farm’s packing procedures."
+            },
+            {
+              "title": "Hand over",
+              "detail": "Coordinate with the supply team."
+            }
+          ],
           "note": "The written account describes the contribution; historical and retrospective evidence is identified separately."
         }
       },
-      "primaryMediaIds": [],
+      "primaryMediaIds": [
+        "workflow-diagram"
+      ],
       "presentation": {
         "format": "note",
         "resultsTitle": "Internship context",
         "decisionBeats": [
           {
             "id": "decision",
-            "title": "Procedures and daily coordination",
+            "title": "From harvest to packing",
             "sectionIds": [
               "build"
             ],
             "body": [
-              "Working closely with farm leadership, I established procedures across inputs, farm management, harvesting, packing and supply. My daily work included coordination with 35 women field workers. The setting was a reported 1.5-acre farm; these figures describe the internship’s context.",
-              "I also gained practical exposure to integrated pest management, biofiltration and crop diversification. That learning is distinct from the procedure and coordination contribution. The account does not attribute a production increase or a farm-system design to my internship.",
-              "The next chapter in this part of my career was founding UrbanKhet, where I became responsible for a product and its operating business. That later responsibility is documented separately, rather than projected back onto this internship."
+              "With farm leadership, I set procedures for harvest, packing and supply. My job was to help the field and packing teams coordinate each day’s work. I also learned about biofiltration, integrated pest management and crop diversification."
             ],
             "mainMediaIds": []
           }
@@ -8684,7 +9192,20 @@
             "label": "Next: building UrbanKhet",
             "href": "/product/urbankhet-farm-to-fork"
           }
-        ]
+        ],
+        "referenceGuide": {
+          "title": "Internship note",
+          "chapters": [
+            {
+              "id": "build",
+              "title": "Harvest, packing and supply"
+            },
+            {
+              "id": "results",
+              "title": "May–July 2018 scope"
+            }
+          ]
+        }
       }
     },
     {
@@ -8787,31 +9308,45 @@
       },
       "visualSummary": {
         "title": "COVID-resource coordination",
-        "summary": "Volunteer database creation and information coordination, April–June 2021.",
+        "summary": "During the second COVID wave I helped volunteers and field teams share updates on bed, oxygen and medicine availability as local conditions changed.",
         "challenge": "Availability changed as families and field teams looked for resources.",
-        "role": "Volunteer: database creation and coordination.",
+        "role": "I created the database and helped coordinate volunteer updates from April to June 2021.",
         "decision": "Bring changing bed, oxygen and medicine information together.",
         "impact": "A shared information resource and volunteer collaboration, not a clinical-outcome claim.",
         "workflow": {
           "label": "Context",
-          "steps": [],
+          "steps": [
+            {
+              "title": "Collect",
+              "detail": "Volunteers and ground staff shared changes in availability."
+            },
+            {
+              "title": "Update",
+              "detail": "I brought those reports into a shared database."
+            },
+            {
+              "title": "Share",
+              "detail": "The team communicated updates to people seeking resources."
+            }
+          ],
           "note": "The written account describes the contribution; historical and retrospective evidence is identified separately."
         }
       },
-      "primaryMediaIds": [],
+      "primaryMediaIds": [
+        "workflow-diagram"
+      ],
       "presentation": {
         "format": "note",
         "resultsTitle": "Contribution",
         "decisionBeats": [
           {
             "id": "decision",
-            "title": "A resource maintained through people",
+            "title": "Keeping the information current",
             "sectionIds": [
               "build"
             ],
             "body": [
-              "I created the shared database and helped coordinate information from volunteers and ground staff. Bed, oxygen and medicine updates came from people working in different locations in India. The aim was to make changing information easier for families and field teams to find.",
-              "The database was one part of the resource. Its usefulness also depended on people continuing to supply and communicate changes. That connection between information and its maintainers is the part of the experience that remains relevant to my platform work."
+              "Volunteers and ground staff in different locations supplied changes to availability. I helped bring those updates into one place and communicate them to people looking for resources. The shared list depended on regular reports from those teams."
             ],
             "mainMediaIds": []
           }
@@ -8831,7 +9366,20 @@
               "takeaway"
             ]
           }
-        ]
+        ],
+        "referenceGuide": {
+          "title": "Volunteer work",
+          "chapters": [
+            {
+              "id": "build",
+              "title": "Shared database"
+            },
+            {
+              "id": "delivery",
+              "title": "Information updates"
+            }
+          ]
+        }
       },
       "engagement": {
         "title": "A conversation about changing operational information",
@@ -8922,9 +9470,9 @@
       },
       "visualSummary": {
         "title": "Founder advisory",
-        "summary": "Start with the product decision and its operating constraints.",
+        "summary": "In this hypothetical example, a household subscription business must choose between fixed weekly packs and custom orders. Which option could cover the work of packing and delivery?",
         "challenge": "A customer, cost-to-serve or route-to-market question needs a decision.",
-        "role": "Independent founder and product advice.",
+        "role": "I advise founders on product choices, costs and operating constraints.",
         "decision": "Separate evidence from assumptions and compare the options.",
         "impact": "A prospective working method; no published client result.",
         "workflow": {
@@ -8936,18 +9484,17 @@
       "primaryMediaIds": [],
       "presentation": {
         "format": "note",
-        "resultsTitle": "A hypothetical working sample",
+        "resultsTitle": "What I would compare",
         "decisionBeats": [
           {
             "id": "decision",
-            "title": "Start with one decision",
+            "title": "Which orders can cover their costs?",
             "sectionIds": [
               "build"
             ],
             "body": [
-              "We would begin with the decision you need to make: a first customer, an offer, a delivery model or a route to market. I would separate observed evidence from assumptions, compare the options against your constraints and identify the next useful test.",
-              "A possible output is a short decision brief recording the question, evidence, choices and test. It is a proposed working method, with scope determined by the actual engagement rather than a guaranteed package.",
-              "My background combines founding UrbanKhet with lending and B2B platform work. Independent advisory topics have also spanned FMCG, energy and carbon-credit ventures. The linked operating cases show the founder and product experience I would bring to the discussion."
+              "For a fixed weekly pack, I would compare the effort saved at the packing table with the risk of households receiving items they do not want. For custom orders, I would check whether the extra picking time is covered by repeat demand.",
+              "My first test would compare packing time, delivery density and willingness to reorder under each offer. That would tell the founder which assumption to test further before committing to a full catalogue."
             ],
             "mainMediaIds": []
           }
@@ -8968,7 +9515,20 @@
             ]
           }
         ],
-        "suppressPeriod": true
+        "suppressPeriod": true,
+        "referenceGuide": {
+          "title": "Worked example",
+          "chapters": [
+            {
+              "id": "results",
+              "title": "Weekly packs or custom orders"
+            },
+            {
+              "id": "build",
+              "title": "Decision method"
+            }
+          ]
+        }
       },
       "engagement": {
         "title": "Tell me the decision, product and constraint",
@@ -9055,9 +9615,9 @@
       },
       "visualSummary": {
         "title": "Outside work",
-        "summary": "FC Sparta at CEPT and an independent painting practice.",
+        "summary": "I captained FC Sparta at CEPT during three consecutive championship wins. Away from the football field, I developed a painting practice that continues today.",
         "challenge": "Personal interests beyond the job.",
-        "role": "FC Sparta captain and independent painter.",
+        "role": "Football captain at CEPT and independent painter.",
         "decision": "Football team participation and continuing art practice.",
         "impact": "Three consecutive team championships reported during captaincy; actual works are shown in Art.",
         "workflow": {
@@ -9078,7 +9638,7 @@
               "build"
             ],
             "body": [
-              "At CEPT, I captained FC Sparta during a run of three consecutive championships. The team had finished near the bottom before that run. I was captain during the period; the wins were the team’s achievement."
+              "Our football team went from near the bottom of the table to three consecutive championships. I captained the side through that run."
             ],
             "mainMediaIds": []
           },
@@ -9089,8 +9649,7 @@
               "delivery"
             ],
             "body": [
-              "I paint independently alongside my professional work, mainly in oils. The Art collection shows six original works with detail views and the notes that accompanied them.",
-              "Public Compass is oil on canvas. Tumult, Continual and Live-life combine oil and acrylic; Celestial is acrylic, and Reminiscence is charcoal. The complete works are shown with their materials and dimensions, and the detail views let you look more closely at the individual paintings."
+              "I work mainly in oils. The collection includes six original works, with close-ups and notes on each painting."
             ],
             "mainMediaIds": []
           }
@@ -9107,14 +9666,23 @@
         "suppressPeriod": true,
         "links": [
           {
-            "label": "View paintings",
+            "label": "View the paintings",
             "href": "/art"
-          },
-          {
-            "label": "Explore my work",
-            "href": "/product"
           }
-        ]
+        ],
+        "referenceGuide": {
+          "title": "Background note",
+          "chapters": [
+            {
+              "id": "build",
+              "title": "FC Sparta"
+            },
+            {
+              "id": "results",
+              "title": "Painting practice"
+            }
+          ]
+        }
       }
     }
   ]

@@ -214,10 +214,18 @@ test('the page presents one visible stage per project while retaining every publ
   const collection = structuredData.find(data => data['@type'] === 'CollectionPage');
   assert.equal(collection.mainEntity.numberOfItems, projects.length);
   assert.equal(collection.mainEntity.itemListElement.length, projects.length);
-  assert.doesNotMatch(html, /<iframe\b/, 'Demo code is not loaded until the visitor chooses to try a tool');
+  const frames = html.match(/<iframe\b[^>]*>/g) || [];
+  assert.equal(frames.length, 1, 'Only the inline TV controls have a frame until a tool is launched');
+  assert.match(frames[0], /src="\/github-demos\/tv-surf\/index.html"/);
+  assert.match(frames[0], /loading="lazy"/);
+  assert.match(frames[0], /sandbox="allow-scripts"/);
   const editorial = load('lib/github-editorial.ts').githubEditorial;
   for (const project of projects) {
     const stage = stages.find(([, attributes]) => attributes.includes(`data-github-project="${project.id}"`));
+    if (project.id === 'tv-surf') {
+      assert.ok(stage[2].includes(frames[0]), 'Actual TV controls replace the old disabled-video screenshot');
+      continue;
+    }
     for (const screen of editorial[project.id].images) assert.ok(stage[2].includes(`src="${screen.src}"`), `${project.id} exposes its original images openly`);
   }
 });
@@ -322,13 +330,13 @@ test('reviewed showcase entries retain explicit source qualifications and comple
   assert.equal(editorial.eduloans.tools.length, 9);
   assert.equal(new Set(editorial.eduloans.tools).size, 9);
   assert.match(editorial.eduloans.status, /sample data; scripted responses/);
-  assert.match(editorial.eduloans.status, /145 assertions; not rerun.*mocks/);
-  assert.match(JSON.stringify(editorial.eduloans.decisions), /separate experiments.*without implying one connected production system/);
+  assert.match(editorial.eduloans.status, /145 passing assertions.*mocks.*rerun.*accuracy/);
+  assert.match(JSON.stringify(editorial.eduloans.decisions), /separate experiments.*workplace proposal/);
   assert.match(editorial['voice-screening'].status, /synthetic records.*No calls/);
   assert.match(editorial['rocket-card'].status, /illustrative|sample/);
   assert.match(editorial['rocket-card'].status, /financial APIs disabled/);
   assert.match(editorial['equity-simulator'].mechanism.note, /Excludes preferred conversion, dilution and tax/);
-  assert.match(editorial['csv-streamer'].mechanism.note, /quoted CSV fields are unsupported.*does not mean constant-memory/);
+  assert.match(editorial['csv-streamer'].mechanism.note, /keeps the output in memory.*Quoted CSV fields are unsupported/);
   assert.match(editorial['tv-surf'].status, /external playback disabled/);
 });
 
@@ -374,10 +382,16 @@ test('all seven opaque demo frames send only the Escape close contract to their 
     const listeners = new Map();
     const messages = [];
     vm.runInNewContext(bridge, {
-      document: { addEventListener(type, listener) { listeners.set(type, listener); } },
+      document: { addEventListener(type, listener) { listeners.set(type, listener); }, getElementById() { return { open: helpOpen }; } },
       window: { parent: { postMessage(data, target) { messages.push({ data, target }); } } },
     });
+    let helpOpen = id === 'json-atlas';
     const keydown = listeners.get('keydown');
+    if (helpOpen) {
+      keydown({ key: 'Escape' });
+      assert.equal(messages.length, 0, 'Native Help dialog consumes Escape before the outer preview');
+      helpOpen = false;
+    }
     assert.equal(typeof keydown, 'function');
     keydown({ key: 'Enter' });
     assert.equal(messages.length, 0);
@@ -389,4 +403,34 @@ test('all seven opaque demo frames send only the Escape close contract to their 
     checked++;
   }
   assert.equal(checked, 7);
+});
+
+test('shortcuts open two real tools and link to one lending project before long content begins', async () => {
+  const { load } = fixture(async () => { throw Error('offline'); });
+  const html = renderToStaticMarkup(await load('app/github/page.tsx').default());
+  const shortcuts = html.slice(0, html.indexOf('<section'));
+  assert.match(shortcuts, /Try EquitySim/);
+  assert.match(shortcuts, /Try JSON Atlas/);
+  assert.match(shortcuts, /href="#project-eduloans">Inspect EduLoans/);
+  const tools = html.slice(html.indexOf('id="tools-experiments"'), html.indexOf('id="controls-heading"'));
+  assert.equal((tools.match(/data-analytics="demo_started"/g) || []).length, 6);
+  assert.doesNotMatch(tools, /tv-surf/);
+  assert.match(html, /TV Surf channel controls, no video playback/);
+  const previews = html.slice(html.indexOf('id="source-previews"'));
+  assert.doesNotMatch(previews, /data-analytics="demo_started"/);
+  assert.match(previews, /href="\/product\/cashkaro-eduloans-policy-workflow"/);
+  assert.match(previews, /href="\/product\/cashkaro-lending-mcp-feedback"/);
+});
+
+test('new public code has stable links without publishing remote descriptions as product copy', async () => {
+  const { load } = fixture(async () => ({ ok: true, json: async () => [
+    repo('small-tools-', { description: 'raw draft description' }), repo('gpttest'), repo('another-repo', { description: 'unedited wording' }),
+  ] }));
+  const html = renderToStaticMarkup(await load('app/github/page.tsx').default());
+  assert.match(html, /Experiments for everyday tasks/);
+  assert.doesNotMatch(html, /raw draft description|unedited wording|data-github-project|data-analytics="demo_started"/);
+  for (const name of ['small-tools-', 'gpttest', 'another-repo']) {
+    assert.ok(html.includes(`href="https://github.com/${snapshot.owner}/${name}"`));
+    assert.ok(html.includes(`id="project-repository-${name}"`));
+  }
 });

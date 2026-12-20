@@ -33,20 +33,22 @@ const render = (props = {}) => renderToStaticMarkup(createElement(Gallery, {
   collections: data.collections, works: data.works, ...props,
 }));
 
-test('the quiet painting index uses six named native links without repeating artwork thumbnails', () => {
+test('the visual index pairs each named native link with an optimised thumbnail', () => {
   const html = render();
   const nav = html.match(/<nav[^>]+aria-label="Paintings"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
   assert.ok(nav);
   assert.equal((nav.match(/<a\b/g) || []).length, 6);
-  assert.equal((nav.match(/<img\b/g) || []).length, 0);
+  assert.equal((nav.match(/<img\b/g) || []).length, 6);
   for (const work of data.works) {
     assert.ok(nav.includes(`href="#${work.id}"`));
-    assert.ok(nav.includes(`>${escapeHtml(work.title)}</a>`));
+    assert.ok(nav.includes(`>${escapeHtml(work.title)}</span></a>`));
+    assert.ok(nav.includes(encodeURIComponent(work.image.previewSrc)));
+    assert.ok(!nav.includes(encodeURIComponent(work.image.src)));
     assert.ok(html.includes(`id="${work.id}" tabindex="-1"`));
   }
-  assert.equal((html.match(/<img\b/g) || []).length, 12, 'Only six original paintings and their six real close-ups are shown');
+  assert.equal((html.match(/<img\b/g) || []).length, 18, 'Six thumbnails, six paintings, six close-ups');
   assert.match(html, /id="artworks" tabindex="-1"/);
-  assert.match(html, /href="#artworks"[^>]*>Back to all paintings/);
+  assert.match(html, /href="#artworks"[^>]*>All paintings/);
   assert.doesNotMatch(html, /role="tab|aria-selected|<details\b|<summary\b|aria-hidden="true"[^>]*>[^<]*Artist/);
 });
 
@@ -67,9 +69,17 @@ test('each painting is a separate open entry with a title, full work, note and d
     assert.equal((entry.match(/aria-haspopup="dialog"/g) || []).length, 2);
     assert.ok(entry.includes(`aria-label="Enlarge image: ${escapeHtml(work.image.alt)}"`));
     assert.ok(entry.includes(`aria-label="Enlarge image: ${escapeHtml(work.detailImages[0].alt)}"`));
-    assert.match(entry, />Detail<\/figcaption>/);
+    assert.notEqual(work.detailImages[0].caption, 'Detail');
+    assert.ok(entry.includes(`>${escapeHtml(work.detailImages[0].caption)}</figcaption>`));
+    const i = data.works.indexOf(work);
+    assert.ok(entry.includes(`>${i+1} of ${data.works.length}</span>`));
+    assert.match(entry, /href="\/product"[^>]*>View product work/);
+    if (i > 0) assert.ok(entry.includes(`href="#${data.works[i-1].id}" rel="prev"`));
+    else assert.doesNotMatch(entry, /rel="prev"/);
+    if (i < data.works.length - 1) assert.ok(entry.includes(`href="#${data.works[i+1].id}" rel="next"`));
+    else assert.doesNotMatch(entry, /rel="next"/);
   }
-  assert.match(html, /Paintings, close-ups and notes from my original portfolio\./);
+  assert.equal(new Set(data.works.map(work => work.detailImages[0].caption)).size, 6);
   assert.doesNotMatch(html, /<a[^>]+download=|autoplay|<details\b|<summary\b/i);
 });
 

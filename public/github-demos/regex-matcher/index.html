@@ -5,7 +5,7 @@
     <meta name="robots" content="noindex,nofollow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RegexLive - Realtime Visual Regex Tester</title>
+    <title>Magic Text Matcher</title>
     <style>
         :root {
             --bg: #f4f7f9;
@@ -39,7 +39,7 @@
 
         mark { background: var(--match); color: inherit; border-radius: 4px; padding: 2px 0; border-bottom: 2px solid #16a34a; }
 
-        .error { color: #ef4444; font-size: 0.9rem; margin-top: 0.5rem; display: none; font-weight: 500; }
+        .error { color: #ae2121; overflow-wrap: anywhere; font-size: 0.9rem; margin-top: 0.5rem; display: none; font-weight: 500; }
 
         .legend { display: flex; gap: 1rem; margin-top: 1rem; font-size: 0.9rem; font-weight: 500; color: #475569; }
         .legend-item { display: flex; align-items: center; gap: 0.5rem; }
@@ -63,34 +63,44 @@ textarea, .highlighter { padding: .75rem; font-size: 1rem; line-height: 1.6; }
 .panel p, .panel li { overflow-wrap: anywhere; }
 }
 </style>
+<style>
+.input-group .flex-row { display: grid; grid-template-columns: minmax(0, 1fr) 5rem; align-items: end; }
+.flex-row input[type="text"] { width: 100%; box-sizing: border-box; }
+@media (max-width: 370px) { .input-group .flex-row { grid-template-columns: minmax(0, 1fr); } }
+.input-group label { display: block; margin-bottom: .4rem; color: #475569; }
+.input-group a { display: inline-flex; min-height: 44px; align-items: center; padding-inline: .2rem; }
+.editor-container:focus-within { outline: 3px solid var(--primary); outline-offset: 2px; }
+</style>
 </head>
 <body>
     <div class="container">
-        <h1>✨ Magic Text Matcher</h1>
-        <p style="text-align: center; color: #a6adc8; margin-top: -1rem; margin-bottom: 2rem;">
-            A simple tool to find and highlight specific text patterns instantly.
+        <h1>Magic Text Matcher</h1>
+        <p style="text-align: center; color: #485770; margin-top: -1rem; margin-bottom: 2rem;">
+            Enter a pattern to highlight matches in your text.
         </p>
 
         <div class="panel">
             <div class="input-group">
-                <label>What are you looking for? (Search Pattern)</label>
+
                 <div class="flex-row">
+                    <div><label for="regex">Search pattern</label>
                     <input type="text" id="regex" value="[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}" placeholder="e.g. hello">
-                    <input type="text" id="flags" class="flags" value="g" placeholder="flags (g, i)">
+                    </div><div><label for="flags">Flags</label>
+                    <input type="text" id="flags" class="flags" value="g" placeholder="g, i"></div>
                 </div>
-                <div id="error-msg" class="error">Oops! That pattern isn't quite right.</div>
-                <div style="font-size: 0.85rem; color: #a6adc8; margin-top: 5px;">
+                <div id="error-msg" role="alert" class="error">Oops! That pattern isn't quite right.</div>
+                <div style="font-size: 0.85rem; color: #485770; margin-top: 5px;">
                     <em>Try these:</em>
-                    <a href="#" onclick="document.getElementById('regex').value='[0-9]+'; updateHighlighting(); return false;" style="color: var(--primary);">Numbers</a> |
-                    <a href="#" onclick="document.getElementById('regex').value='[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,4}'; updateHighlighting(); return false;" style="color: var(--primary);">Emails</a> |
-                    <a href="#" onclick="document.getElementById('regex').value='https?:\\/\\/[^\\s]+'; updateHighlighting(); return false;" style="color: var(--primary);">Links</a>
+                    <a href="#" onclick="document.getElementById('regex').value='[0-9]+'; updateHighlighting(); return false;" style="color: #035f8a;">Numbers</a> |
+                    <a href="#" onclick="document.getElementById('regex').value='[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,4}'; updateHighlighting(); return false;" style="color: #035f8a;">Emails</a> |
+                    <a href="#" onclick="document.getElementById('regex').value='https?:\\/\\/[^\\s]+'; updateHighlighting(); return false;" style="color: #035f8a;">Links</a>
                 </div>
             </div>
 
             <div class="input-group" style="margin-top: 2rem;">
-                <label>Your Text</label>
+                <label for="test-string">Your text</label>
                 <div class="editor-container">
-                    <div class="highlighter" id="highlighter"></div>
+                    <div aria-hidden="true" class="highlighter" id="highlighter"></div>
                     <textarea id="test-string" spellcheck="false">Welcome to the Magic Text Matcher!
 
 Paste any text here, and the tool will automatically highlight the patterns you are looking for.
@@ -98,34 +108,20 @@ Paste any text here, and the tool will automatically highlight the patterns you 
 For example, let's find some emails:
 Contact support at help@example.com or reach out to priyam@test.org.
 
-You can also find numbers like 12345, or prices like $99.99.</textarea>
+You can also find numbers like 12345, or links like https://example.org.</textarea>
                 </div>
             </div>
 
             <div class="legend">
-                <div class="legend-item"><div class="dot" style="background: var(--match)"></div> Found Text</div>
+                <div class="legend-item"><div class="dot" style="background: var(--match)"></div> <span role="status" id="match-count"></span></div>
             </div>
         </div>
 
-        <div class="flex-row" style="margin-top: 1rem; gap: 1rem;">
-            <div class="panel" style="background: #f8fafc; flex: 1;">
-                <h3 style="margin-top: 0; color: var(--primary);">📖 How to use this</h3>
-                <ul style="color: #475569; line-height: 1.6; font-size: 0.95rem;">
-                    <li><strong>Search Pattern:</strong> This box uses a secret code (Regex) to find text. You can type normal words, or click the shortcuts above!</li>
-                    <li><strong>Flags:</strong> Keep this as <code>g</code> to find <em>all</em> matches, or change it to <code>gi</code> to ignore uppercase/lowercase differences.</li>
-                    <li><strong>Your Text:</strong> Paste whatever document, log, or paragraph you want to search through. Matches light up instantly in green!</li>
-                </ul>
-            </div>
+        <p style="color:#475569; line-height:1.6">
+            Try a word or a regular expression. The matcher searches the whole text.
+            Add <code>i</code> to the flags to ignore case.
+        </p>
 
-            <div class="panel" style="background: #f8fafc; flex: 1;">
-                <h3 style="margin-top: 0; color: var(--primary);">💡 Real Life Use Cases</h3>
-                <ul style="color: #475569; line-height: 1.6; font-size: 0.95rem;">
-                    <li><strong>Scraping Contacts:</strong> Paste a massive messy document and instantly highlight every single Email Address to copy them out.</li>
-                    <li><strong>Data Cleanup:</strong> Find all the improperly formatted phone numbers in a giant customer spreadsheet.</li>
-                    <li><strong>Security Check:</strong> Scan an entire log file for Credit Card numbers or passwords before sharing it with a colleague.</li>
-                </ul>
-            </div>
-        </div>
     </div>
 
     <script>
@@ -145,6 +141,8 @@ function escapeHtml(text) {
 }
 
 function updateHighlighting() {
+    const matchCount = document.getElementById('match-count');
+    matchCount.textContent = '';
     let text = testString.value;
     let pattern = regexInput.value;
     let flags = flagsInput.value;
@@ -169,6 +167,7 @@ function updateHighlighting() {
         errorMsg.style.display = 'none';
 
         const matches = [...text.matchAll(re)];
+        matchCount.textContent = matches.length + (matches.length === 1 ? ' match' : ' matches');
 
         if (matches.length === 0) {
             highlighter.innerHTML = escapeHtml(text) + "<br>";

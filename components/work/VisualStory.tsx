@@ -53,6 +53,28 @@ export function Chart({ chart, compact = false }: { chart: CaseStudyChart; compa
   </figure>;
 }
 
+export function RainfallGrid() {
+  return <figure className={styles.rainfall}>
+    <figcaption>Rainfall cells over the same 50 km square</figcaption>
+    <div>
+      {[25, 10].map(size => {
+        const count = 50 / size;
+        return <div key={size}>
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            {Array.from({ length: count * count }, (_, n) => <rect
+              key={n} x={(n % count) * 100 / count} y={Math.floor(n / count) * 100 / count}
+              width={100 / count} height={100 / count}
+            />)}
+          </svg>
+          <strong>{size} km × {size} km</strong>
+          <span>{count * count} cells</span>
+        </div>;
+      })}
+    </div>
+    <p>Illustrative grid spacing. A finer grid still needs comparison with rainfall measured on the ground.</p>
+  </figure>;
+}
+
 export function Workflow({ workflow, compact = false }: { workflow: CaseStudyVisualSummary['workflow']; compact?: boolean }) {
   if (workflow.steps.length === 0) return null;
   return <figure className={styles.workflow}>

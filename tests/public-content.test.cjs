@@ -79,10 +79,12 @@ test('the CV gate preserves the exact supplied PDF and exposes no download befor
   const html = renderToStaticMarkup(createElement(component.default));
   const expectedUrl = `${supplied.publicPath}?v=${approvedHash.slice(0,12)}`;
   assert.equal(component.CV_DOWNLOAD_URL,expectedUrl);
-  assert.match(html, /<button[^>]+aria-label="Download CV"[^>]+aria-haspopup="dialog"/);
+  assert.match(html, /<button[^>]+aria-label="Get CV — PDF, email required"[^>]+aria-haspopup="dialog"/);
   assert.match(html, /<dialog[^>]+aria-labelledby="[^"]+"[^>]+aria-describedby="[^"]+"/);
   assert.match(html, /type="email" name="email" autoComplete="email" maxLength="254" required/);
-  assert.match(html, /This does not subscribe you to a newsletter/);
+  assert.match(html, /won’t join a mailing list/);
+  assert.ok(html.includes('href="/privacy" target="_blank" rel="noopener noreferrer"'));
+  assert.ok(html.indexOf('Email required') < html.indexOf('<dialog'));
   assert.doesNotMatch(html, /href="[^\"]+\.pdf|download=/, 'A visitor must complete the email form before a visible file link is rendered');
 });
 

@@ -1,12 +1,11 @@
 .shell { min-width: 0; }
 .document { width: 100%; max-width: 76rem; margin-inline: auto; color: var(--ink); font-size: var(--type-body, 1rem); line-height: 1.7; }
 .document *, .document > * { min-width: 0; }
-.introduction { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2rem 4rem; padding: var(--section-space, clamp(3rem, 6vw, 6rem)) 0; }
+.introduction { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1rem 2rem; padding: clamp(2rem, 4vw, 4rem) 0; }
 .introduction h1 { margin: 0; font-size: var(--type-display, clamp(2.5rem, 5vw, 5rem)); font-weight: 500; letter-spacing: -.05em; line-height: 1.08; }
-.summary { max-width: 56ch; margin: 1.4rem 0 0; font-size: var(--type-body, 1.125rem); line-height: 1.7; }
-.cvAction { justify-self: end; align-self: end; }
+.cvAction { display: flex; align-items: center; gap: .5rem 1.25rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
 .cvAction > button { white-space: nowrap; }
-.pageNav { display: flex; flex-wrap: wrap; gap: var(--space-target) 2rem; padding-block: .6rem; margin-bottom: 2.5rem; border-block: 1px solid var(--rule); }
+.pageNav { display: flex; flex-wrap: wrap; gap: 0 clamp(.875rem, 2.25vw, 2rem); }
 .pageNav a { display: inline-flex; align-items: center; min-height: var(--target-size); font-size: 1rem; text-decoration: underline; text-underline-offset: .3em; }
 .pageNav a:hover { text-decoration-thickness: 2px; }
 .section, .background, .careerEntry, .backgroundEntry, .workAccount, .ventureSupport { scroll-margin-top: 3rem; }
@@ -14,29 +13,29 @@
 .career { margin: 0; padding: 0; list-style: none; }
 .careerEntry { padding: clamp(2rem, 4vw, 3.5rem) 0; border-top: 1px solid var(--rule); }
 .job { display: grid; grid-template-columns: minmax(15rem, .8fr) minmax(0, 1.7fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: start; }
-.companyRail > .companyMarks { margin: 0 0 .75rem; justify-content: flex-start; }
-.companyHeader { margin-bottom: .75rem; }
-.companyName { margin: 0; font-size: 1.375rem; font-weight: 550; line-height: 1.35; letter-spacing: -.025em; }
+.companyRail > .companyMarks { --brand-slot-height: auto; margin: 0 0 .75rem; justify-content: flex-start; }
+.companyHeader { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1.25rem; margin-bottom: .5rem; }
+.companyName { margin: 0; font-size: 1.1875rem; font-weight: 550; line-height: 1.35; letter-spacing: -.025em; }
 .companyName .externalLink { font: inherit; letter-spacing: inherit; text-decoration-thickness: 1px; }
-.companyContext { max-width: 35ch; margin-top: .65rem; color: var(--muted); font-size: 1rem; line-height: 1.65; }
-.productLinks { display: flex; flex-wrap: wrap; gap: var(--space-target) 1rem; margin-top: .3rem; }
-.dates { color: var(--muted); font-size: 1rem; line-height: 1.6; font-variant-numeric: tabular-nums; }
-.roles { display: grid; gap: .8rem; margin: 0 0 1.75rem; padding: 0; list-style: none; }
+.companyContext { flex-basis: 100%; max-width: 35ch; margin-top: .25rem; color: var(--muted); font-size: 1rem; line-height: 1.65; }
+.productLinks { display: flex; flex-wrap: wrap; gap: var(--space-target) 1rem; }
+.dates { color: var(--ink); font-size: 1rem; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.roles { display: grid; gap: .5rem; margin: 0 0 1rem; padding: 0; list-style: none; }
 .roles li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .2rem 1.5rem; }
-.roles li:first-child { display: block; margin-bottom: .35rem; }
+.roles li:first-child { display: block; margin-bottom: .25rem; }
 .roleTitle { margin: 0; font-size: 1rem; line-height: 1.6; }
 .roles li:first-child .roleTitle, .singleRole { margin: 0; max-width: 40ch; font-size: 1.375rem; line-height: 1.4; font-weight: 550; letter-spacing: -.025em; }
 .roleDates { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.6; font-variant-numeric: tabular-nums; }
-.roles li:first-child .roleDates { margin-top: .45rem; }
-.singleRole { margin-bottom: 1.5rem; }
+.roles li:first-child .roleDates { margin-top: .25rem; color: var(--ink); }
+.singleRole { margin-bottom: 1rem; }
 .workAccount { padding-top: .15rem; }
-.responsibilities { margin: 0; padding-left: 1.1rem; }
+.responsibilities { margin: 0; padding-left: 1.1rem; list-style: disc; }
 .responsibilities > li { max-width: 68ch; padding-left: .2rem; }
-.responsibilities > li + li { margin-top: 1rem; }
+.responsibilities > li + li { margin-top: .6rem; }
 .responsibilities > li::marker { color: var(--muted); font-size: .75em; }
-.proofWork { margin-top: 1.75rem; }
-.proofLabel { margin: 0 0 .4rem; color: var(--muted); font-size: 1rem; }
-.caseLinks { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+.proofWork { margin-top: 1.25rem; }
+.proofLabel { margin: 0; color: var(--muted); font-size: 1rem; }
+.caseLinks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; }
 .caseLinks > li { display: flex; max-width: 100%; }
 .caseLink, .externalLink { display: inline-flex; align-items: center; gap: .4rem; min-height: var(--target-size); min-width: var(--target-size); max-width: 100%; font-size: 1rem; line-height: 1.5; text-decoration: underline; text-underline-offset: .25em; overflow-wrap: anywhere; }
 .caseLink:hover, .externalLink:hover { text-decoration-thickness: 2px; }
@@ -67,32 +66,33 @@
 .contactRecord > p { color: var(--muted); font-size: 1rem; }
 .contactRecord > p > span::before { content: ' · '; }
 .contactLinks { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-target) 1.5rem; margin-top: .65rem; }
-.document a:focus-visible, .document [tabindex='-1']:focus-visible { outline: var(--focus-ring); outline-offset: 4px; }
+.document a:focus-visible { outline: var(--focus-ring); outline-offset: 4px; }
+.document [tabindex='-1']:focus-visible { outline: none; }
+/* Keep the focus indicator on the heading at the anchor, even for a long job or section. */
+.document [tabindex='-1']:focus-visible > :is(.groupTitle, .sectionTitle, .entryTitle, .singleRole, .companyMarks, .backgroundMark, .roles, p):first-child,
+.careerEntry:focus-visible .companyName, .section:focus-visible > .career > :first-child .companyName { outline: var(--focus-ring); outline-offset: 4px; }
 .document a { cursor: pointer; transition: text-decoration-color var(--motion-fast) ease-out; }
 .document p, .document li, .document dd, .document h3, .document h4 { overflow-wrap: anywhere; }
 
 /* Tablets read as one CV column, with an employer masthead above the account. */
 @media (max-width: 1119px) {
-  .job { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .job { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .companyRail { display: grid; grid-template-columns: 12rem minmax(0, 1fr); grid-template-areas: 'brand identity' 'brand dates'; gap: .35rem 2rem; align-items: start; }
   .companyRail > .companyMarks { grid-area: brand; --brand-slot-width: 192px; margin: 0; }
   .companyHeader { grid-area: identity; margin: 0; }
   .companyContext { max-width: 55ch; }
   .companyRail > .dates { grid-area: dates; }
-  .workAccount { padding-top: 1.75rem; border-top: 1px solid var(--rule); }
+  .workAccount { padding-top: 0; }
   .responsibilities > li { max-width: 72ch; }
   .roles { max-width: 72ch; }
   .backgroundGrid, .learningGrid { gap: 3rem 2.5rem; }
 }
 @media (max-width: 767px) {
-  .introduction { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-block: 2.5rem; }
-  .summary { max-width: 58ch; margin-top: 1.1rem; }
-  .cvAction { justify-self: start; }
-  .pageNav { column-gap: 1.5rem; margin-bottom: 2rem; }
-  .careerEntry { padding-block: 2.5rem; }
+  .introduction { grid-template-columns: minmax(0, 1fr); gap: .5rem; padding-block: 1.5rem .5rem; }
+  .careerEntry { padding-block: 1.75rem; }
   .companyRail { grid-template-columns: 10rem minmax(0, 1fr); column-gap: 1.5rem; }
   .companyRail > .companyMarks { --brand-slot-width: 160px; }
-  .companyName { font-size: 1.25rem; }
+  .companyName { font-size: 1.125rem; }
   .roles li { display: block; }
   .roles li .roleDates { margin-top: .2rem; }
   .roles li:first-child .roleTitle, .singleRole { font-size: 1.25rem; }
@@ -104,22 +104,20 @@
   .contactRecord > p > span::before { content: none; }
 }
 @media (max-width: 559px) {
-  .companyRail { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'brand' 'identity' 'dates'; gap: .5rem; }
-  .companyRail > .companyMarks { --brand-slot-width: 176px; margin-bottom: .15rem; }
-  .companyContext { max-width: 44ch; }
-  .companyRail > .dates { margin-top: .15rem; }
-  .job { gap: 1.4rem; }
-  .workAccount { padding-top: 1.4rem; }
-  .roles { margin-bottom: 1.5rem; }
+  .pageNav { justify-content: space-between; column-gap: .5rem; }
+  .companyRail { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'brand' 'identity' 'dates'; gap: .375rem; }
+  .companyRail > .companyMarks { --brand-slot-width: 176px; }
+  .companyContext { max-width: 44ch; margin: 0; line-height: 1.5; }
+  .job { gap: 1rem; }
   .caseLinks { column-gap: 1.25rem; }
-  .proofWork { margin-top: 1.5rem; }
+  .background, .learningGrid { padding-block: 2rem; }
+  .backgroundGrid, .learningGrid { gap: 2rem; }
 }
 @media (prefers-reduced-motion: reduce) { .document a { transition: none; } }
 @media print {
   .document { max-width: none; font-size: 10.5pt; line-height: 1.4; }
   .introduction { display: block; padding: 0 0 14pt; }
   .introduction h1 { font-size: 25pt; }
-  .summary { font-size: 10.5pt; margin-top: 8pt; max-width: 60ch; }
   .cvAction, .pageNav { display: none; }
   .careerEntry { padding: 12pt 0 14pt; }
   .job { grid-template-columns: 155pt minmax(0, 1fr); gap: 18pt; }

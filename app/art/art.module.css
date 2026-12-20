@@ -1,5 +1,5 @@
 .page { min-width: 0; max-width: 76rem; margin-inline: auto; }
-.intro { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; gap: 1.5rem var(--layout-gap, 3rem); padding: var(--section-space, clamp(3rem, 6vw, 6rem)) 0; }
+.intro { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; gap: 1.5rem var(--layout-gap, 3rem); padding: clamp(2rem, 4vw, 4rem) 0; }
 .intro > *, .noteText { min-width: 0; overflow-wrap: anywhere; }
 .intro h1 { margin: 0; color: var(--ink); font-size: var(--type-display, clamp(2.5rem, 5vw, 5rem)); font-weight: 500; letter-spacing: -.05em; line-height: 1.08; }
 .intro > p { max-width: 40ch; padding-bottom: .15rem; color: var(--muted); font-size: var(--type-body, 1.125rem); line-height: 1.7; }
@@ -8,6 +8,8 @@
 .noteText h2 { max-width: 18ch; color: var(--ink); font-size: var(--type-title, clamp(1.875rem, 3vw, 3rem)); font-weight: 500; letter-spacing: -.04em; line-height: 1.2; }
 .statement { max-width: 40ch; font-size: var(--type-body, 1.125rem); line-height: 1.8; color: var(--muted); }
 .contact { display: inline-flex; align-items: center; gap: .75rem; min-height: var(--target-size); min-width: var(--target-size); margin-top: 1.25rem; font-size: 1rem; color: var(--ink); text-decoration: underline; text-underline-offset: .3em; cursor: pointer; }
+.continue { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 1.25rem; }
+.continue .contact { margin-top: 0; color: var(--muted); }
 .contact:hover { text-decoration-thickness: 2px; }
 .contact:focus-visible, .additionalWork:focus-visible, .artistNote:focus-visible { outline: var(--focus-ring); outline-offset: 4px; }
 .additional { padding: var(--section-space, 4rem) 0; border-top: 1px solid var(--rule); }
@@ -21,7 +23,7 @@
 .additionalWork > span { display: inline-flex; align-items: center; gap: .5rem; min-height: var(--target-size); margin-top: .6rem; font-size: 1rem; text-decoration: underline; text-underline-offset: .3em; }
 .additionalWork:hover > span { text-decoration-thickness: 2px; }
 @media (max-width: 767px) {
-  .intro { gap: 1.25rem; padding-block: 2.5rem; }
+  .intro { gap: 1.25rem; padding-block: 1.5rem; }
   .intro > p { max-width: 25ch; padding: 0; }
   .noteText { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .additionalGrid { grid-template-columns: minmax(0, 1fr); gap: 2.75rem; }

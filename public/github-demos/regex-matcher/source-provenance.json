@@ -29,7 +29,8 @@
     "Original HTML/CSS/JS are bundled inline for a no-same-origin sandbox. Restrictive CSP blocks external connections, frames and media.",
     "Sandbox keyboard correction: Escape posts only the priyam-demo-close intent to the parent. The parent must verify event.source against the active iframe before closing.",
     "Mobile-only compatibility CSS at 600px and below preserves desktop styling while fitting the original controls and content within a phone viewport.",
-    "Publishing normalization: trailing whitespace removed; final newline normalized. No logic or layout change."
+    "Publishing normalization: trailing whitespace removed; final newline normalized. No logic or layout change.",
+    "Associated pattern, flags and test text with labels, added match-count and error announcements, improved contrast, focus and touch targets."
   ],
-  "indexSha256": "09de8e2e9464834880c909ddddd7d3cb50da1d541797435b1b182d110fac240a"
+  "indexSha256": "1a1f8c24482ddcab6fbafd40db3ac3efbe93725a045848cce1c25ae8be4f0eea"
 }

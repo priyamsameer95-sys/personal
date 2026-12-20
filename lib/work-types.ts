@@ -122,6 +122,10 @@ export interface CaseStudyChapterGroup {
 }
 
 export interface CaseStudyPresentation {
+  /** Return to this exact project in Work, or the employer in Experience for other studies. */
+  workAnchor?: string;
+  /** The first chapter is the primary source link. Keep the original sections and citations intact. */
+  referenceGuide?: { title: string; chapters: { id: string; title: string }[] };
   decisionBeats: CaseStudyChapterGroup[];
   supportingGroups: CaseStudyChapterGroup[];
   format?: 'case' | 'note' | 'archive';

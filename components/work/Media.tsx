@@ -5,13 +5,42 @@ import type { CaseStudyMedia } from '@/lib/work-types';
 import Icon from '@/components/Icon';
 import styles from './work.module.css';
 
+// Ordered text is legible even when the original 1,440px diagram would
+// have to fit a 320px column. The zoom dialog always uses the source asset.
+const workflows: Readonly<Record<string, readonly [string, string][]>> = {
+  '/work/workflows/absolute-silkroute-marketplace.svg': [
+    ['Find a trader', 'Match a buyer and a seller.'],
+    ['Agree terms', 'Negotiate the price and quantity before placing the order.'],
+    ['Check the trade', 'Keep the order and documents with the agreed terms.'],
+    ['Pay and ship', 'Trace payment and delivery back to the same trade.'],
+  ],
+  '/work/architecture/lender-integration-handshake.svg': [
+    ['Borrower', '“Your application is with the lender for review.”'],
+    ['Operations', 'Keep the lender’s reference and response with the case.'],
+    ['Lender', 'Review the application and request anything missing.'],
+  ],
+  '/work/architecture/lending-mcp-proposal.svg': [
+    ['Check a case', 'The tool checks the inputs against a version of the lender’s rules.'],
+    ['Return a result', 'Show the reason for the match or flag missing information.'],
+    ['Review feedback', 'A person approves any policy change separately.'],
+  ],
+  '/work/workflows/absolute-crop-health-ai-delivery.svg': [
+    ['In the field', 'Photograph the leaf, even without a signal.'],
+    ['Back online', 'Sync the compressed image when the connection returns.'],
+    ['After upload', 'Return the diagnosis to the farmer.'],
+  ],
+};
+
 function provenanceText(media: CaseStudyMedia) {
   if (!media.provenance) return '';
   const { kind, label, date } = media.provenance;
   if (kind === 'prototype') return 'Original interface · V1.03';
   if (kind === 'current-public') return `Current public reference${date ? ` · ${date}` : ''}`;
   if (kind === 'authored' && media.kind === 'video') return `Generated from public reference pages${date ? ` · ${date}` : ''}`;
-  if (kind === 'authored' && media.category === 'diagram') return 'Authored explanation; not a product screen.';
+  if (kind === 'authored' && media.category === 'diagram') {
+    return /reconstruct|illustrative|illustration|authored|retrospective/i.test(media.caption || '') ? '' : 'Reconstructed workflow';
+  }
+  if (kind === 'proposal') return 'Design proposal · deployment unverified';
   return [label, date].filter(Boolean).join(' · ');
 }
 
@@ -25,7 +54,7 @@ function MediaSource({ media }: { media: CaseStudyMedia }) {
   } catch { return null; }
 }
 
-export default function Media({ media, priority = false, previewSrc, compact = false, showDescription = !compact }: { media: CaseStudyMedia; priority?: boolean; previewSrc?: string; compact?: boolean; showDescription?: boolean }) {
+export default function Media({ media, diagramSteps, priority = false, previewSrc, compact = false, showDescription = !compact }: { media: CaseStudyMedia; diagramSteps?: { title: string; detail?: string }[]; priority?: boolean; previewSrc?: string; compact?: boolean; showDescription?: boolean }) {
   const [expanded, setExpanded] = useState(false);
   const [actualSize, setActualSize] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -40,6 +69,9 @@ export default function Media({ media, priority = false, previewSrc, compact = f
   const describedBy = [media.caption || media.provenance ? captionId : '', hasDescription ? descriptionId : ''].filter(Boolean).join(' ') || undefined;
   const sourceContext = provenanceText(media);
   const analyticsId = /^[a-z0-9][a-z0-9_-]{0,87}$/i.test(media.id) ? `media:${media.id.toLowerCase()}` : undefined;
+  const steps = media.category === 'diagram'
+    ? workflows[media.src] || (diagramSteps?.length ? diagramSteps.map(({ title, detail }) => [title, detail]) : undefined)
+    : undefined;
   const isLongImage = media.kind === 'image' && Boolean(media.width && media.height && media.height > media.width * 2.5);
   const portraitDiagram = media.kind === 'image' && media.category === 'diagram' && Boolean(media.width && media.height && media.height > media.width);
 
@@ -61,13 +93,16 @@ export default function Media({ media, priority = false, previewSrc, compact = f
   }
 
   return (
-    <figure className={`${styles.figure}${media.kind === 'video' ? ` ${styles.videoFigure}` : ''}${portraitDiagram ? ` ${styles.portraitDiagram}` : ''}${compact ? ` ${styles.compactMedia}` : ''}`}>
+    <figure className={`${styles.figure}${steps ? ` ${styles.workflow}` : ''}${media.kind === 'video' ? ` ${styles.videoFigure}` : ''}${portraitDiagram ? ` ${styles.portraitDiagram}` : ''}${compact ? ` ${styles.compactMedia}` : ''}`}>
       {media.kind === 'image' ? (
         <>
-          <button ref={trigger} type="button" aria-haspopup="dialog" aria-label={`Enlarge image: ${media.alt}`} aria-expanded={expanded} aria-controls={dialogId} data-analytics={expanded ? undefined : 'media_opened'} data-analytics-target="image" data-analytics-id={analyticsId} className={styles.imageButton} onClick={() => { setActualSize(false); setExpanded(true); }}>
+          {steps && <ol className={styles.steps} aria-label="Workflow">
+            {steps.map(([name, detail]) => <li key={name}><strong>{name}</strong><span>{detail}</span></li>)}
+          </ol>}
+          <button ref={trigger} type="button" aria-haspopup="dialog" aria-label={`${steps ? 'Open full diagram' : 'Enlarge image'}: ${media.alt}`} aria-expanded={expanded} aria-controls={dialogId} data-analytics={expanded ? undefined : 'media_opened'} data-analytics-target="image" data-analytics-id={analyticsId} className={styles.imageButton} onClick={() => { setActualSize(false); setExpanded(true); }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={previewSrc || media.src} alt={media.alt} width={media.width} height={media.height} loading={priority ? 'eager' : 'lazy'} decoding="async" className={`${styles.image}${isLongImage ? ` ${styles.longImage}` : ''}`} />
-            <span className={styles.imageHint} aria-hidden="true">Enlarge <Icon name="arrow-up-right" /></span>
+            <span className={styles.imageHint} aria-hidden="true">{steps ? 'Open full diagram' : 'Enlarge image'} <Icon name="arrow-up-right" /></span>
           </button>
           <dialog ref={dialog} id={dialogId} className={styles.imageDialog} aria-labelledby={labelId} aria-describedby={expanded && (media.caption || sourceContext) ? dialogCaptionId : undefined} onClose={() => { setExpanded(false); trigger.current?.focus({ preventScroll: true }); }} onClick={(event) => {
             if (event.target !== event.currentTarget) return;

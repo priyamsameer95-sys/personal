@@ -12,7 +12,15 @@ export async function generateMetadata({ params: promisedParams }: { params: Pro
   const params = await promisedParams;
   const study = findCaseStudy(params.slug);
   if (!study) return { title: 'Supporting evidence', robots: { index: false, follow: true } };
-  return pageMetadata({ path: `/product/${study.slug}/references`, title: `Evidence: ${getCaseDisplayTitle(study)}`, description: `Supporting sources and media for ${getCaseDisplayTitle(study)}, including provenance and measurement qualifications.`, noIndex: true });
+  const title = getCaseDisplayTitle(study);
+  const guide = study.presentation?.referenceGuide;
+  return pageMetadata({
+    path: `/product/${study.slug}/references`, title: `${title} — Notes and sources`,
+    description: guide
+      ? [guide.title, ...guide.chapters.slice(0, 3).map(chapter => chapter.title)].join(' · ')
+      : `Source notes for ${title}.`,
+    noIndex: true,
+  });
 }
 export default async function ReferencesPage({ params: promisedParams }: { params: Promise<{ slug: string }> }) {
   const params = await promisedParams;

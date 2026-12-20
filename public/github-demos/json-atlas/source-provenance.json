@@ -25,7 +25,8 @@
     "Clipboard tries the native API, then user-initiated execCommand, then selects visible text without claiming a successful copy.",
     "Sandbox keyboard correction: Escape posts only the priyam-demo-close intent to the parent. The parent must verify event.source against the active iframe before closing.",
     "Mobile-only compatibility CSS at 600px and below keeps original desktop styling: readable full-width panels, bounded inputs/media and touch targets. JSON Atlas stacks its input and output and scrolls code horizontally instead of squeezing two columns.",
-    "Publishing normalization: trailing whitespace removed; final newline normalized. No logic or layout change."
+    "Publishing normalization: trailing whitespace removed; final newline normalized. No logic or layout change.",
+    "Made Help a native dialog with independent Escape and focus handling. Labelled the input and language controls and corrected guidance on mixed arrays."
   ],
-  "indexSha256": "49a5beb618363622dadc775b7ff12d1cc00f93c057e89bdc8a9c17f54f86f3af"
+  "indexSha256": "e7f55bb7dd8b322eacf17f7cc838055b2d0c5d2f5786e1d9e352358aa4588a7c"
 }

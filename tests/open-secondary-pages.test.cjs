@@ -12,7 +12,7 @@ const Icon = require('./helpers/icon.cjs');
 const root = path.join(__dirname, '..');
 const css = new Proxy({}, { get: (_, name) => name === '__esModule' ? false : String(name) });
 const shell = ({ children }) => createElement('div', null, children);
-const link = ({ children, ...props }) => createElement('a', props, children);
+const link = ({ children, prefetch, ...props }) => createElement('a', props, children);
 const empty = () => null;
 const json = filename => JSON.parse(readFileSync(path.join(root, filename), 'utf8'));
 const career = json('app/cv/content.json');
@@ -45,6 +45,8 @@ function load(filename, stubs = {}, env = {}) {
 const brands = load('lib/brands.ts');
 const BrandMarks = load('components/BrandMarks.tsx', { '@/lib/brands': brands, './brand-marks.module.css': css }).default;
 const companyContext = load('lib/company-context.ts');
+const presentation = load('lib/work-presentation.ts');
+const projectName = slug => presentation.getCaseDisplayTitle(registry.caseStudies.find(study => study.slug === slug));
 const shared = {
   'next/link': link,
   '@/components/Header': empty,
@@ -60,6 +62,7 @@ function experienceHtml() {
     ...shared, './content.json': career, './cv.module.css': css,
     '@/lib/work': { findCaseStudy: slug => registry.caseStudies.find(study => study.slug === slug) },
     '@/lib/company-context': companyContext,
+    '@/lib/work-presentation': presentation,
     '@/components/CvDownload': require('./helpers/cv-download.cjs').default,
   }).default;
   return renderToStaticMarkup(createElement(Page));
@@ -72,11 +75,10 @@ test('the Experience document preserves the full chronology, 25 proof links and 
   assert.match(html, /<h1>Experience\.<\/h1>/);
   assert.ok(html.includes(escapeHtml(career.profession)));
   assert.ok(html.includes(escapeHtml(career.location)));
-  assert.ok(html.includes(escapeHtml(career.summary)));
   for (const href of [`mailto:${career.contacts.email}`, career.contacts.phoneHref, career.contacts.websiteUrl, career.contacts.linkedinUrl]) assert.ok(html.includes(`href="${escapeHtml(href)}"`), href);
   assert.match(html, /aria-label="Copy email address"/);
   for (const value of [career.contacts.email, career.contacts.phone, career.contacts.website]) assert.ok(visible.includes(escapeHtml(value)), value);
-  assert.match(html, /<button[^>]+aria-label="Download CV"[^>]+aria-haspopup="dialog"/);
+  assert.match(html, /<button[^>]+aria-label="Get CV — PDF, email required"[^>]+aria-haspopup="dialog"/);
   assert.match(html, /type="email" name="email"/);
   assert.doesNotMatch(html, /href="[^\"]+\.pdf/, 'The CV document uses the shared email gate');
   assert.doesNotMatch(html, /Across the product lifecycle|What I bring|<figure\b|<video\b/);
@@ -109,7 +111,7 @@ test('the Experience document preserves the full chronology, 25 proof links and 
     assert.match(workSection, /aria-label="Related work"/);
     for (const proof of job.cases) {
       assert.ok(workSection.includes(`href="/product/${proof.slug}"`), `Proof stays with the role: ${proof.slug}`);
-      assert.ok(workSection.includes(escapeHtml(proof.label)), proof.label);
+      assert.ok(workSection.includes(escapeHtml(projectName(proof.slug))), proof.slug);
     }
     const company = companyContext.getCompanyContext(job.companyId);
     for (const website of company.websites) assert.ok(account.includes(`href="${website.href}" target="_blank" rel="noopener noreferrer"`), website.label);
@@ -121,20 +123,21 @@ test('the Experience document preserves the full chronology, 25 proof links and 
   assert.equal(career.experience.reduce((count, job) => count + job.progression.length, 0), 7, 'All seven dated roles remain');
   for (const expectedRole of ['Senior Manager, Product Management', 'General Manager, Product Management & Business Growth', 'Senior Product Manager', 'Product Manager', 'Principal Product Manager', 'Founder & Director']) assert.ok(visible.includes(escapeHtml(expectedRole)), expectedRole);
   for (const expectedDate of ['March 2025–March 2026', 'April 2026–Present', 'October 2021–March 2023', 'April 2023–March 2024', 'April–November 2024']) assert.ok(visible.includes(escapeHtml(expectedDate)), expectedDate);
-  for (const [slug, status, label] of [
-    ['cashkaro-eduloans-policy-workflow', 'prototype', 'EduLoans prototype'],
-    ['cashkaro-lending-mcp-feedback', 'proposal', 'MCP proposal'],
-    ['absolute-ondc-credit-infrastructure', 'proposal', 'ONDC proposal'],
+  for (const [slug, status] of [
+    ['cashkaro-eduloans-policy-workflow', 'prototype'],
+    ['cashkaro-lending-mcp-feedback', 'proposal'],
+    ['absolute-ondc-credit-infrastructure', 'proposal'],
   ]) {
     const study = registry.caseStudies.find(study => study.slug === slug);
     assert.equal(study?.workType, status, `Underlying work status: ${slug}`);
-    assert.ok(html.includes(`href="/product/${slug}" class="caseLink">${label}</a>`), `Status visible in proof link: ${label}`);
+    const label = `${projectName(slug)} · ${status}`;
+    assert.ok(html.includes(`href="/product/${slug}" class="caseLink">${escapeHtml(label)}</a>`), `Status visible in proof link: ${label}`);
   }
-  assert.match(visible, /scripted interaction prototypes/);
+  assert.match(visible, /confirmation of 13 missing thresholds/);
   assert.match(visible, /62 rules, eight lender configurations and 23 workflow states/);
-  assert.match(visible, /separate MCP policy-service proposal/);
-  assert.match(visible, /separate ONDC credit proposal; lenders retained credit decisions/);
-  assert.match(visible, /\$100M GMV within nine months; this is transaction value, not platform revenue/);
+  assert.match(visible, /Lenders made the credit decisions/);
+  assert.match(visible, /programme reported \$100M in gross merchandise value over nine months/);
+  assert.match(visible, /first 44 customers/);
   const published = registry.caseStudies.filter(study => study.status !== 'draft');
   assert.equal(published.length, 25);
   for (const study of published) assert.equal(occurrences(html, `href="/product/${study.slug}"`), 1, `One on-site proof destination: ${study.slug}`);
@@ -205,7 +208,7 @@ test('CV company groups explain context before remit and use directly named link
     }
     if (job.companyId === 'urbankhet') assert.doesNotMatch(heading, /<a\b/, 'UrbanKhet has no invented company website');
     assert.match(account, />Selected work<\/p>/, `${job.company}: named evidence is visibly grouped`);
-    for (const proof of job.cases) assert.ok(account.indexOf(escapeHtml(proof.label)) > contextPosition, `${proof.label}: proof stays within its company group`);
+    for (const proof of job.cases) assert.ok(account.indexOf(escapeHtml(projectName(proof.slug))) > contextPosition, `${proof.slug}: proof stays within its company group`);
   }
   for (const [name, href] of [[career.internship.company, career.internship.website], [career.education.institution, career.education.website]]) {
     assert.equal(occurrences(html, `href="${href}"`), 1, `${name}: one external destination`);
@@ -218,10 +221,11 @@ test('Experience has a brief opening, three useful jumps and a company-versus-co
   const html = experienceHtml();
   const introduction = html.match(/<header class="introduction">([\s\S]*?)<\/header>/)?.[1];
   assert.ok(introduction);
-  assert.ok(introduction.includes('Download CV'));
-  assert.ok(introduction.includes(escapeHtml(career.summary)));
-  assert.doesNotMatch(introduction, /Priyam Sameer<\/h1>|mailto:|tel:|Copy email|LinkedIn|<nav\b/);
-  assert.ok(html.indexOf('Download CV')<html.indexOf('id="career"'));
+  assert.doesNotMatch(introduction, /Priyam Sameer<\/h1>|mailto:|tel:|Copy email|LinkedIn|<p\b|<button\b/);
+  assert.equal(occurrences(html, 'aria-label="Get CV — PDF, email required"'), 1, 'Only one extra trigger beyond the site header');
+  assert.ok(html.indexOf('class="cvAction"') > html.indexOf('id="skills"'));
+  assert.match(html, /href="\/privacy" class="caseLink">How I use your email/);
+  for (const job of career.experience) assert.equal(job.responsibilities.length, 2);
   const navigation = html.match(/<nav class="pageNav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
   assert.equal((navigation.match(/<a\b/g)||[]).length,3);
   for(const id of ['career','background','certifications']) assert.ok(navigation.includes(`href="#${id}"`));
@@ -313,7 +317,9 @@ test('six paintings retain original source notes while edited public notes and d
       assert.ok(html.includes(`aria-label="Enlarge image: ${escapeHtml(image.alt)}"`), `Enlargement for ${image.alt}`);
     }
   }
-  assert.equal((html.match(/>Detail<\/figcaption>/g) || []).length, 6, 'Each painting has a labelled detail thumbnail');
+  assert.equal((html.match(/<figcaption\b/g) || []).length, 6);
+  assert.doesNotMatch(html, />Detail<\/figcaption>/);
+  assert.match(html, /href="\/product"[^>]*>View product work/);
   assert.match(html, /Talk about a painting/);
   assert.doesNotMatch(html, /ANNA|anna-cover|From the portfolio cover|Not for Sale/);
 });

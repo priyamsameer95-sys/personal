@@ -77,7 +77,7 @@ p {
 
 .copied-msg {
     font-size: 0.8rem;
-    color: #28a745;
+    color: #156636;
     opacity: 0;
     transition: opacity 0.3s;
 }
@@ -136,11 +136,17 @@ p { font-size: 1rem; line-height: 1.6; margin-bottom: 24px; }
 .color-card:hover { transform: none; }
 }
 </style>
+<style>
+#generate { margin-bottom: 24px; min-height: 46px; padding: .65rem 1.2rem; background: #171717; color: white; font: inherit; border: 0; border-radius: 6px; cursor: pointer; }
+#generate:focus-visible { outline: 3px solid #171717; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .color-card, .copied-msg { transition: none; } .color-card:hover { transform: none; } }
+</style>
 </head>
 <body>
     <div class="container">
         <h1>Color Palette Generator</h1>
-        <p>Press <strong>Spacebar</strong> to generate a new palette. Click a hex code to copy.</p>
+        <p>Choose a colour to copy its hex code.</p>
+        <button type="button" id="generate" aria-controls="palette">Generate new palette</button>
         <div class="palette" id="palette">
             <!-- Colors will be generated here -->
         </div>
@@ -148,6 +154,8 @@ p { font-size: 1rem; line-height: 1.6; margin-bottom: 24px; }
     <script>
 const paletteContainer = document.getElementById('palette');
 const numColors = 5;
+const generateButton = document.getElementById('generate');
+generateButton.addEventListener('click', generatePalette);
 
 // Generate a random hex color
 function getRandomHex() {
@@ -209,7 +217,7 @@ function copyToClipboard(hex, cardElement) {
 
 // Listen for spacebar
 document.addEventListener('keydown', (event) => {
-    if (event.code === 'Space') {
+    if (event.code === 'Space' && event.target !== generateButton && !event.repeat) {
         event.preventDefault(); // prevent scrolling
         generatePalette();
     }

@@ -156,3 +156,52 @@ test('opaque-origin clipboard fallback reports success only if the browser actua
   }
 });
 }
+
+test('a touch user can generate a second palette without pressing Space or copying a colour', () => {
+  const markup = fs.readFileSync(path.join(demoRoot, 'colour-palette', 'index.html'), 'utf8');
+  assert.match(markup, /<button[^>]*id="generate"[^>]*>Generate new palette/);
+  const controls = {};
+  const swatches = [];
+  const palette = { set innerHTML(value) { swatches.length = 0; }, appendChild(card) { swatches.push(card); } };
+  const generate = { addEventListener(name, handler) { controls[name] = handler; } };
+  const script = [...markup.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]).find(code => code.includes('const paletteContainer'));
+  vm.runInNewContext(script, { document: {
+    getElementById(id) { return id === 'generate' ? generate : palette; },
+    createElement() { return { style: {}, classList: { add() {} }, setAttribute() {}, addEventListener() {}, appendChild() {} }; },
+    addEventListener() {},
+  } });
+  const old = swatches[0];
+  controls.click();
+  assert.equal(swatches.length, 5);
+  assert.notEqual(swatches[0], old);
+});
+
+test('Help opens a native dialog and each matcher field has its own visible label', () => {
+  const atlas = fs.readFileSync(path.join(demoRoot, 'json-atlas', 'index.html'), 'utf8');
+  assert.match(atlas, /<button[^>]*aria-controls="help-modal"[^>]*>Help/);
+  assert.match(atlas, /<dialog[^>]*id="help-modal"[^>]*aria-labelledby="help-title"/);
+  assert.match(atlas, /getElementById\('help-modal'\).showModal\(\)/);
+  const matcher = fs.readFileSync(path.join(demoRoot, 'regex-matcher', 'index.html'), 'utf8');
+  for (const id of ['regex', 'flags', 'test-string']) {
+    assert.ok(matcher.includes(`<label for="${id}">`));
+    assert.ok(matcher.includes(`id="${id}"`));
+  }
+});
+
+test('TV Surf shows the selected channel on load and after keyboard or button changes, including wraparound', () => {
+  const markup = fs.readFileSync(path.join(demoRoot, 'tv-surf', 'index.html'), 'utf8');
+  const script = [...markup.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]).find(code => code.includes('function changeChannel'));
+  const fields = {};
+  const events = {};
+  const context = vm.createContext({ document: {
+    getElementById(id) { return fields[id] ||= { style: {} }; },
+    addEventListener(name, listener) { events[name] = listener; },
+  } });
+  vm.runInContext(script, context);
+  assert.equal(fields.channel.textContent, 'Nature');
+  events.keydown({ key: 'ArrowDown', preventDefault() {} });
+  assert.equal(fields.channel.textContent, 'Classic');
+  context.changeChannel(1);
+  assert.equal(fields.channel.textContent, 'Nature');
+  assert.match(fields.selection.textContent, /Clip [12] of 2 · Start [0-4]:[0-5]\d/);
+});

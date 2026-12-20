@@ -68,6 +68,10 @@ export default async function ArtGalleryPage() {
             <div>
               <p className={styles.statement}>Art is emotion. Art is love. Art is life.<br />Art is fear. Art is wisdom. Art is courage.</p>
               <EmailContact linkClassName={styles.contact} subject="About your paintings">Talk about a painting <Icon name="arrow-up-right" /></EmailContact>
+              <nav className={styles.continue} aria-label="Continue exploring">
+                <a href="#artworks" className={styles.contact}>All paintings <Icon name="arrow-up" /></a>
+                <Link href="/product" className={styles.contact}>View product work <Icon name="arrow-right" /></Link>
+              </nav>
             </div>
           </div>
         </section>

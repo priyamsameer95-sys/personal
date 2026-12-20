@@ -2,34 +2,33 @@
   "eduloans": {
     "title": "EduLoans",
     "kicker": "Lending workspace · three related prototypes",
-    "summary": "From a student conversation to an inspectable lending pre-check. One project, with separate interfaces for intake, operations and callable policy.",
+    "summary": "How can a reviewer explain why one lender matches a student and another doesn’t? I built a case view that puts lender rules beside the evidence for each match.",
     "stack": [
       "MCP SDK",
       "JSON Schema",
       "React",
-      "Supabase",
-      "Deterministic BRE"
+      "Supabase"
     ],
     "decisions": [
       {
         "title": "Human review is a product boundary",
-        "text": "Student intake, partner handoffs and reviewer inspection share a case. Uncertain documents and unconfirmed thresholds remain visible before a reviewer acts."
+        "text": "A reviewer checks uncertain documents and missing thresholds before applying a rule. The lender makes the credit decision."
       },
       {
         "title": "Give AI a tool contract, not lending discretion",
-        "text": "The MCP prototype exposes nine typed tools over stdio: profile evaluation, score explanation and institution lookups. The rule engine owns the answer; an agent calls a defined capability."
+        "text": "In the Model Context Protocol (MCP) prototype, an AI agent can request a score or look up an institution. Fixed rules calculate the result."
       },
       {
         "title": "Keep versions inspectable",
-        "text": "The interaction prototype, Supabase matching implementation and MCP server are separate experiments. Their source is grouped here without implying one connected production system."
+        "text": "I built the screens, matching engine and MCP server as separate experiments. The workplace proposal describes a different design."
       }
     ],
     "mechanism": {
       "label": "Documented MCP scoring",
       "expression": "S = 0.10U + 0.70A + 0.20C",
-      "note": "University, academics and co-applicant components. Deterministic pre-check; the lender retains the credit decision."
+      "note": "The prototype weights university at 10%, academics at 70% and co-applicant at 20%."
     },
-    "status": "Original interaction prototype — sample data; scripted responses. MCP and matching code are prototypes. Archived March 2026 validation records 145 assertions; not rerun here and includes mocks.",
+    "status": "Original interaction prototype — sample data; scripted responses. The March 2026 archive records 145 passing assertions. Some checks used mocks. I haven’t rerun them here, and they don’t measure model accuracy.",
     "images": [
       {
         "src": "/work/eduloans/prototype/kam-inspector.png",
@@ -61,9 +60,9 @@
       }
     ],
     "repositoryRoles": {
-      "mcp-el": "Callable policy · nine MCP tools",
-      "V1.03-Chat-eduloans": "Interaction · intake, partner and reviewer journeys",
-      "edulaons": "Matching · React and Supabase rule engine"
+      "mcp-el": "MCP server and tool contracts",
+      "V1.03-Chat-eduloans": "Intake and review screens",
+      "edulaons": "React and Supabase matching engine"
     },
     "tools": [
       "evaluate_profile",
@@ -80,7 +79,7 @@
   "theya-audio": {
     "title": "THEYA.Audio",
     "kicker": "Voice, retrieval & generation",
-    "summary": "Turn a document into a two-voice listening experience, with explicit choices about retrieval, dialogue and speech synthesis.",
+    "summary": "I built a two-speaker audio studio to turn a document into a conversation. Each line carries its own speaker, pronunciation and pause.",
     "stack": [
       "FastAPI",
       "Pydantic",
@@ -90,16 +89,8 @@
     ],
     "decisions": [
       {
-        "title": "Separate what is said from how it sounds",
-        "text": "Typed sentence records carry display text, speech text, speaker, voice and pauses. Extraction, dialogue generation and speech rendering are separate stages."
-      },
-      {
-        "title": "Make the model path explicit",
-        "text": "Provider adapters in source cover Qwen2.5-72B, Gemini 2.0 Flash, Llama 3.3 via Groq and GPT-4o-mini for dialogue. Speech routes to Edge Neural or Kokoro-82M through Hugging Face/fal-ai. Each path needs provider configuration."
-      },
-      {
-        "title": "Retrieve before answering; inspect the checks",
-        "text": "Overlapping document chunks live in SQLite. BM25, TF-IDF cosine and bigram scores retrieve passages. Grounding, term coverage and dialogue checks are heuristic diagnostics; displayed scores are not measured model accuracy."
+        "title": "Retrieval",
+        "text": "The retrieval step ranks passages with BM25 and TF-IDF. The dialogue model writes the exchange, then Kokoro or Edge synthesises the voices. The grounding checks are heuristics."
       }
     ],
     "mechanism": {
@@ -107,7 +98,7 @@
       "expression": "document → retrieval / dialogue → speaker turns → TTS → streamed audio",
       "note": "Optional provider integrations exist in source; no inference quality or latency benchmark is claimed."
     },
-    "status": "Original 2-Voice RAG Studio interface with synthetic dialogue input. Backend, model and audio services disabled for this preview.",
+    "status": "The screen shows sample dialogue. Models and audio services are offline in this preview.",
     "images": [
       {
         "src": "/github/screens/theya-audio.webp",
@@ -131,7 +122,7 @@
   "voice-screening": {
     "title": "Conversational screening",
     "kicker": "Telephony & structured extraction",
-    "summary": "Carry a campaign’s questions into a voice session, then turn the conversation into structured campaign records.",
+    "summary": "I connected a campaign’s questions to a voice interview, then used Gemini to extract structured answers from the transcript.",
     "stack": [
       "Twilio",
       "ElevenLabs",
@@ -141,12 +132,8 @@
     ],
     "decisions": [
       {
-        "title": "Preserve context across the call",
-        "text": "A Supabase function initiates the Twilio call. A TwiML handler and WebSocket bridge connect it to ElevenLabs conversational AI with campaign context."
-      },
-      {
-        "title": "Extract after the conversation",
-        "text": "A separate function calls Gemini 2.5 Flash through the Lovable gateway with a structured extraction schema. The prototype also maps recommendations into candidate statuses; those assignments have not been validated as hiring decisions."
+        "title": "Voice bridge",
+        "text": "A WebSocket bridge passes campaign context from Twilio to ElevenLabs. The extraction step runs after the call. Candidate recommendations remain unvalidated."
       }
     ],
     "mechanism": {
@@ -178,7 +165,7 @@
   "rocket-card": {
     "title": "Rocket Card Finder",
     "kicker": "Fintech comparison & recommendation",
-    "summary": "Compare cards against spending patterns, fees and eligibility inputs, with the savings calculation visible at the decision point.",
+    "summary": "I put spending categories ahead of the card list so someone comparing offers can see how fees affect their savings.",
     "stack": [
       "React",
       "TypeScript",
@@ -188,12 +175,8 @@
     ],
     "decisions": [
       {
-        "title": "Ask about spending before ranking",
-        "text": "The questionnaire captures category spending; the interface separates total savings from net savings after fees."
-      },
-      {
-        "title": "Keep comparisons actionable",
-        "text": "Bank, network, fees and category filters sit beside card comparison. The source calls BankKaro UAT APIs; the isolated preview disconnects them and shows the original spending-input journey."
+        "title": "Spend and savings",
+        "text": "The comparison depends on BankKaro’s test API for savings estimates. The screen shows the questionnaire before that request."
       }
     ],
     "mechanism": {
@@ -201,7 +184,7 @@
       "expression": "spending inputs → calculation API → savings response → comparison",
       "note": "Calculation depends on the service. No LLM integration was located; lender eligibility and product benefits require verification."
     },
-    "status": "Original React interface · illustrative spending input; financial APIs disabled. MoneyControl branding is part of the source UI; an organizational relationship is not established.",
+    "status": "Original screen with sample spending and financial APIs disabled. The MoneyControl branding in the interface does not imply an affiliation.",
     "images": [
       {
         "src": "/github/screens/rocket-card.webp",
@@ -221,7 +204,7 @@
   "equity-simulator": {
     "title": "EquitySim",
     "kicker": "Exit economics",
-    "summary": "Make liquidation preferences tangible: change an exit value and see what remains for a common shareholder.",
+    "summary": "Change the exit price and see what a common shareholder gets after investors take their preference.",
     "stack": [
       "JavaScript",
       "Chart.js",
@@ -236,7 +219,7 @@
     "mechanism": {
       "label": "Implemented simplified model",
       "expression": "max(0, exit − funding × preference) × ownership",
-      "note": "Preference-first common pool illustration. Excludes preferred conversion, dilution and tax; not a complete cap-table waterfall."
+      "note": "A simplified model. Excludes preferred conversion, dilution and tax."
     },
     "status": "Working browser tool · illustrative inputs; calculations run locally.",
     "images": [
@@ -253,7 +236,7 @@
   "json-atlas": {
     "title": "JSON Atlas",
     "kicker": "Structural code generation",
-    "summary": "Turn a JSON example into TypeScript interfaces, Python dataclasses or Go structs, without sending the document anywhere.",
+    "summary": "Paste a JSON object once. Compare the TypeScript interfaces, Python dataclasses and Go structs it generates.",
     "stack": [
       "Recursive inference",
       "Type registry",
@@ -268,7 +251,7 @@
     "mechanism": {
       "label": "Compiler-style pipeline",
       "expression": "JSON → parse → infer structure → type registry → TS / Python / Go",
-      "note": "Example-based inference, not schema validation. Array inference begins with the first item; mixed-array unions need review."
+      "note": "Array types start with the first item. Check mixed arrays and optional fields before using the code."
     },
     "status": "Working browser tool · local parsing and code generation; no model/API required.",
     "images": [
@@ -285,7 +268,7 @@
   "regex-matcher": {
     "title": "Magic Text Matcher",
     "kicker": "Visual debugging",
-    "summary": "Make a regular expression readable through its effects: edit the pattern and watch matching text light up.",
+    "summary": "Try a pattern on sample text. Edit the expression or its flags and see exactly which words match.",
     "stack": [
       "ECMAScript RegExp",
       "Capture groups",
@@ -300,7 +283,7 @@
     "mechanism": {
       "label": "Matching loop",
       "expression": "pattern + flags + text → matchAll → escaped highlight overlay",
-      "note": "Non-overlapping capture highlights; nested-group rendering is limited. Browser regex rules apply."
+      "note": "Highlights work best with non-overlapping capture groups."
     },
     "status": "Working browser tool · text stays in the tool; no backend or AI inference.",
     "images": [
@@ -317,7 +300,7 @@
   "csv-streamer": {
     "title": "StreamCSV",
     "kicker": "Browser data pipeline",
-    "summary": "Transform a local CSV into downloadable JSON, with file progress visible as chunks are read.",
+    "summary": "Convert a CSV file to JSON. Start with 250 sample rows or choose a file from your device.",
     "stack": [
       "File.stream()",
       "TextDecoderStream",
@@ -332,7 +315,7 @@
     "mechanism": {
       "label": "Transformation pipeline",
       "expression": "file stream → decode → split rows → JSON chunks → Blob",
-      "note": "Simple comma splitting; quoted CSV fields are unsupported. Incremental input does not mean constant-memory output."
+      "note": "The tool reads rows in chunks and keeps the output in memory. Quoted CSV fields are unsupported."
     },
     "status": "Working browser tool · local file processing. Screenshot uses 250 synthetic rows; no large-file benchmark.",
     "images": [
@@ -347,9 +330,9 @@
     "demoPath": "/github-demos/csv-streamer/index.html"
   },
   "colour-palette": {
-    "title": "Colour palette generator",
+    "title": "Colour Palette",
     "kicker": "Procedural exploration",
-    "summary": "Generate five colours in one gesture and copy a hex value directly from its swatch.",
+    "summary": "Generate five colours at a time, then select a swatch to copy its hex code.",
     "stack": [
       "Random hex generation",
       "Clipboard fallback",
@@ -364,9 +347,9 @@
     "mechanism": {
       "label": "Per-swatch generation",
       "expression": "floor(random × 16,777,215) → hexadecimal → pad to six digits",
-      "note": "Procedural colour exploration; no AI or perceptual-harmony algorithm."
+      "note": "Each colour is drawn independently at random."
     },
-    "status": "Working browser tool · Space to regenerate; select a swatch to copy.",
+    "status": "Generate a palette by button or Space. Choose a swatch to copy.",
     "images": [
       {
         "src": "/github/screens/colour-palette.webp",
@@ -381,10 +364,9 @@
   "tv-surf": {
     "title": "TV Surf",
     "kicker": "Channel-based discovery",
-    "summary": "Recreate channel surfing with a small curated video library, random starts and a brief tuning transition.",
+    "summary": "Change channels with the buttons or arrow keys. Each switch picks a clip and a starting point, as if you’d tuned in mid-show.",
     "stack": [
-      "Channel state",
-      "YouTube embeds",
+      "JavaScript",
       "Keyboard navigation"
     ],
     "decisions": [
@@ -398,7 +380,7 @@
       "expression": "channel ± 1 → wrap → random video + start offset → tune",
       "note": "The isolated preview demonstrates channel controls only. Third-party video playback is disabled; inspect the source for the original embed integration."
     },
-    "status": "Original controls preview · external playback disabled. No video autoplays on this portfolio.",
+    "status": "Controls preview only, with external playback disabled. The source shows how the original player loads video.",
     "images": [
       {
         "src": "/github/screens/tv-surf.webp",
@@ -413,7 +395,7 @@
   "scrambl": {
     "title": "Scrambl",
     "kicker": "Reproducible daily play",
-    "summary": "A daily word challenge with a shared seed, a ten-second clock and a result designed to be compared.",
+    "summary": "Unscramble each word in ten seconds. Share the challenge with a friend playing on the same date.",
     "stack": [
       "Mulberry32 PRNG",
       "Fisher–Yates shuffle",
@@ -428,7 +410,7 @@
     "mechanism": {
       "label": "Daily puzzle construction",
       "expression": "YYYYMMDD → seeded PRNG → shuffled 18-word sequence → 10s rounds",
-      "note": "Local-calendar seed; not a server-synchronized global midnight. No model calls or account required."
+      "note": "The date on your device sets the same sequence of 18 words for the day."
     },
     "status": "Working browser game · keyboard and on-screen letter controls.",
     "images": [
@@ -445,7 +427,7 @@
   "portfolio": {
     "title": "This portfolio",
     "kicker": "Publishing & discovery",
-    "summary": "A Next.js publishing system connecting source-backed case studies, original media, public repository discovery and a CV request flow.",
+    "summary": "I built this site to keep each case study, its original screens and the code behind it connected.",
     "stack": [
       "Next.js",
       "React",
@@ -454,12 +436,8 @@
     ],
     "decisions": [
       {
-        "title": "Keep the evidence attached",
-        "text": "The work registry preserves case routes, media and source qualifications. GitHub discovery groups related repositories while retaining each source link."
-      },
-      {
-        "title": "Treat publishing as a system",
-        "text": "Server-rendered pages, canonical metadata and a sitemap make work discoverable. CV requests are recorded before the exact uploaded PDF is delivered."
+        "title": "GitHub discovery",
+        "text": "A public GitHub feed picks up new repositories. I group related builds into one project, keeping a separate link to each version."
       }
     ],
     "mechanism": {
@@ -467,7 +445,7 @@
       "expression": "authored registry + public repositories → grouped pages → accessible media",
       "note": "Public GitHub data only. Private repositories and backend credentials are excluded from this showcase."
     },
-    "status": "Live portfolio · screenshot captured from the local production build.",
+    "status": "Live website. This screenshot shows an earlier local build.",
     "images": [
       {
         "src": "/github/screens/portfolio.webp",

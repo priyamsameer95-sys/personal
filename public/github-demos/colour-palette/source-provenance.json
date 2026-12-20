@@ -36,7 +36,8 @@
     "Demo accessibility correction: swatches are focusable labelled buttons; Enter/Space copies the focused HEX swatch, with a visible focus ring. Page-level Space still regenerates.",
     "Sandbox keyboard correction: Escape posts only the priyam-demo-close intent to the parent. The parent must verify event.source against the active iframe before closing.",
     "Mobile-only compatibility CSS at 600px and below preserves desktop styling while fitting the original controls and content within a phone viewport.",
-    "Publishing normalization: trailing whitespace removed; final newline normalized. No logic or layout change."
+    "Publishing normalization: trailing whitespace removed; final newline normalized. No logic or layout change.",
+    "Added a touch and keyboard Generate button while retaining the page-level Space shortcut. Increased copy-message contrast and respected reduced motion."
   ],
-  "indexSha256": "c0ac54459f375151af2eeb67beafb3420698510970d7a0837407d0e5465bf376"
+  "indexSha256": "ba41577ed01d8ad4a70c3dc4978f20cd2ee2107986f8c63644bd8f5ef29dd5f2"
 }

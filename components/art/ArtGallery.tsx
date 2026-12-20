@@ -1,4 +1,5 @@
-import { getImageProps } from 'next/image';
+import Image, { getImageProps } from 'next/image';
+import Link from 'next/link';
 import Media from '@/components/work/Media';
 import Icon from '@/components/Icon';
 import styles from './art-gallery.module.css';
@@ -45,12 +46,14 @@ export default function ArtGallery({ collections, works }: { collections: ArtCol
     .filter((group) => group.works.length > 0);
 
   if (groups.length === 0) return null;
+  const sequence = groups.flatMap(group => group.works);
 
   return (
-    <div id="artworks" tabIndex={-1} className={styles.gallery}>
-      <nav className={styles.index} aria-label="Paintings">
-        {works.map((work) => <a key={work.id} href={`#${work.id}`} className={styles.indexWork}>
-          {work.title}
+    <div className={styles.gallery}>
+      <nav id="artworks" tabIndex={-1} className={styles.index} aria-label="Paintings">
+        {sequence.map((work) => <a key={work.id} href={`#${work.id}`} className={styles.indexWork}>
+          <Image src={work.image.previewSrc || work.image.src} width={176} height={Math.round(176 * work.image.height / work.image.width)} alt="" />
+          <span>{work.title}</span>
         </a>)}
         {groups.length > 1 && groups.map(({ collection }) => (
           <a key={collection.id} href={`#collection-${collection.id}`} className={styles.collectionLink}>{collection.title}</a>
@@ -67,37 +70,47 @@ export default function ArtGallery({ collections, works }: { collections: ArtCol
           </header>
 
           <div className={styles.works}>
-            {groupWorks.map((work) => (
-              <article id={work.id} key={work.id} tabIndex={-1} className={styles.work} aria-labelledby={`artwork-title-${work.id}`} data-source-page={work.sourcePage}>
-                <header className={styles.caption}>
-                  <h3 id={`artwork-title-${work.id}`}>{work.title}</h3>
-                  {(work.medium || work.dimensions) && <p className={styles.metadata}>{[work.medium, work.dimensions].filter(Boolean).join(' · ')}</p>}
-                  {work.description && <p className={styles.description}>{work.description}</p>}
-                </header>
-                <div className={styles.painting}>
-                  <Media priority={work.id === works[0]?.id} previewSrc={work.image.previewSrc} media={{ id: work.id, kind: 'image', src: work.image.src, alt: work.image.alt, width: work.image.width, height: work.image.height, caption: '' }} />
-                </div>
-                {(work.statement || Boolean(work.detailImages?.length)) && (
-                  <div className={styles.notes}>
-                    {work.statement && <div className={styles.statement}><h4>Artist’s note</h4>{work.statement.split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>}
-                    {work.detailImages && work.detailImages.length > 0 && <div className={styles.detailImages}>
-                      {work.detailImages.map((detail, index) => (
-                        <div key={detail.src} className={styles.detail} data-source-page={detail.sourcePage}>
-                          <Media previewSrc={detailPreview(detail)} media={{ id: `${work.id}-detail-${index + 1}`, kind: 'image', src: detail.src, alt: detail.alt, width: detail.width, height: detail.height, caption: detail.caption || 'Detail' }} />
-                        </div>
-                      ))}
-                    </div>}
+            {groupWorks.map((work) => {
+              const position = sequence.indexOf(work);
+              const previous = sequence[position - 1];
+              const next = sequence[position + 1];
+              return (
+                <article id={work.id} key={work.id} tabIndex={-1} className={styles.work} aria-labelledby={`artwork-title-${work.id}`} data-source-page={work.sourcePage}>
+                  <nav className={styles.adjacent} aria-label={`Browse paintings from ${work.title}`}>
+                    <a href="#artworks">All paintings <Icon name="arrow-up" /></a>
+                    <div className={styles.pager}>
+                      {previous && <a href={`#${previous.id}`} rel="prev" aria-label={`Previous painting, ${previous.title}`}><Icon name="arrow-left" /><span>Previous</span></a>}
+                      <span>{position + 1} of {sequence.length}</span>
+                      {next && <a href={`#${next.id}`} rel="next" aria-label={`Next painting, ${next.title}`}><span>Next</span><Icon name="arrow-right" /></a>}
+                    </div>
+                    <Link href="/product" className={styles.productLink}>View product work <Icon name="arrow-right" /></Link>
+                  </nav>
+                  <header className={styles.caption}>
+                    <h3 id={`artwork-title-${work.id}`}>{work.title}</h3>
+                    {(work.medium || work.dimensions) && <p className={styles.metadata}>{[work.medium, work.dimensions].filter(Boolean).join(' · ')}</p>}
+                    {work.description && <p className={styles.description}>{work.description}</p>}
+                  </header>
+                  <div className={styles.painting}>
+                    <Media priority={position === 0} previewSrc={work.image.previewSrc} media={{ id: work.id, kind: 'image', src: work.image.src, alt: work.image.alt, width: work.image.width, height: work.image.height, caption: '' }} />
                   </div>
-                )}
-              </article>
-            ))}
+                  {(work.statement || Boolean(work.detailImages?.length)) && (
+                    <div className={styles.notes}>
+                      {work.statement && <div className={styles.statement}><h4>Artist’s note</h4>{work.statement.split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>}
+                      {work.detailImages && work.detailImages.length > 0 && <div className={styles.detailImages}>
+                        {work.detailImages.map((detail, index) => (
+                          <div key={detail.src} className={styles.detail} data-source-page={detail.sourcePage}>
+                            <Media previewSrc={detailPreview(detail)} media={{ id: `${work.id}-detail-${index + 1}`, kind: 'image', src: detail.src, alt: detail.alt, width: detail.width, height: detail.height, caption: detail.caption || detail.alt }} />
+                          </div>
+                        ))}
+                      </div>}
+                    </div>
+                  )}
+                </article>
+              );
+            })}
           </div>
         </section>
       ))}
-      <div className={styles.collectionEnd}>
-        <p>Paintings, close-ups and notes from my original portfolio.</p>
-        <a href="#artworks" className={styles.backToOverview}>Back to all paintings <Icon name="arrow-up" /></a>
-      </div>
     </div>
   );
 }

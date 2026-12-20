@@ -1,23 +1,36 @@
-.gallery { min-width: 0; scroll-margin-top: 2rem; }
-.index { display: flex; flex-wrap: wrap; gap: var(--space-target) 2rem; padding: .5rem 0 1rem; border-bottom: 1px solid var(--rule); }
-.indexWork, .collectionLink { display: inline-flex; align-items: center; min-width: var(--target-size); min-height: var(--target-size); color: var(--muted); font-size: 1rem; line-height: 1.4; text-decoration: none; text-underline-offset: .3em; cursor: pointer; transition: color var(--motion-fast) ease-out; }
-.indexWork:hover, .collectionLink:hover { color: var(--ink); text-decoration: underline; }
-.indexWork:focus-visible, .collectionLink:focus-visible, .collection:focus-visible, .work:focus-visible, .gallery:focus-visible, .backToOverview:focus-visible { outline: var(--focus-ring); outline-offset: 4px; }
-.collectionLink { width: 100%; }
+.gallery { min-width: 0; }
+.index { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(.75rem, 1.4vw, 1.5rem); padding-bottom: 1.5rem; border-bottom: 1px solid var(--rule); }
+.indexWork, .collectionLink { display: flex; min-height: var(--target-size); color: var(--ink); font-size: 1rem; line-height: 1.4; text-underline-offset: .25em; }
+.indexWork { flex-direction: column; gap: .6rem; text-align: center; overflow-wrap: anywhere; }
+.indexWork img { display: block; width: 100%; height: clamp(5rem, 9vw, 8rem); object-fit: contain; transition: transform var(--motion-fast) ease-out; }
+.indexWork:hover img, .indexWork:focus-visible img { transform: translateY(-3px); }
+.indexWork:hover, .collectionLink:hover { text-decoration: underline; }
+.collectionLink { grid-column: 1 / -1; align-items: center; }
+.index a:focus-visible, .index:focus-visible, .adjacent a:focus-visible, .work:focus-visible .adjacent, .collection:focus-visible .works > :first-child .adjacent { outline: var(--focus-ring); outline-offset: 4px; }
+.work:focus-visible, .collection:focus-visible { outline: none; }
+.adjacent { grid-area: navigation; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 0 1rem; color: var(--muted); font-size: 1rem; line-height: 1.4; }
+.adjacent a { display: inline-flex; align-items: center; gap: .4rem; justify-self: start; min-height: var(--target-size); min-width: var(--target-size); text-underline-offset: .25em; }
+.adjacent a:hover { color: var(--ink); text-decoration: underline; }
+.pager { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 1rem; }
+.pager > span { grid-column: 2; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink); }
+.pager a[rel='prev'] { justify-self: end; }
+.adjacent .productLink { justify-self: end; }
+.work:not(:target) .productLink { display: none; }
 .collection { min-width: 0; scroll-margin-top: 2rem; }
 .collection + .collection { border-top: 1px solid var(--rule); }
 .collectionHeader { padding: 3rem 0 0; }
 .collectionHeader h2 { font-size: var(--type-subtitle, 1.75rem); font-weight: 500; line-height: 1.3; letter-spacing: -.025em; }
 .collectionHeader p { max-width: 60ch; margin-top: .75rem; font-size: 1rem; line-height: 1.7; color: var(--muted); }
 .works { display: grid; grid-template-columns: minmax(0, 1fr); }
-.work { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, .85fr); grid-template-areas: 'painting caption' 'painting notes'; grid-template-rows: auto 1fr; column-gap: var(--layout-gap, 3rem); row-gap: 1.5rem; min-width: 0; padding: var(--section-space, 5rem) 0; scroll-margin-top: 2rem; }
+.work { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, .85fr); grid-template-areas: 'navigation navigation' 'painting caption' 'painting notes'; grid-template-rows: auto auto 1fr; column-gap: var(--layout-gap, 3rem); row-gap: 1.5rem; min-width: 0; padding: clamp(1rem, 2vw, 2rem) 0 clamp(2rem, 4vw, 4rem); scroll-margin-top: 0; }
 .work + .work { border-top: 1px solid var(--rule); }
 .painting { grid-area: painting; min-width: 0; align-self: start; background: var(--paper-soft); }
 .painting > figure > button, .detail figure > button { border: 0; border-radius: 0; background: transparent; }
 /* The painting sets its own height: portrait works never shrink into a landscape crop. */
-.painting > figure > button { display: flex; align-items: center; justify-content: center; width: 100%; min-width: 0; padding: clamp(1rem, 2.25vw, 2rem); }
+.painting > figure > button { display: flex; flex-direction: column; align-items: center; width: 100%; min-width: 0; padding: clamp(1rem, 2vw, 1.5rem) clamp(1rem, 2vw, 1.5rem) 0; }
 .painting > figure > button > img { display: block; width: 100%; height: auto; max-height: 42rem; object-fit: contain; }
-.painting > figure > button > span { bottom: .75rem; right: .75rem; border-radius: .2rem; }
+.painting > figure > button > span, .detail figure > button > span { position: static; align-self: flex-end; justify-content: flex-end; min-height: var(--target-size); margin: 0; padding: 0; border: 0; color: var(--muted); background: transparent; font-size: 1rem; }
+.gallery figure > button:is(:hover, :focus-visible) > span { color: var(--ink); text-decoration: underline; text-underline-offset: .25em; background: transparent; }
 .caption { grid-area: caption; min-width: 0; padding-top: .1rem; overflow-wrap: anywhere; }
 .caption h3 { color: var(--ink); font-size: var(--type-title, clamp(1.875rem, 3vw, 3rem)); font-weight: 500; line-height: 1.12; letter-spacing: -.045em; text-wrap: balance; }
 .metadata { margin-top: .8rem; max-width: 32ch; font-size: 1rem; line-height: 1.65; color: var(--muted); }
@@ -29,48 +42,55 @@
 .detailImages { display: grid; gap: 1.5rem; min-width: 0; }
 .detail { min-width: 0; max-width: 15rem; }
 .detail figure { margin: 0; }
-.detail figure > button { min-width: var(--target-size); min-height: var(--target-size); }
+.detail figure > button { display: flex; flex-direction: column; min-width: var(--target-size); min-height: var(--target-size); }
 .detail figure > button > img { display: block; width: 100%; height: auto; max-height: 24rem; margin: 0; object-fit: contain; object-position: left center; }
-.detail figure > button > span { bottom: .5rem; right: .5rem; font-size: .9375rem; }
-.detail figure > figcaption { margin-top: .65rem; font-size: 1rem; line-height: 1.5; }
-.collectionEnd { display: flex; align-items: center; justify-content: space-between; gap: 1rem 3rem; padding: 0 0 3rem; }
-.collectionEnd > p { max-width: 55ch; color: var(--muted); font-size: 1rem; line-height: 1.6; }
-.backToOverview { display: inline-flex; align-items: center; gap: .65rem; flex-shrink: 0; min-height: var(--target-size); min-width: var(--target-size); font-size: 1rem; text-decoration: underline; text-underline-offset: .3em; cursor: pointer; }
-.backToOverview:hover { text-decoration-thickness: 2px; }
-
+.detail figure > button > span { align-self: flex-start; }
+.detail figure > figcaption { margin-top: 0; font-size: 1rem; line-height: 1.5; }
 /* A tablet gets a full-width painting, then a readable note and close-up together. */
 @media (max-width: 1119px) {
-  .work { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'caption' 'painting' 'notes'; gap: 2rem; }
+  .work { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'navigation' 'caption' 'painting' 'notes'; grid-template-rows: auto; gap: 1.25rem; }
   .caption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .6rem 2rem; }
   .metadata { margin-top: 0; max-width: none; }
   .description { flex-basis: 100%; max-width: 60ch; }
-  .painting > figure > button { padding: 2rem; }
   .painting > figure > button > img { max-height: 40rem; }
   .notes { grid-template-columns: minmax(0, 1fr) 15rem; gap: clamp(2rem, 5vw, 4rem); }
   .statement { max-width: 60ch; }
   .detail { max-width: 15rem; }
 }
+@media (max-width: 880px) {
+  .index { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem .75rem; }
+  .adjacent { grid-template-columns: 1fr auto; gap: 0 .25rem; }
+  .adjacent .productLink { grid-column: 1 / -1; justify-self: start; }
+}
 @media (max-width: 767px) {
-  .index { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem 1rem; padding-bottom: 1rem; }
-  .collectionLink { grid-column: 1 / -1; }
   .collectionHeader { padding-top: 2rem; }
-  .work { gap: 1.5rem; padding-block: 3rem; }
-  .painting > figure > button { padding: 1.25rem; }
+  .work { gap: 1rem; }
   .notes { grid-template-columns: minmax(0, 1fr) 12rem; gap: 1.5rem; }
   .detail { max-width: 12rem; }
-  .collectionEnd { align-items: flex-start; flex-direction: column; gap: .5rem; padding-bottom: 2.5rem; }
 }
 @media (max-width: 599px) {
-  .index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .indexWork { font-size: .9375rem; }
+  .indexWork img { height: clamp(4.25rem, 20vw, 6rem); }
+  .pager { grid-template-columns: var(--target-size) auto var(--target-size); column-gap: .25rem; }
+  .pager a { justify-content: center; }
+  .pager a span { display: none; }
   .caption { display: block; }
   .caption h3 { font-size: 2rem; }
-  .metadata { margin-top: .6rem; }
-  .painting > figure > button { padding: 1rem; }
-  .painting > figure > button > span { bottom: .5rem; right: .5rem; font-size: 1rem; }
-  .notes { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .metadata { margin-top: .35rem; }
+  .notes { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .statement { max-width: 48ch; }
   .detail { max-width: 14rem; }
-  .detail figure > button > span { font-size: 1rem; }
 }
-@media (prefers-reduced-motion: reduce) { .indexWork, .collectionLink { transition: none; } }
-@media print { .index, .backToOverview { display: none; } .works { display: block; } .work { break-inside: avoid; } }
+@media (max-width: 374px) {
+  .index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .adjacent { display: flex; flex-wrap: wrap; justify-content: space-between; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .indexWork:is(:hover, :focus-visible) img { transform: none; }
+  .indexWork img { transition: none; }
+}
+@media print {
+  .index, .adjacent, .gallery figure > button > span { display: none; }
+  .works { display: block; }
+  .work { break-inside: avoid; }
+}

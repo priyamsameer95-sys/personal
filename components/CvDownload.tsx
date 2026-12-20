@@ -106,8 +106,8 @@ export default function CvDownload({ className = '' }: { className?: string }) {
   }
 
   return <>
-    <button ref={trigger} type="button" className={className} aria-label="Download CV" aria-haspopup="dialog" aria-controls={`${id}-dialog`} aria-expanded={open} data-analytics={open ? undefined : 'cv_opened'} data-analytics-target="cv" onClick={show}>
-      Download CV <Icon name="download" />
+    <button ref={trigger} type="button" className={className} aria-label="Get CV — PDF, email required" aria-haspopup="dialog" aria-controls={`${id}-dialog`} aria-expanded={open} data-analytics={open ? undefined : 'cv_opened'} data-analytics-target="cv" onClick={show}>
+      <span className={styles.triggerLabel}><span>Get CV <Icon name="download" /></span><small>Email required</small></span>
     </button>
     <dialog ref={dialog} id={`${id}-dialog`} className={styles.dialog} aria-labelledby={titleId} aria-describedby={descriptionId} onClose={restore} onClick={event => {
       if (event.target !== event.currentTarget) return;
@@ -116,17 +116,17 @@ export default function CvDownload({ className = '' }: { className?: string }) {
     }}>
       <div className={styles.content}>
         <div className={styles.topline}><span>Priyam Sameer</span><button type="button" onClick={close} aria-label="Close CV request"><Icon name="close" /></button></div>
-        <h2 id={titleId}>{readyURL ? 'Your CV is ready.' : 'Get my CV.'}</h2>
-        <p id={descriptionId} className={styles.description}>Share your email to download my CV. I’ll receive it as a record of your interest. This does not subscribe you to a newsletter.</p>
+        <h2 id={titleId}>{readyURL ? 'Your PDF is ready.' : 'Get my CV as a PDF'}</h2>
+        <p id={descriptionId} className={styles.description}>{readyURL ? 'If the download didn’t start, use the link below.' : <>I’ll keep your email as a record of your CV request. You won’t join a mailing list. <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy <Icon name="arrow-up-right" /><span className="sr-only"> (opens in a new tab)</span></a></>}</p>
         {readyURL ? <div className={styles.success}>
-          <p role="status">Your request has been saved. If the download didn’t start, use the link below.</p>
+          <p role="status">Your request has been saved.</p>
           <a ref={readyAction} href={readyURL} download={CV_DOWNLOAD_FILENAME} data-analytics="cv_download_initiated" data-analytics-id="cv-fallback-download" data-analytics-target="cv" className={styles.action}>Download CV <Icon name="download" /></a>
         </div> : <form ref={form} onSubmit={submit} aria-busy={pending}>
           <label htmlFor={emailId}>Email address</label>
           <input ref={email} id={emailId} type="email" name="email" autoComplete="email" maxLength={254} required placeholder="you@example.com" aria-describedby={error ? errorId : undefined} readOnly={pending} />
           <div className={styles.honeypot} aria-hidden="true"><label htmlFor={`${id}-website`}>Leave this field empty</label><input id={`${id}-website`} name="website" type="text" autoComplete="off" tabIndex={-1} /></div>
           {error && <p id={errorId} role="alert" className={styles.error}>{error}</p>}
-          <button type="submit" className={styles.action} disabled={pending}>{pending ? 'Preparing your CV…' : 'Continue to download'}<Icon name="download" /></button>
+          <button type="submit" className={styles.action} disabled={pending}>{pending ? 'Preparing the PDF…' : 'Download CV'}<Icon name="download" /></button>
         </form>}
       </div>
     </dialog>

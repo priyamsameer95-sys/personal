@@ -9,6 +9,7 @@
 .cvButton, .contactButton { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .6rem .9rem; font-size: 1rem; line-height: 1.4; border: 1px solid var(--ink); border-radius: .65rem; text-decoration: none; transition: border-radius 220ms ease, background-color 160ms ease, color 160ms ease; }
 .cvButton:active, .contactButton:active, .cvButton:focus-visible, .contactButton[aria-expanded='true'] { border-radius: 2rem; }
 .contactButton { background: var(--ink); color: var(--paper); }
+.cvButton { padding-block: .375rem; }
 .cvButton:hover { background: var(--paper-soft); }
 .contactButton:hover { background: var(--paper); color: var(--ink); }
 .contactShort, .menuButton { display: none; }
@@ -22,13 +23,23 @@
 .connections { display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; margin-top: .5rem; color: var(--ink); }
 .connections a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; font-size: .9rem; text-decoration: underline; text-underline-offset: .3em; }
 .footerSide .copyright { margin-top: 1rem; font-size: .875rem; }
-@media (max-width: 1200px) and (min-width: 701px) {
-  .header { grid-template-columns: 1fr auto; gap: .5rem 1rem; }
-  .navigation { grid-column: 1 / -1; grid-row: 2; justify-content: start; gap: 1.5rem; }
+@media (min-width: 1001px) and (max-width: 1140px) {
+  .header { gap: 1rem; }
+  .navigation { gap: .75rem; }
+  .contactLong { display: none; }
+  .contactShort { display: inline; }
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .header { grid-template-columns: 1fr auto; gap: .5rem 1rem; padding-bottom: .875rem; margin-bottom: 1rem; }
+  .identity { grid-column: 1 / -1; }
+  .navigation { justify-content: start; gap: .75rem; }
   .headerActions { justify-content: end; }
+  .contactLong { display: none; }
+  .contactShort { display: inline; }
+  .cvButton, .contactButton { padding-inline: .65rem; }
 }
 @media (max-width: 700px) {
-  .header { grid-template-columns: 1fr auto; gap: .75rem; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+  .header { grid-template-columns: 1fr auto; gap: .5rem; padding-bottom: .875rem; margin-bottom: 1.25rem; }
   .identity { font-size: 1.25rem; gap: .6rem; }
   .navigation a, .menuButton, .cvButton, .contactButton { font-size: 1rem; }
   .monogram { width: 3rem; height: 3rem; font-size: 1.3rem; }
@@ -37,7 +48,7 @@
   .navigation a { padding: .35rem .6rem; border-bottom: 1px solid var(--rule); }
   .navigation[data-open='false'] { display: none; }
   .headerActions { grid-column: 1 / -1; gap: .65rem; }
-  .cvButton, .contactButton { font-size: 1rem; padding: .6rem .8rem; }
+  .cvButton, .contactButton { font-size: 1rem; padding: .375rem .875rem; }
   .contactLong { display: none; }
   .contactShort { display: inline; }
   .footer { grid-template-columns: 1fr; gap: 1.5rem; margin-top: 3rem; padding-top: 2rem; }

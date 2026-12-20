@@ -8,7 +8,7 @@ export function revealCaseStudyAnchor(hash: string, root: HTMLElement): boolean 
   for (let ancestor: HTMLElement | null = target; ancestor && root.contains(ancestor); ancestor = ancestor.parentElement) {
     if (ancestor.tagName === 'DETAILS') (ancestor as HTMLDetailsElement).open = true;
   }
-  const chapter = target.closest<HTMLElement>('[data-case-section]');
+  const chapter = /^source-\d+$/.test(id) ? null : target.closest<HTMLElement>('[data-case-section]');
   const destination = chapter || target;
   const focusTarget = chapter?.querySelector<HTMLElement>('[data-case-heading]') || target;
   destination.scrollIntoView({ block: 'start' });

@@ -16,7 +16,7 @@ function fixture(fetcher) {
   const launcher = control(), input = control(), ready = control();
   const nativeForm = { resetCount: 0, reset() { this.resetCount++; } };
   const modal = { open: false, showModal() { this.open = true; }, close() { this.open = false; nodes.find(node => node.type === 'dialog').props.onClose(); } };
-  const downloads = [];
+  const downloads = [], events = [];
   const document = { body: { style: { overflow: 'auto' }, appendChild(link) { downloads.push(link); } },
     createElement() { return { clicked: false, click() { this.clicked = true; }, remove() {} }; },
   };
@@ -35,7 +35,7 @@ function fixture(fetcher) {
   const { outputText } = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true } });
   const module = { exports: {} };
   vm.runInNewContext(outputText, { module, exports: module.exports, document, window: { crypto: require('node:crypto').webcrypto, location: { origin: 'https://portfolio.example', pathname: '/cv' } }, URL, FormData: Fields, AbortController, fetch: fetcher,
-    require: id => id === 'react' ? react : id === '@/lib/analytics-client' ? { getAnalyticsContext: () => null, emitAnalyticsAction: () => {} } : id === '@/lib/cv-download' ? { CV_DOWNLOAD_URL, CV_DOWNLOAD_FILENAME: 'Priyam_Sameer_CV.pdf' } : id === '@/components/Icon' ? require('./helpers/icon.cjs') : id.endsWith('.css') ? css : require(id),
+    require: id => id === 'react' ? react : id === '@/lib/analytics-client' ? { getAnalyticsContext: () => null, emitAnalyticsAction: (...args) => events.push(args) } : id === '@/lib/cv-download' ? { CV_DOWNLOAD_URL, CV_DOWNLOAD_FILENAME: 'Priyam_Sameer_CV.pdf' } : id === '@/components/Icon' ? require('./helpers/icon.cjs') : id.endsWith('.css') ? css : require(id),
   });
   function render() {
     cursor = 0; effects = []; nodes = [];
@@ -50,16 +50,16 @@ function fixture(fetcher) {
     previousRefs = [];
     for (const node of nodes) {
       if (!node.ref) continue;
-      node.ref.current = node.type === 'dialog' ? modal : node.type === 'form' ? nativeForm : node.type === 'input' ? input : node.type === 'a' ? ready : launcher;
+      node.ref.current = node.type === 'dialog' ? modal : node.type === 'form' ? nativeForm : node.type === 'input' ? input : node.type === 'a' && node.props.download ? ready : launcher;
       previousRefs.push(node.ref);
     }
     for (const { index, effect } of effects) { cleanups[index]?.(); cleanups[index] = effect(); }
     return tree;
   }
   render();
-  return { render, document, downloads, launcher, input, ready, modal, nativeForm,
+  return { render, document, downloads, events, launcher, input, ready, modal, nativeForm,
     find: predicate => nodes.find(predicate),
-    show() { nodes.find(node => node.type === 'button' && node.props['aria-label'] === 'Download CV').props.onClick(); render(); },
+    show() { nodes.find(node => node.type === 'button' && node.props['aria-label'] === 'Get CV — PDF, email required').props.onClick(); render(); },
     submit(email = 'reader@example.com') { return nodes.find(node => node.type === 'form').props.onSubmit({ preventDefault() {}, currentTarget: { email, website: '' } }); },
     unmount() { cleanups.forEach(cleanup => cleanup?.()); },
   };
@@ -67,7 +67,7 @@ function fixture(fetcher) {
 
 test('the labelled native CV dialog focuses email, closes with restored focus, and cleans up background scrolling', () => {
   const f = fixture();
-  const trigger = f.find(node => node.type === 'button' && node.props['aria-label'] === 'Download CV');
+  const trigger = f.find(node => node.type === 'button' && node.props['aria-label'] === 'Get CV — PDF, email required');
   const dialog = f.find(node => node.type === 'dialog');
   assert.equal(trigger.props['aria-controls'], dialog.props.id);
   assert.ok(dialog.props['aria-labelledby'] && dialog.props['aria-describedby']);
@@ -76,7 +76,7 @@ test('the labelled native CV dialog focuses email, closes with restored focus, a
   assert.equal(f.modal.open, true);
   assert.equal(f.input.focused, 1);
   assert.equal(f.document.body.style.overflow, 'hidden');
-  assert.equal(f.find(node => node.type === 'button' && node.props['aria-label'] === 'Download CV').props['aria-expanded'], true);
+  assert.equal(f.find(node => node.type === 'button' && node.props['aria-label'] === 'Get CV — PDF, email required').props['aria-expanded'], true);
   // Escape closes a native dialog and dispatches this same close event.
   f.modal.close(); f.render();
   assert.equal(f.document.body.style.overflow, 'auto');
@@ -100,14 +100,17 @@ test('download waits for successful capture, focuses the fallback, and refocuses
   await submitted; f.render();
   assert.equal(f.downloads.length, 1);
   assert.equal(f.downloads[0].clicked, true);
+  assert.deepEqual(f.events, [['cv_download_initiated', 'cv', 'cv-automatic-download']], 'one privacy-safe start is recorded only after the approved link is clicked');
   assert.equal(f.downloads[0].href, CV_DOWNLOAD_URL);
   assert.equal(f.downloads[0].download, 'Priyam_Sameer_CV.pdf');
   assert.equal(f.ready.focused, 1);
-  assert.equal(f.find(node => node.type === 'a').props.href, CV_DOWNLOAD_URL);
+  const retry = f.find(node => node.type === 'a' && node.props.download);
+  assert.equal(retry.props.href, CV_DOWNLOAD_URL);
+  assert.equal(retry.props['data-analytics-id'], 'cv-fallback-download');
   f.modal.close(); f.render(); f.show();
   assert.equal(f.input.focused, 2, 'Email focus waits for the remounted form');
   assert.ok(f.find(node => node.type === 'input' && node.props.name === 'email'));
-  assert.equal(f.find(node => node.type === 'a'), undefined, 'A new request starts with the email form');
+  assert.equal(f.find(node => node.type === 'a' && node.props.download), undefined, 'A new request starts with the email form');
 });
 
 test('storage/network failures and a substituted PDF never trigger a download or accuse a valid email', async () => {

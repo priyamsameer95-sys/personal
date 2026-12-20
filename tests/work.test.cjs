@@ -391,6 +391,10 @@ test('deep links and old fragment aliases open their owning chapters and move fo
   assert.equal(scrolled, 'story-reference');
   assert.equal(focused, 'reference-summary');
   assert.equal(revealCaseStudyAnchor('#story-reference', rootElement), true);
+  node('source-7', 'LI', outer);
+  assert.equal(revealCaseStudyAnchor('#source-7', rootElement), true);
+  assert.equal(focused, 'source-7');
+  assert.equal(scrolled, 'source-7');
   assert.equal(revealCaseStudyAnchor('#outside', rootElement), false);
   assert.equal(revealCaseStudyAnchor('#missing', rootElement), false);
   assert.equal(revealCaseStudyAnchor('#%E0%A4', rootElement), false);
@@ -702,7 +706,10 @@ test('AI validation plans remain proposed while archived software checks retain 
       assert.ok(table.rows.length >= 5);
       assert.ok(table.rows.every(row => row[3] === 'Proposed — not executed'));
       assert.ok(table.rows.every(row => row[2].startsWith('Existing:') && row[2].includes('Proposed:')), `${id}: available and proposed evidence must remain distinct`);
-      for (const header of table.headers) assert.ok(html.includes(`<th scope="col">${header}</th>`));
+      for (const header of table.headers) {
+        assert.ok(html.includes(`<th scope="col" role="columnheader">${header}</th>`));
+        assert.ok(html.includes(`<span class="fieldName" aria-hidden="true">${header}</span>`));
+      }
     }
     assert.match(html, /Proposed — not executed/);
     assert.match(html, /Proposed|proposed/);
@@ -779,4 +786,38 @@ test('audit copy preserves work maturity and does not promote undefined or unexe
  const upaj=render('upaj-farmer-experience');assert.doesNotMatch(upaj,/100K\s*→\s*600K|100,000 to 600,000/);
  const payments=render('trade-payments-erp');assert.doesNotMatch(payments,/1 days|24 working days|class="outcomeValue">.*?settlement/i);
  const archive=render('absolute-supporting-portfolio');assert.doesNotMatch(archive,/₹14 crore|₹6 crore|₹60 crore|4,500 crore/);
+});
+
+test('case guides link to real public chapters, and page headers return to exact Work or CV destinations', () => {
+  const data = JSON.parse(readFileSync(path.join(root, 'content/work/case-studies.json'), 'utf8'));
+  const Main = caseRenderer(data);
+  const References = caseRenderer(data, true);
+  const { getPrimaryMedia } = load('lib/work-presentation.ts');
+  for (const item of data.caseStudies) {
+    const { referenceGuide: guide, workAnchor, internalSectionIds = [] } = item.presentation;
+    const main = renderToStaticMarkup(createElement(Main, { study: item }));
+    const refs = renderToStaticMarkup(createElement(References, { study: item }));
+    const role = { cept: 'education', 'water-farmers': 'internship' }[item.companyId] || item.companyId;
+    assert.ok(main.includes(`href="${workAnchor ? '/product#' + workAnchor : '/cv#' + role}"`), item.slug);
+    assert.ok(guide.title && guide.chapters.length);
+    assert.ok(main.includes(`href="/product/${item.slug}/references#reference-${guide.chapters[0].id}"`), item.slug);
+    let previous = -1;
+    for (const { id } of guide.chapters) {
+      const position = refs.indexOf(`id="reference-${id}"`);
+      assert.ok(!internalSectionIds.includes(id) && position > previous, `${item.slug} section ${id}`);
+      assert.ok(refs.includes(`href="#reference-${id}"`));
+      previous = position;
+    }
+    if (item.media.length) {
+      const lead = getPrimaryMedia(item)[0];
+      assert.ok(lead, `${item.slug} has no lead media`);
+      if (lead.category === 'diagram') assert.match(main, /aria-label="Workflow"/, item.slug);
+    } else assert.doesNotMatch(main + refs, /Original artifacts|complete artifacts|detailed tables/);
+    if (item.id === 'eduloans-policy-workflow') assert.match(main, /href="\/github#project-eduloans"/);
+    if (item.id === 'rural-credit-uli') {
+      assert.ok(refs.indexOf('id="reference-upaj-walkthroughs"') < refs.indexOf('id="reference-uli-walkthroughs"'));
+      assert.match(main, /13 October 2026/);
+    }
+    if (item.id === 'rainfall-grid-insurance') assert.match(main, /4 cells[\s\S]+25 cells/);
+  }
 });

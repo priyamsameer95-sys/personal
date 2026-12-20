@@ -29,5 +29,6 @@ export default function CaseStudyNavigation({ rootId, chapters, referenceHref, r
     revealHash(); window.addEventListener('hashchange', revealHash);
     return () => window.removeEventListener('hashchange', revealHash);
   }, [rootId, referenceHref, referenceFragments]);
+  if (!chapters.length) return null;
   return <nav className={styles.storyNav} aria-label="In this case study"><span>On this page</span><div>{chapters.map(chapter => <CaseStudyJump key={chapter.id} rootId={rootId} targetId={chapter.id}>{chapter.title}</CaseStudyJump>)}</div></nav>;
 }

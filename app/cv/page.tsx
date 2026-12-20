@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { findCaseStudy } from '@/lib/work';
+import { getCaseDisplayTitle } from '@/lib/work-presentation';
 import { getCompanyContext } from '@/lib/company-context';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -14,13 +15,13 @@ import content from './content.json';
 import styles from './cv.module.css';
 import { pageMetadata, profileStructuredData, serializeJsonLd } from '@/lib/seo';
 
-const description = 'Priyam Sameer’s product leadership at CashKaro, CredFlow and Absolute, and founder work at UrbanKhet. Explore roles, responsibilities, evidence and the CV.';
+const description = 'Priyam Sameer’s CV, from founding UrbanKhet to leading lending at CashKaro. See dates, promotions and projects at CashKaro, CredFlow and Absolute.';
 export const metadata: Metadata = pageMetadata({ path: '/cv', title: 'Product leadership experience & CV', description });
 
 function Section({ id, title, children, nested = false }: { id: string; title: string; children: ReactNode; nested?: boolean }) {
   const Heading = nested ? 'h3' : 'h2';
   return <section id={id} tabIndex={-1} className={styles.section} aria-labelledby={`${id}-title`}>
-    <Heading id={`${id}-title`} className={styles.sectionTitle}>{title}</Heading>
+    <Heading id={`${id}-title`} className={id === 'career' ? 'sr-only' : styles.sectionTitle}>{title}</Heading>
     {children}
   </section>;
 }
@@ -29,12 +30,14 @@ function ExternalLink({ href, children, company = false }: { href: string; child
   return <a href={href} target="_blank" rel="noopener noreferrer" data-analytics={company ? 'outbound_clicked' : undefined} data-analytics-target={company ? 'company_website' : undefined} className={styles.externalLink}>{children}<Icon name="arrow-up-right" /><span className="sr-only"> (opens in a new tab)</span></a>;
 }
 
-function CaseLink({ slug, label }: { slug: string; label: string }) {
+function CaseLink({ slug }: { slug: string }) {
   const study = findCaseStudy(slug);
-  return study ? <Link href={`/product/${encodeURIComponent(study.slug)}`} className={styles.caseLink}>{label}</Link> : null;
+  if (!study) return null;
+  const status = study.workType === 'prototype' || study.workType === 'proposal' ? ` · ${study.workType}` : '';
+  return <Link prefetch={false} href={`/product/${encodeURIComponent(study.slug)}`} className={styles.caseLink}>{getCaseDisplayTitle(study)}{status}</Link>;
 }
 
-function RelatedWork({ items }: { items: readonly { slug: string; label: string }[] }) {
+function RelatedWork({ items }: { items: readonly { slug: string }[] }) {
   return <div className={styles.proofWork}>
     <p className={styles.proofLabel}>Selected work</p>
     <ul className={styles.caseLinks} aria-label="Related work">
@@ -49,18 +52,13 @@ export default function ExperiencePage() {
     <Header />
     <main id="main-content" className={styles.document}>
       <header className={styles.introduction}>
-        <div>
-          <h1>Experience.</h1>
-          <p className={styles.summary}>{content.summary}</p>
-        </div>
-        <div className={styles.cvAction}><CvDownload className="ink-button" /></div>
+        <h1>Experience.</h1>
+        <nav className={styles.pageNav} aria-label="On this page">
+          <a href="#career">Career</a>
+          <a href="#background">Background</a>
+          <a href="#certifications">Certifications</a>
+        </nav>
       </header>
-
-      <nav className={styles.pageNav} aria-label="On this page">
-        <a href="#career">Career</a>
-        <a href="#background">Background</a>
-        <a href="#certifications">Learning</a>
-      </nav>
 
       <Section id="career" title="Career">
         <ol className={styles.career}>
@@ -75,10 +73,10 @@ export default function ExperiencePage() {
                     <h3 id={`${job.companyId}-title`} className={styles.companyName}>
                       {website ? <ExternalLink href={website.href} company>{website.label.replace(/\s+website$/i, '')}</ExternalLink> : job.company}
                     </h3>
-                    <p className={styles.companyContext}>{job.companyDescription}</p>
                     {productWebsites.length > 0 && <div className={styles.productLinks}>
                       {productWebsites.map(product => <ExternalLink key={product.href} href={product.href} company>{product.label.replace(/\s+website$/i, '')}</ExternalLink>)}
                     </div>}
+                    <p className={styles.companyContext}>{job.companyDescription}</p>
                   </header>
                   <p className={styles.dates}>{job.dates}</p>
                 </div>
@@ -116,7 +114,7 @@ export default function ExperiencePage() {
               <p className={styles.entryRole}>{content.internship.title}</p>
               <p className={styles.dates}>{content.internship.dates}</p>
               <p className={styles.entryCopy}>{content.internship.description}</p>
-              <div className={styles.entryLinks}><CaseLink slug={content.internship.caseSlug} label={content.internship.caseLabel} /></div>
+              <div className={styles.entryLinks}><CaseLink slug={content.internship.caseSlug} /></div>
             </article>
           </Section>
 
@@ -126,7 +124,7 @@ export default function ExperiencePage() {
               <p className={styles.entryRole}>{context.title}</p>
               {context.dates && <p className={styles.dates}>{context.dates}</p>}
               <p className={styles.entryCopy}>{context.description}</p>
-              <div className={styles.entryLinks}><CaseLink slug={context.caseSlug} label={context.caseLabel} /></div>
+              <div className={styles.entryLinks}><CaseLink slug={context.caseSlug} /></div>
             </article>)}</div>
           </Section>
 
@@ -138,7 +136,7 @@ export default function ExperiencePage() {
               <p className={styles.dates}>{content.education.dates}</p>
               <p className={styles.entryCopy}>{content.education.description}</p>
               <div className={styles.entryLinks}>
-                <CaseLink slug={content.education.caseSlug} label={content.education.caseLabel} />
+                <CaseLink slug={content.education.caseSlug} />
                 <Link href="/art" className={styles.caseLink}>Paintings</Link>
               </div>
             </div>
@@ -168,6 +166,10 @@ export default function ExperiencePage() {
       </div>
 
       <div className={styles.contactRecord}>
+        <div className={styles.cvAction}>
+          <CvDownload className="ink-button" />
+          <Link href="/privacy" className={styles.caseLink}>How I use your email</Link>
+        </div>
         <p>{content.profession} <span>{content.location}</span></p>
         <nav className={styles.contactLinks} aria-label="CV contact details">
           <EmailContact email={content.contacts.email} linkClassName={styles.externalLink} />

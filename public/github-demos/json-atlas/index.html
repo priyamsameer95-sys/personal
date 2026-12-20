@@ -45,7 +45,7 @@
         .toolbar button:hover { background: #252525; color: #fff; border-color: #444; }
 
         /* ── TABS ── */
-        .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); }
+        .tabs { display: flex; flex-wrap: wrap; gap: 0; border-bottom: 1px solid var(--border); }
         .tab { flex: 1; padding: 10px 16px; font-size: 0.78rem; font-weight: 700; color: var(--text2); background: transparent; border: none; border-bottom: 2px solid transparent; cursor: pointer; transition: all 0.15s; text-align: center; }
         .tab:hover { color: var(--text); background: rgba(255,255,255,0.02); }
         .tab.active { color: #fff; border-bottom-color: var(--accent); background: rgba(99,102,241,0.06); }
@@ -59,7 +59,7 @@
         .output-wrap { flex: 1; overflow: hidden; position: relative; }
         .output-panel { display: none; height: 100%; overflow-y: auto; }
         .output-panel.active { display: block; }
-        .output-panel pre { padding: 16px 20px; font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace; font-size: 0.82rem; line-height: 1.6; color: #c4c4c4; white-space: pre; overflow-x: auto; }
+        .output-panel pre { padding: 4.25rem 20px 16px; font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace; font-size: 0.82rem; line-height: 1.6; color: #c4c4c4; white-space: pre; overflow-x: auto; }
 
         /* ── COPY BUTTON ── */
         .copy-float { position: absolute; top: 12px; right: 20px; background: var(--surface2); color: var(--text2); border: 1px solid var(--border); padding: 5px 14px; border-radius: 6px; font-size: 0.72rem; font-weight: 600; cursor: pointer; z-index: 5; transition: all 0.15s; }
@@ -79,7 +79,11 @@
         .gen-row button:hover { background: #4f46e5; box-shadow: 0 0 20px var(--accent-glow); }
 
         /* ── MODAL ── */
-        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); z-index: 50; justify-content: center; align-items: center; }
+        .modal::backdrop { background: rgba(0,0,0,.7); }
+        .modal { margin: auto; color: var(--text); }
+        .pane-header button.badge { border: none; border-radius: 6px; font: inherit; font-size: .95rem; min-height: 44px; padding-inline: 16px; cursor: pointer; }
+        button:focus-visible, .editor-wrap textarea:focus-visible { outline: 2px solid white; outline-offset: -3px; }
+        .toolbar button, .tab, .modal-close, .copy-float { min-height: 44px; font-size: .875rem; }
         .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; width: 92%; max-width: 700px; max-height: 82vh; overflow-y: auto; padding: 32px; }
         .modal h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 6px; color: #fff; }
         .modal .sub { color: var(--text2); font-size: 0.88rem; margin-bottom: 24px; line-height: 1.6; }
@@ -164,7 +168,7 @@ body { height: auto; min-height: 100svh; overflow: auto; }
                 <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="#6366f1" stroke-width="2.5"/><circle cx="16" cy="10" r="3" fill="#a78bfa"/><circle cx="10" cy="22" r="3" fill="#f472b6"/><circle cx="22" cy="22" r="3" fill="#34d399"/><line x1="16" y1="13" x2="10" y2="19" stroke="#444" stroke-width="1.5"/><line x1="16" y1="13" x2="22" y2="19" stroke="#444" stroke-width="1.5"/></svg>
                 JSON Atlas
             </h2>
-            <span class="badge" style="cursor:pointer" onclick="openModal()">? Help</span>
+            <button type="button" class="badge" aria-haspopup="dialog" aria-controls="help-modal" onclick="openModal()">Help</button>
         </div>
         <div class="toolbar">
             <button onclick="formatJSON()">Format</button>
@@ -173,7 +177,7 @@ body { height: auto; min-height: 100svh; overflow: auto; }
             <button onclick="clearAll()">Clear</button>
         </div>
         <div class="editor-wrap">
-            <textarea id="json-input" spellcheck="false" oninput="liveValidate()" placeholder="Paste your JSON here…">{
+            <textarea id="json-input" aria-label="JSON input" aria-describedby="error-msg" spellcheck="false" oninput="liveValidate()" placeholder="Paste your JSON here…">{
   "user": {
     "id": 1042,
     "name": "Jane Doe",
@@ -202,7 +206,7 @@ body { height: auto; min-height: 100svh; overflow: auto; }
   }
 }</textarea>
         </div>
-        <div class="error-strip"><p id="error-msg"></p></div>
+        <div class="error-strip"><p role="alert" id="error-msg"></p></div>
         <div class="stats-bar">
             <span id="stat-line"></span>
         </div>
@@ -217,9 +221,9 @@ body { height: auto; min-height: 100svh; overflow: auto; }
             <h2>Output</h2>
         </div>
         <div class="tabs">
-            <button class="tab active" onclick="switchTab('ts', this)">TypeScript</button>
-            <button class="tab" onclick="switchTab('py', this)">Python</button>
-            <button class="tab" onclick="switchTab('go', this)">Go</button>
+            <button class="tab active" aria-pressed="true" onclick="switchTab('ts', this)">TypeScript</button>
+            <button class="tab" aria-pressed="false" onclick="switchTab('py', this)">Python</button>
+            <button class="tab" aria-pressed="false" onclick="switchTab('go', this)">Go</button>
         </div>
         <div class="output-wrap">
             <button class="copy-float" id="copy-btn" onclick="copyOutput()">Copy</button>
@@ -231,42 +235,17 @@ body { height: auto; min-height: 100svh; overflow: auto; }
 </div>
 
 <!-- ── HELP MODAL ── -->
-<div class="modal-overlay" id="help-modal">
-    <div class="modal">
+<dialog class="modal" id="help-modal" aria-labelledby="help-title">
         <button class="modal-close" onclick="closeModal()">Close</button>
-        <h2>JSON Atlas</h2>
-        <p class="sub">Paste any JSON and instantly get production-ready typed code for TypeScript, Python, and Go. Everything runs in your browser — your data never leaves your machine.</p>
-
-        <h3 style="color:var(--accent)">🤔 What does this tool do?</h3>
+        <h2 id="help-title">Using JSON Atlas</h2>
+        <p class="sub">Start with the sample or paste a JSON object. Choose Generate Code, then switch between TypeScript, Python and Go to compare the results. Everything runs in this tab.</p>
+        <h3>Check the result</h3>
         <ul>
-            <li>Paste any JSON payload and get <strong>TypeScript interfaces</strong>, <strong>Python dataclasses</strong>, and <strong>Go structs</strong> — all generated instantly.</li>
-            <li>Smart type inference: detects <code>int</code> vs <code>float</code>, nullable fields, arrays of objects, and nested structures.</li>
-            <li>Generates proper <code>json:"tag"</code> annotations for Go and type hints for Python.</li>
-            <li>One-click copy. Format and minify built in.</li>
+            <li>The tool infers types from one example. A missing key or a null value can change the result.</li>
+            <li>For arrays, the first item determines the element type. Check mixed arrays and optional fields by hand.</li>
+            <li>Review generated names and types before using the code.</li>
         </ul>
-
-        <h3 style="color:var(--purple)">💻 Use cases for Engineers</h3>
-        <ul>
-            <li><strong>API Integration:</strong> Paste any third-party API response (Stripe, Twilio, GitHub) and get the exact TypeScript interface you need to write your client code.</li>
-            <li><strong>Backend Scaffolding:</strong> Generate Go structs with proper JSON tags from a sample payload to bootstrap your deserialization layer.</li>
-            <li><strong>Type Safety:</strong> Stop using <code>any</code> in TypeScript. Paste the real payload and get concrete types in seconds.</li>
-        </ul>
-
-        <h3 style="color:var(--pink)">📊 Use cases for Product Managers</h3>
-        <ul>
-            <li><strong>Spec Reviews:</strong> When reviewing API specs, paste sample responses to generate human-readable type definitions that are easier to review than raw JSON.</li>
-            <li><strong>Vendor Comparison:</strong> Generate typed schemas from two competing APIs to compare complexity and data model quality side-by-side.</li>
-            <li><strong>Documentation:</strong> Generate type definitions to include in PRDs and technical specs instead of pasting raw JSON examples.</li>
-        </ul>
-
-        <h3 style="color:var(--yellow)">⚠️ Known limitations</h3>
-        <ul>
-            <li><strong>Array inference:</strong> If an array contains mixed types (strings and objects), the generator uses a union type. For best results, use consistent array elements.</li>
-            <li><strong>Naming:</strong> Nested type names are derived from their JSON key. Very deep nesting may produce verbose names.</li>
-            <li><strong>Null fields:</strong> A field that is <code>null</code> in your sample will be typed as nullable. Provide a non-null example for more precise types.</li>
-        </ul>
-    </div>
-</div>
+</dialog>
 
 <script>
 // ═══════════════════════════════════════════════
@@ -497,8 +476,10 @@ function goType(t, nullable) {
 
 function switchTab(tab, btn) {
     currentTab = tab;
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    btn.classList.add('active');
+    document.querySelectorAll('.tab').forEach(t => {
+        t.classList.toggle('active', t === btn);
+        t.setAttribute('aria-pressed', String(t === btn));
+    });
     document.querySelectorAll('.output-panel').forEach(p => p.classList.remove('active'));
     document.getElementById('panel-' + tab).classList.add('active');
     // Reset copy button
@@ -577,8 +558,8 @@ function liveValidate() {
     }
 }
 
-function openModal() { document.getElementById('help-modal').style.display = 'flex'; }
-function closeModal() { document.getElementById('help-modal').style.display = 'none'; }
+function openModal() { document.getElementById('help-modal').showModal(); }
+function closeModal() { document.getElementById('help-modal').close(); }
 
 // ═══════════════════════════════════════════════
 //  UTILITIES
@@ -636,7 +617,10 @@ window.onload = function () {
 // The sandbox cannot bubble keyboard events to the parent dialog.
 // Send only a close intent; the parent verifies this iframe is the source.
 document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') window.parent.postMessage({ type: 'priyam-demo-close' }, '*');
+    if (event.key !== 'Escape' || event.defaultPrevented || event.repeat) return;
+    // The native dialog handles its own Escape and returns focus to Help.
+    if (document.getElementById('help-modal').open) return;
+    window.parent.postMessage({ type: 'priyam-demo-close' }, '*');
 });
 </script>
 </body>

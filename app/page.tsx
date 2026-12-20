@@ -8,11 +8,10 @@ import Footer from '@/components/Footer';
 import PublicShell from '@/components/PublicShell';
 import Media from '@/components/work/Media';
 import HomeMotion from '@/components/HomeMotion';
-import BrandMarks from '@/components/BrandMarks';
 import styles from './home.module.css';
 import { pageMetadata, profileStructuredData, serializeJsonLd } from '@/lib/seo';
 
-const description = 'Agriculture, AI and fintech. Explore Priyam Sameer’s work across crop-health tools, lending journeys, policy systems and a founder-led produce business.';
+const description = 'Priyam Sameer leads lending products at CashKaro and founded UrbanKhet. Explore decisions behind College.money, SilkRoute and crop-health AI.';
 const title = 'Priyam Sameer — Agriculture, AI & fintech';
 export const metadata: Metadata = pageMetadata({ path: '/', title, description });
 function asset(slug: string, id: string): CaseStudyMedia | undefined {
@@ -20,11 +19,9 @@ function asset(slug: string, id: string): CaseStudyMedia | undefined {
 }
 
 export default function HomePage() {
-  const college = asset('cashkaro-college-money-education-loans', 'college-money-abroad-hero-final');
-  const crop = asset('absolute-crop-health-ai', 'upaj-growstac-advisory');
-  const storefront = asset('urbankhet-farm-to-fork', 'urbankhet-storefront-excerpt');
-  const prototype = asset('cashkaro-eduloans-policy-workflow', 'eduloans-prototype-inspector');
-  const mcp = asset('cashkaro-lending-mcp-feedback', 'lending-mcp-proposal');
+  const college = asset('cashkaro-college-money-education-loans', 'college-money-abroad-readiness');
+  const silkRoute = asset('absolute-silkroute-marketplace', 'workflow-diagram');
+  const crop = asset('absolute-crop-health-ai', 'crop-delivery-boundary');
   return <PublicShell>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(profileStructuredData('/', title, description)) }} />
     <Header wordmarkOnly />
@@ -32,7 +29,7 @@ export default function HomePage() {
       <section className={styles.hero} aria-labelledby="intro-title">
         <div className={styles.introduction}>
           <h1 id="intro-title" data-entry><span>Agriculture.</span><span>AI.</span><span>Fintech.</span></h1>
-          <a href="#selected-work" className={styles.workAction}>Explore my work <span aria-hidden="true"><Icon name="arrow-down" /></span></a>
+          <a href="#selected-work" className={styles.workAction}>See three decisions below <span aria-hidden="true"><Icon name="arrow-down" /></span></a>
         </div>
         <figure className={styles.personalArt}>
           <Link href="/art#tumult" className={styles.painting} aria-label="View Tumult and my paintings">
@@ -41,81 +38,50 @@ export default function HomePage() {
           </Link>
           <figcaption><Link href="/art#tumult">Tumult</Link><span>Original painting.</span></figcaption>
         </figure>
-        <p className={styles.location}>Based in Bengaluru.</p>
+        <p className={styles.location}><span>Product GM at <strong>CashKaro</strong></span><span>Founder of <strong>UrbanKhet</strong></span><span>Bengaluru</span></p>
       </section>
 
       <section id="selected-work" tabIndex={-1} className={styles.selected} aria-labelledby="selected-work-title">
-        <header className={styles.sectionHeader}><h2 id="selected-work-title">Selected work</h2><Link href="/product" className="ink-link">All selected work <span aria-hidden="true"><Icon name="arrow-up-right" /></span></Link></header>
-        <nav className={styles.workPaths} aria-label="Work by context">
-          <a href="#home-lending">Lending &amp; AI workflows</a>
-          <a href="#home-agriculture">Agriculture</a>
-          <a href="#home-founder">Founder work</a>
-        </nav>
-        <article id="home-lending" tabIndex={-1} className={`${styles.projectCard} ${styles.collegeCard}`} aria-labelledby="college-title">
-          <div className={styles.account}>
-            <div className={styles.projectMeta}><BrandMarks companyId="cashkaro" small /><span>Delivered work</span></div><h3 id="college-title">College.money</h3>
-            <p className={styles.decision}>Prepare a case a lender can assess.</p>
+        <h2 id="selected-work-title" className="sr-only">Three product decisions</h2>
+        <article id="home-lending" tabIndex={-1} className={styles.decision} aria-labelledby="college-title">
+          <div>
+            <p className={styles.byline}>College.money <span>CashKaro</span></p>
+            <h3 id="college-title">Which documents can a student leave until later?</h3>
+            <p>I led the loan application journey, from the first eligibility check to the lender handoff. Students could prepare their admission letter, ID and income documents while waiting for a visa.</p>
+            <Link href="/product/cashkaro-college-money-education-loans" className={styles.caseLink}>Read the College.money case <Icon name="arrow-right" /></Link>
           </div>
-          <div className={styles.collegeEvidence}>{college && <Media media={{ ...college, caption: 'Public student-loan entry point.' }} compact />}</div>
-          <div className={styles.account}>
-            <p>I connected student information, documents, pre-checks and routing. I owned the lending journey, partner commercials and operations.</p>
-            <Link href="/product/cashkaro-college-money-education-loans" className={styles.caseLink}>Read the case <span aria-hidden="true"><Icon name="arrow-up-right" /></span></Link>
-          </div>
+          {college && <Media media={{ ...college, caption: 'The public checklist marks the visa or I-20 for later.' }} compact />}
         </article>
-        <div className={styles.experimentPair}>
-          <article className={`${styles.projectCard} ${styles.prototypeCard}`} aria-labelledby="prototype-title">
-            <header className={styles.projectHeading}><p>Interaction prototype</p><h3 id="prototype-title">EduLoans reviewer workspace</h3></header>
-            <p className={styles.decision}>Missing policy must stay visible.</p>
-            {prototype && <Media media={prototype} compact />}
-            <p>I authored the rule model and review journeys. Unconfirmed thresholds remain release restrictions; uncertain documents require human verification. It uses sample records and scripted responses.</p>
-            <Link href="/product/cashkaro-eduloans-policy-workflow" className={styles.caseLink}>Inspect the prototype <span aria-hidden="true"><Icon name="arrow-up-right" /></span></Link>
-          </article>
-          <article className={`${styles.projectCard} ${styles.mcpCard}`} aria-labelledby="mcp-title">
-            <header className={styles.projectHeading}><p>Design proposal</p><h3 id="mcp-title">Lending policy through MCP</h3></header>
-            <p className={styles.decision}>Separate evaluation from policy changes.</p>
-            {mcp && <Media media={mcp} compact />}
-            <p>I proposed shared, versioned evaluation for two rule engines. Feedback enters review; policy changes require separate approval. A conventional service API remains an alternative.</p>
-            <Link href="/product/cashkaro-lending-mcp-feedback" className={styles.caseLink}>Read the proposed design <span aria-hidden="true"><Icon name="arrow-up-right" /></span></Link>
-          </article>
-        </div>
-
-        <div className={styles.companyPair}>
-          <article id="home-agriculture" tabIndex={-1} className={`${styles.projectCard} ${styles.absoluteCard}`} aria-labelledby="crop-title">
-            <header className={styles.projectHeading}><BrandMarks companyId="absolute" small /><h3 id="crop-title">Crop-health AI</h3><p>Product delivery at Absolute, 2021–2024</p></header>
-            <div className={styles.cropEvidence}>{crop && <Media media={{ ...crop, caption: 'GrowStac’s current page; not the historical diagnosis interface.' }} compact />}</div>
-            <div className={styles.account}>
-              <p className={styles.decision}>Capture offline. Diagnose after reconnection.</p>
-              <p>I worked with engineering, modelling and agronomy to separate field capture from network availability.</p>
-              <Link href="/product/absolute-crop-health-ai" className={styles.caseLink}>Read the case <span aria-hidden="true"><Icon name="arrow-up-right" /></span></Link>
-            </div>
-          </article>
-          <article id="home-founder" tabIndex={-1} className={`${styles.projectCard} ${styles.urbanCard}`} aria-labelledby="urban-title">
-            <header className={styles.projectHeading}><BrandMarks companyId="urbankhet" small /><h3 id="urban-title">UrbanKhet</h3><p>My founder venture, 2019–2021</p></header>
-            <div className={styles.urbanContent}>
-              <div className={styles.account}>
-                <p className={styles.decision}>From terrace farming to direct produce supply.</p>
-                <p>I built household subscriptions and business supply around sourcing and delivery, owning the customer offer, operation and P&amp;L.</p>
-                <Link href="/product/urbankhet-farm-to-fork" className={styles.caseLink}>Read the case <span aria-hidden="true"><Icon name="arrow-up-right" /></span></Link>
-              </div>
-              <div className={styles.storefront}>{storefront && <Media media={{ ...storefront, caption: 'Original storefront walkthrough.', provenance: { kind: 'historical', label: 'Silent recording; date unrecorded.' } }} compact />}</div>
-            </div>
-          </article>
-        </div>
-        <aside className={styles.tradeNote}>
-          <div><h3>SilkRoute commodity trading</h3><p>I connected discovery and negotiation with ordering, payments and trade operations at Absolute.</p></div>
-          <p className={styles.tradeResult}><strong>$100M GMV</strong><span>Programme-reported scale in nine months.</span></p>
-          <Link href="/product/absolute-silkroute-marketplace" className={styles.caseLink}>Explore SilkRoute <span aria-hidden="true"><Icon name="arrow-up-right" /></span></Link>
-        </aside>
+        <article id="home-trade" tabIndex={-1} className={styles.decision} aria-labelledby="silkroute-title">
+          <div>
+            <p className={styles.byline}>SilkRoute <span>Absolute</span></p>
+            <h3 id="silkroute-title">Why let traders negotiate before checkout?</h3>
+            <p>A commodity listing started a conversation. I connected the terms buyers and sellers agreed on to the order, payment and shipment, so operations could trace a failed payment back to the deal.</p>
+            <p className={styles.tradeResult}>The programme reported <strong>$100M in trade value</strong> over nine months across the marketplace.</p>
+            <Link href="/product/absolute-silkroute-marketplace" className={styles.caseLink}>Follow a SilkRoute trade <Icon name="arrow-right" /></Link>
+          </div>
+          {silkRoute && <Media media={{ ...silkRoute, caption: 'Reconstructed trading workflow.' }} compact />}
+        </article>
+        <article id="home-agriculture" tabIndex={-1} className={styles.decision} aria-labelledby="crop-title">
+          <div>
+            <p className={styles.byline}>Crop-health AI <span>Absolute</span></p>
+            <h3 id="crop-title">What happens to a leaf photo when the signal drops?</h3>
+            <p>A farmer might only have a connection on the way home. I worked with engineers and agronomists to let farmers capture a leaf in the field and get a diagnosis once the photo could sync.</p>
+            <Link href="/product/absolute-crop-health-ai" className={styles.caseLink}>See how crop diagnosis worked <Icon name="arrow-right" /></Link>
+          </div>
+          {crop && <Media media={{ ...crop, caption: 'Reconstructed field workflow. Conversational advice was a proposed extension.' }} compact />}
+        </article>
       </section>
 
-      <section className={styles.githubBridge} aria-labelledby="github-title">
-        <div><h2 id="github-title">On GitHub.</h2><p>Applied AI, callable policy systems and local-first developer tools. Explore the architecture and source.</p></div>
-        <Link href="/github" className={styles.caseLink}>Explore GitHub projects <span aria-hidden="true"><Icon name="arrow-up-right" /></span></Link>
-      </section>
-      <div className={styles.experienceBridge}>
-        <p>Full career, responsibilities, education and certifications.</p>
-        <Link href="/cv" className={styles.caseLink}>View experience <span aria-hidden="true"><Icon name="arrow-up-right" /></span></Link>
-      </div>
+      <aside id="home-founder" tabIndex={-1} className={styles.founder}>
+        <p>I recruited UrbanKhet’s first 44 customers myself. Then I had to source, pack and deliver their orders.</p>
+        <Link href="/product/urbankhet-farm-to-fork" className={styles.caseLink}>How I built UrbanKhet <Icon name="arrow-right" /></Link>
+      </aside>
+      <nav aria-label="More from the portfolio" className={styles.next}>
+        <Link href="/product" className={styles.caseLink}>All eight projects <Icon name="arrow-right" /></Link>
+        <Link href="/cv" className={styles.caseLink}>Experience <Icon name="arrow-right" /></Link>
+        <Link href="/github" className={styles.caseLink}>GitHub projects <Icon name="arrow-right" /></Link>
+      </nav>
     </HomeMotion></main>
     <Footer />
   </PublicShell>;

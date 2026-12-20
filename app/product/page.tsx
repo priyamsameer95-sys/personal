@@ -7,7 +7,7 @@ import WorkExplorer, { prepareWorkGroups } from '@/components/work/WorkExplorer'
 import explorerStyles from '@/components/work/work-explorer.module.css';
 import { breadcrumbs, pageMetadata, serializeJsonLd } from '@/lib/seo';
 
-export const metadata: Metadata = pageMetadata({ path: '/product', title: 'Product work at CashKaro, Absolute & UrbanKhet', description: 'Explore Priyam Sameer’s lending, AI review, agriculture and founder work: product decisions, personal responsibility and original visual evidence.' });
+export const metadata: Metadata = pageMetadata({ path: '/product', title: 'Product work at CashKaro, Absolute & UrbanKhet', description: 'Eight product decisions from Priyam Sameer’s work at CashKaro, Absolute and UrbanKhet, from education loans to commodity trading and crop diagnosis.' });
 
 export const revalidate = 0;
 
@@ -18,8 +18,7 @@ export default function ProductWorkPage() {
     <Header />
     <main id="main-content">
       <header className={explorerStyles.pageIntro}>
-        <h1>Selected work.</h1>
-        <p>Lending, agriculture and founder work.</p>
+        <h1>Selected work</h1>
       </header>
       <WorkExplorer groups={groups} />
     </main>

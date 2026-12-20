@@ -61,3 +61,12 @@
 @media (max-width: 380px) { .donutLayout { flex-wrap: wrap; } .legend { flex-basis: 100%; } }
 @media print { .workflow, .chart { break-inside: avoid; } }
 .metrics abbr { text-decoration: none; }
+
+.rainfall { max-width: 34rem; margin: 2rem 0 0; }
+.rainfall figcaption { font-weight: 550; line-height: 1.5; }
+.rainfall > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 26rem; gap: 1.5rem; margin-block: 1rem; }
+.rainfall svg { display: block; width: 100%; height: auto; margin-bottom: .6rem; }
+.rainfall rect { stroke: var(--ink); fill: var(--paper-soft); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.rainfall > div > div + div rect { fill: #d8e3f3; }
+.rainfall strong, .rainfall span { display: block; line-height: 1.55; }
+.rainfall span, .rainfall p { color: var(--muted); font-size: .95rem; line-height: 1.6; }

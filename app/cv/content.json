@@ -10,13 +10,12 @@
     "websiteUrl": "https://www.priyamsameer.com",
     "linkedinUrl": "https://www.linkedin.com/in/priyam-sameer"
   },
-  "summary": "I lead lending products, lender partnerships and P&L at CashKaro. Previously, I worked across agricultural products and commerce at Absolute and founded UrbanKhet.",
   "experience": [
     {
       "companyId": "cashkaro",
       "company": "CashKaro / BankKaro",
       "dates": "March 2025–Present",
-      "companyDescription": "Cashback, savings and financial-products marketplaces.",
+      "companyDescription": "Cashback shopping and a marketplace for loans and credit cards.",
       "title": "General Manager, Product Management & Business Growth",
       "progression": [
         {
@@ -30,38 +29,27 @@
       ],
       "responsibilities": [
         {
-          "text": "Lead personal and education lending product strategy, lender commercials, operations and P&L. Connect application capture and lender matching with funnel analysis and partner feedback."
+          "text": "I lead personal and education lending, including lender partnerships, operations and P&L. I worked with engineers and lenders to connect eligibility checks, application status and payouts."
         },
         {
-          "text": "Work with engineering and lender partners on eligibility, KYC, application-status and payout handoffs, connecting integration requirements with reconciliation and service-level reviews."
-        },
-        {
-          "text": "Authored the EduLoans policy/workflow model and scripted interaction prototypes for student intake, partner review and human document verification: 62 rules, eight lender configurations and 23 workflow states."
-        },
-        {
-          "text": "Explored a separate MCP policy-service proposal for shared evaluation and reviewed feedback. Coordinate cross-functional priorities, participate in hiring and negotiate with partners."
+          "text": "I mapped 62 rules, eight lender configurations and 23 workflow states for the EduLoans prototype. I required confirmation of 13 missing thresholds before five lenders could go live."
         }
       ],
       "cases": [
         {
-          "slug": "cashkaro-personal-loan-marketplace",
-          "label": "Personal lending"
+          "slug": "cashkaro-college-money-education-loans"
         },
         {
-          "slug": "cashkaro-college-money-education-loans",
-          "label": "College.money"
+          "slug": "cashkaro-lender-integration-operations"
         },
         {
-          "slug": "cashkaro-eduloans-policy-workflow",
-          "label": "EduLoans prototype"
+          "slug": "cashkaro-eduloans-policy-workflow"
         },
         {
-          "slug": "cashkaro-lender-integration-operations",
-          "label": "Lender integrations"
+          "slug": "cashkaro-personal-loan-marketplace"
         },
         {
-          "slug": "cashkaro-lending-mcp-feedback",
-          "label": "MCP proposal"
+          "slug": "cashkaro-lending-mcp-feedback"
         }
       ]
     },
@@ -69,7 +57,7 @@
       "companyId": "credflow",
       "company": "CredFlow",
       "dates": "December 2024–March 2025",
-      "companyDescription": "Finance software, working capital and payments for MSMEs.",
+      "companyDescription": "Working capital, payments and finance software for small businesses.",
       "title": "Senior Product Manager",
       "progression": [
         {
@@ -79,20 +67,18 @@
       ],
       "responsibilities": [
         {
-          "text": "Worked on the KuberX launch and go-to-market plan, connecting acquisition, onboarding and activation with SME product economics."
+          "text": "I owned the KuberX launch and P&L. I introduced MoEngage and app analytics to track which sign-ups led to activation."
         },
         {
-          "text": "On Pay via Credit Card, connected the SME customer offer with payment infrastructure and operating handoffs, working with engineering and go-to-market teams."
+          "text": "I worked with engineers to launch Pay via Credit Card, giving small businesses a way to pay by card inside KuberX."
         }
       ],
       "cases": [
         {
-          "slug": "credflow-kuberx-launch",
-          "label": "KuberX launch"
+          "slug": "credflow-kuberx-launch"
         },
         {
-          "slug": "credflow-pay-via-credit-card",
-          "label": "Pay via Credit Card"
+          "slug": "credflow-pay-via-credit-card"
         }
       ]
     },
@@ -100,7 +86,7 @@
       "companyId": "absolute",
       "company": "Absolute / Upaj",
       "dates": "October 2021–November 2024",
-      "companyDescription": "Bioscience, agricultural data, farmer products and commodity commerce.",
+      "companyDescription": "Agricultural technology for farmers, commodity traders and lenders.",
       "title": "Principal Product Manager",
       "progression": [
         {
@@ -118,62 +104,45 @@
       ],
       "responsibilities": [
         {
-          "text": "Led SilkRoute product work from trader discovery through negotiation, ordering and settlement, working with regional teams on a connected commodity-trading system. The programme reported $100M GMV within nine months; this is transaction value, not platform revenue."
+          "text": "I led product for SilkRoute, connecting negotiation, orders and settlement. The programme reported $100M in gross merchandise value over nine months."
         },
         {
-          "text": "Led lender-facing agricultural risk product work and contributed to adapting information exchange for ULI. Explored a separate ONDC credit proposal; lenders retained credit decisions."
-        },
-        {
-          "text": "Reshaped Upaj around farm monitoring, market information, content and timely notifications. Worked with engineering and agronomy on crop-health guidance, monitoring and rainfall-insurance workflows."
-        },
-        {
-          "text": "Coordinated product, engineering, data, agronomy, finance, operations and regional teams, including adaptation for Brazil and Malaysia and institutional-commerce requirements."
+          "text": "I redesigned Upaj around farm monitoring and crop advice. I also led the farm risk assessment product and helped adapt it for ULI. Lenders made the credit decisions."
         }
       ],
       "cases": [
         {
-          "slug": "absolute-silkroute-marketplace",
-          "label": "SilkRoute"
+          "slug": "absolute-silkroute-marketplace"
         },
         {
-          "slug": "absolute-trade-payments-erp",
-          "label": "Trade payments & ERP"
+          "slug": "absolute-trade-payments-erp"
         },
         {
-          "slug": "absolute-rural-credit-uli",
-          "label": "Risk information & ULI"
+          "slug": "absolute-rural-credit-uli"
         },
         {
-          "slug": "absolute-ondc-credit-infrastructure",
-          "label": "ONDC proposal"
+          "slug": "absolute-ondc-credit-infrastructure"
         },
         {
-          "slug": "absolute-upaj-farmer-experience",
-          "label": "Upaj farmer experience"
+          "slug": "absolute-upaj-farmer-experience"
         },
         {
-          "slug": "absolute-farm-os-iot-gis",
-          "label": "Farm OS"
+          "slug": "absolute-farm-os-iot-gis"
         },
         {
-          "slug": "absolute-crop-health-ai",
-          "label": "Crop-health AI"
+          "slug": "absolute-crop-health-ai"
         },
         {
-          "slug": "absolute-rainfall-grid-insurance",
-          "label": "Rainfall-grid insurance"
+          "slug": "absolute-rainfall-grid-insurance"
         },
         {
-          "slug": "absolute-upaj-international",
-          "label": "Brazil & Malaysia"
+          "slug": "absolute-upaj-international"
         },
         {
-          "slug": "absolute-agri-input-institutional-commerce",
-          "label": "Institutional commerce"
+          "slug": "absolute-agri-input-institutional-commerce"
         },
         {
-          "slug": "absolute-supporting-portfolio",
-          "label": "Supporting product references"
+          "slug": "absolute-supporting-portfolio"
         }
       ]
     },
@@ -181,7 +150,7 @@
       "companyId": "urbankhet",
       "company": "UrbanKhet",
       "dates": "July 2019–September 2021",
-      "companyDescription": "Farm-to-customer produce venture for households and business buyers.",
+      "companyDescription": "Fresh produce from growers to households and businesses.",
       "title": "Founder & Director",
       "progression": [
         {
@@ -191,28 +160,25 @@
       ],
       "responsibilities": [
         {
-          "text": "Founded the venture and owned the customer offer, web product, farmer relationships, acquisition, fulfilment and business economics."
+          "text": "I signed up our first 44 customers, recruited growers and built the storefront for subscriptions and business orders. I managed sourcing, delivery and P&L."
         },
         {
-          "text": "Built the sourcing and decentralised-delivery model, reworked fulfilment during COVID as constraints changed, then wound down the venture after the second wave."
+          "text": "I shifted deliveries towards households during lockdown and replanned routes around daily demand. I wound down the business after the second wave."
         }
       ],
       "cases": [
         {
-          "slug": "urbankhet-farm-to-fork",
-          "label": "UrbanKhet product & operations"
+          "slug": "urbankhet-farm-to-fork"
         },
         {
-          "slug": "urbankhet-covid-pivot",
-          "label": "COVID delivery pivot"
+          "slug": "urbankhet-covid-pivot"
         }
       ],
       "ventureSupport": {
         "id": "founder-programmes",
         "text": "UrbanKhet received incubation, seed support and innovation-grant backing through IIMA Ventures/CIIE.CO and GUSEC, including TIDE 2.0 and Gujarat SSIP.",
         "case": {
-          "slug": "urbankhet-incubation-funding",
-          "label": "Venture support"
+          "slug": "urbankhet-incubation-funding"
         }
       }
     }
@@ -224,7 +190,6 @@
     "dates": "May–July 2018",
     "description": "Worked on harvest, packing, supply-chain coordination and field workflows in aquaponics operations in Bengaluru.",
     "caseSlug": "water-farmers-aquaponics",
-    "caseLabel": "Aquaponics operations",
     "website": "https://waterfarmers.com/"
   },
   "otherContexts": [
@@ -233,9 +198,8 @@
       "title": "Volunteer",
       "organisation": "Gujarat Action Group",
       "dates": "April–June 2021",
-      "description": "Helped maintain hospital-bed, oxygen and medicine information and coordinate volunteers during the second COVID wave.",
-      "caseSlug": "gujarat-action-group-covid-resource-database",
-      "caseLabel": "COVID resource coordination"
+      "description": "I created a shared database of hospital beds, oxygen and medicines and coordinated updates with volunteers during the second COVID wave.",
+      "caseSlug": "gujarat-action-group-covid-resource-database"
     },
     {
       "id": "advisory",
@@ -243,17 +207,15 @@
       "organisation": "Founder advisory",
       "dates": "",
       "description": "Supported early-stage founders with product strategy, unit economics, go-to-market and fundraising narratives.",
-      "caseSlug": "independent-founder-advisory",
-      "caseLabel": "Founder advisory"
+      "caseSlug": "independent-founder-advisory"
     }
   ],
   "education": {
     "institution": "CEPT University",
     "degree": "BS in Construction Technology",
     "dates": "2014–2019",
-    "description": "Captained FC Sparta during university; I also maintain an independent painting practice.",
+    "description": "I captained FC Sparta during three consecutive championship wins. I also paint in my own time.",
     "caseSlug": "cept-football-creative-practice",
-    "caseLabel": "University & interests",
     "website": "https://cept.ac.in/"
   },
   "skills": [
