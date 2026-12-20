@@ -130,6 +130,7 @@ export interface CaseStudyPresentation {
   supportingGroups: CaseStudyChapterGroup[];
   format?: 'case' | 'note' | 'archive';
   resultsTitle?: string;
+  reflection?: string;
   suppressPeriod?: boolean;
   periodLabel?: string;
   internalSectionIds?: string[];

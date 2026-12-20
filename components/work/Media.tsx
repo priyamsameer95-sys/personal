@@ -25,9 +25,9 @@ const workflows: Readonly<Record<string, readonly [string, string][]>> = {
     ['Review feedback', 'A person approves any policy change separately.'],
   ],
   '/work/workflows/absolute-crop-health-ai-delivery.svg': [
-    ['In the field', 'Photograph the leaf, even without a signal.'],
-    ['Back online', 'Sync the compressed image when the connection returns.'],
-    ['After upload', 'Return the diagnosis to the farmer.'],
+    ['In the field', 'Take a leaf photo offline.'],
+    ['Back online', 'The phone sends the compressed photo.'],
+    ['After upload', 'The farmer gets a diagnosis.'],
   ],
 };
 
@@ -126,7 +126,7 @@ export default function Media({ media, diagramSteps, priority = false, previewSr
             {media.captions?.map((track, index) => <track key={track.src} kind="captions" src={track.src} srcLang={track.language} label={track.label} default={index === 0} />)}
             Your browser cannot play this video.
           </video>
-          {hasDescription && <p id={descriptionId} className={styles.videoDescription}><span>Walkthrough description</span>{media.transcript}</p>}
+          {hasDescription && <p id={descriptionId} className={styles.videoDescription}>{media.transcript}</p>}
         </>
       )}
       {(media.caption || media.provenance) && <figcaption id={captionId}>

@@ -3,8 +3,9 @@
 import Icon from '@/components/Icon';
 import Link from 'next/link';
 import type { CaseStudy, WorkCompany } from '@/lib/work-types';
-import { getCaseDisplayTitle, getPrimaryMedia } from '@/lib/work-presentation';
-import WorkPreview, { projectDetails, projectStatus, type WorkPreviewStudy } from './WorkPreview';
+import { getPrimaryMedia } from '@/lib/work-presentation';
+import WorkPreview, { type WorkPreviewStudy } from './WorkPreview';
+import experiments from '@/content/github-showcase.json';
 import WorkFragmentNavigation from './WorkFragmentNavigation';
 import styles from './work-explorer.module.css';
 
@@ -13,42 +14,47 @@ export interface WorkExplorerGroup {
   studies: WorkPreviewStudy[];
 }
 
-// The same order drives the short index and the open stories below it.
+// Keep bookmarks stable even as the questions and stories evolve.
 export const workThemes = [
   {
-    id: 'starting-out', title: 'Starting from scratch',
-    projects: ['urbankhet-farm-to-fork', 'cashkaro-college-money-education-loans'],
-    related: [{ slug: 'credflow-kuberx-launch', label: 'Getting a small business started on KuberX' }],
-  },
-  {
-    id: 'understanding-people', title: 'Understanding how people behave',
-    projects: ['absolute-silkroute-marketplace'],
+    id: 'understanding-people', topic: 'People', title: 'What do people actually need?',
+    projects: ['urbankhet-farm-to-fork', 'absolute-upaj-farmer-experience', 'absolute-silkroute-marketplace'],
     related: [{ slug: 'absolute-upaj-international', label: 'Adapting Upaj for Brazil and Malaysia' }],
   },
   {
-    id: 'working-with-data', title: 'Making decisions with imperfect data',
-    projects: ['absolute-crop-health-ai', 'absolute-rainfall-grid-insurance', 'absolute-rural-credit-uli'],
+    id: 'working-with-data', topic: 'Uncertainty', title: 'What happens when information is incomplete?',
+    projects: ['cashkaro-eduloans-policy-workflow', 'absolute-crop-health-ai', 'absolute-rainfall-grid-insurance'],
     related: [],
   },
   {
-    id: 'building-systems', title: 'Building intelligent systems',
-    projects: ['cashkaro-eduloans-policy-workflow', 'cashkaro-lending-mcp-feedback', 'cashkaro-lender-integration-operations'],
+    id: 'starting-out', topic: 'Simplicity', title: 'Can I make something simpler?',
+    projects: ['cashkaro-college-money-education-loans'],
     related: [],
   },
   {
-    id: 'running-a-business', title: 'Running the business',
+    id: 'building-systems', topic: 'Systems', title: 'How do things work together?',
+    projects: ['absolute-farm-os-iot-gis', 'cashkaro-lending-mcp-feedback', 'cashkaro-lender-integration-operations', 'absolute-rural-credit-uli'],
+    related: [],
+  },
+  {
+    id: 'running-a-business', topic: 'Business', title: 'When does a good product become a good business?',
     projects: ['urbankhet-covid-pivot'],
     related: [
+      { slug: 'absolute-trade-payments-erp', label: 'Following the money on SilkRoute' },
+      { slug: 'credflow-kuberx-launch', label: 'From sign-up to first use at KuberX' },
       { slug: 'cashkaro-personal-loan-marketplace', label: 'Owning the lending P&L' },
-      { slug: 'absolute-trade-payments-erp', label: 'Tracing a failed payment' },
       { slug: 'absolute-agri-input-institutional-commerce', label: 'Getting farm supplies to the buyer' },
     ],
   },
 ];
 
+const sideProjects = [
+  { id: 'json-atlas', note: 'I wanted one JSON example to give me code in three languages.' },
+  { id: 'scrambl', note: 'I used the date so friends could play the same puzzle without sharing a code.' },
+] as const;
+
 export const selectedWorkSlugs = workThemes.flatMap(theme => theme.projects);
-const supportingSlugs = ['absolute-upaj-farmer-experience', 'absolute-farm-os-iot-gis'];
-const selectedSlugs = new Set([...selectedWorkSlugs, ...supportingSlugs]);
+const selectedSlugs = new Set(selectedWorkSlugs);
 export const previewMediaIds: Readonly<Record<string, string>> = {
   'cashkaro-college-money-education-loans': 'college-money-abroad-readiness',
   'cashkaro-eduloans-policy-workflow': 'eduloans-prototype-inspector',
@@ -87,6 +93,7 @@ const legacyTargets: Record<string, string> = {
   cashkaro: 'cashkaro-college-money-education-loans',
   absolute: 'absolute-silkroute-marketplace',
   urbankhet: 'urbankhet-farm-to-fork',
+  'upaj-stack-title': 'absolute-upaj-farmer-experience',
   'lending-journeys': 'cashkaro-college-money-education-loans',
   'partner-platforms': 'cashkaro-lender-integration-operations',
   'applied-ai': 'cashkaro-eduloans-policy-workflow',
@@ -101,7 +108,7 @@ export default function WorkExplorer({ groups }: { groups: WorkExplorerGroup[] }
   })).filter(theme => theme.studies.length);
   const career = groups.filter(group => !Object.hasOwn(legacyTargets, group.company.id));
   const fragments = [
-    'other-contexts', 'company-index', 'upaj-stack-title', ...Object.keys(legacyTargets),
+    'other-contexts', 'company-index', ...Object.keys(legacyTargets),
     ...career.map(group => group.company.id), ...themes.map(theme => theme.id),
     ...themes.flatMap(theme => [...theme.projects, ...theme.related.map(item => item.slug)].map(slug => `project-${slug}`)),
   ];
@@ -109,45 +116,36 @@ export default function WorkExplorer({ groups }: { groups: WorkExplorerGroup[] }
   return <div className={styles.explorer}>
     <WorkFragmentNavigation fragments={fragments} />
     <nav id="company-index" className={styles.projectIndex} aria-label="Case studies by problem" tabIndex={-1}>
-      {themes.map(theme => <div key={theme.id} className={styles.indexGroup}>
-        <a className={styles.themeLink} href={`#${theme.id}`}>{theme.title}<Icon name="arrow-down" /></a>
-        <ul aria-label={theme.title}>
-          {theme.studies.map(study => <li key={study.slug}>
-            <Link href={`/product/${study.slug}`} prefetch={false} data-analytics-id={`index-${study.slug}`}>
-              <strong>{getCaseDisplayTitle(study)}</strong>
-              <span className={styles.question}>{projectDetails[study.slug].question}</span>
-              <span className={styles.status}>{projectStatus(study)}</span>
-              <Icon name="arrow-right" />
-            </Link>
-          </li>)}
-        </ul>
-      </div>)}
+      {themes.map(theme =>
+        <a key={theme.id} className={styles.themeLink} href={`#${theme.id}`}>
+          {theme.topic}<Icon name="arrow-down" /><span className="sr-only"> — {theme.title}</span>
+        </a>
+      )}
     </nav>
     {themes.map(theme =>
       <section key={theme.id} id={theme.id} className={styles.theme} aria-labelledby={`${theme.id}-title`} tabIndex={-1}>
         <h2 id={`${theme.id}-title`} tabIndex={-1}>{theme.title}</h2>
-        <div className={styles.projects}>{theme.studies.map(study => {
-          const layout = study.media[0]?.category === 'diagram' ? 'diagram' : 'lead';
-          return <div id={`project-${study.slug}`} key={study.id} className={styles.projectTarget} tabIndex={-1}>
-            {Object.entries(legacyTargets).filter(([, slug]) => study.slug === slug).map(([fragment]) => <span key={fragment} id={fragment} className={styles.anchorAlias} tabIndex={-1} />)}
-            <WorkPreview study={study} layout={layout} />
-          </div>;
-        })}</div>
-        {theme.id === 'understanding-people' && supportingSlugs.some(slug => studies.has(slug)) && <section className={styles.productStack} aria-labelledby="upaj-stack-title">
-          <h3 id="upaj-stack-title" tabIndex={-1}>What would bring a farmer back to Upaj?</h3>
-          <div className={styles.supportingGrid}>{supportingSlugs.flatMap(slug => {
-            const study = studies.get(slug);
-            if (!study) return [];
-            const media = study.media[0];
-            return [<Link href={`/product/${slug}`} key={slug} className={styles.supportingCard}>
-              {media?.kind === 'image' && <div className={styles.supportingImage}><img src={media.src} alt={media.alt} width={media.width} height={media.height} loading="lazy" decoding="async" /></div>}
-              <h4>{getCaseDisplayTitle(study)}<span aria-hidden="true"> <Icon name="arrow-up-right" /></span></h4>
-              <p>{slug === supportingSlugs[0] ? 'I wanted a farmer to get to today’s mandi price in fewer steps.' : 'How I worked with sensor readings indoors and plot maps out in the field.'}</p>
-              <span>Public product page · October 2026</span>
-            </Link>];
-          })}</div>
-        </section>}
-        {theme.related.length > 0 && <ul className={styles.related} aria-label={`More on ${theme.title.toLowerCase()}`}>
+        <div className={styles.projects}>
+          {theme.studies.map((study, index) =>
+            <div id={`project-${study.slug}`} key={study.id} className={styles.projectTarget} tabIndex={-1}>
+              {Object.entries(legacyTargets).filter(([, slug]) => study.slug === slug).map(([fragment]) =>
+                <span key={fragment} id={fragment} className={styles.anchorAlias} tabIndex={-1} />
+              )}
+              <WorkPreview study={study} layout={index === 0 ? 'lead' : 'card'} showBrand={index === 0} />
+            </div>
+          )}
+          {theme.id === 'starting-out' && sideProjects.map(({ id, note }) => {
+            const { title, images: [image] } = experiments[id];
+            return <Link key={id} href={`/github#project-${id}`} className={styles.experiment}>
+              <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+              <div><h3>{title} <Icon name="arrow-right" /></h3><p>{note}</p></div>
+            </Link>;
+          })}
+        </div>
+        {theme.related.length > 0 && <ul className={styles.related} aria-label={`Related projects — ${theme.topic}`}>
+          {theme.id === 'running-a-business' && studies.has('absolute-silkroute-marketplace') && <li>
+            <Link href="/product/absolute-silkroute-marketplace" className="ink-link">What $100M in SilkRoute trade meant <Icon name="arrow-right" /></Link>
+          </li>}
           {theme.related.map(item => <li key={item.slug}>
             <Link id={`project-${item.slug}`} href={`/product/${item.slug}`} className="ink-link">{item.label} <Icon name="arrow-right" /></Link>
           </li>)}

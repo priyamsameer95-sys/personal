@@ -282,7 +282,8 @@
             }
           ]
         },
-        "workAnchor": "project-cashkaro-personal-loan-marketplace"
+        "workAnchor": "project-cashkaro-personal-loan-marketplace",
+        "reflection": "If I could follow just one application, I’d pick one the bank received but never decided on. Who would notice the wait first, the borrower or our team?"
       },
       "engagement": {
         "title": "Connect the application to the service after it",
@@ -1058,7 +1059,8 @@
             }
           ]
         },
-        "workAnchor": "project-cashkaro-college-money-education-loans"
+        "workAnchor": "project-cashkaro-college-money-education-loans",
+        "reflection": "I’d ask a student waiting for a visa to show me the next thing they can do on their application. If they think they’re stuck, I’d start with the checklist."
       },
       "engagement": {
         "title": "Unblock the journey between interest and a usable case",
@@ -1071,7 +1073,7 @@
       "slug": "cashkaro-eduloans-policy-workflow",
       "companyId": "cashkaro",
       "title": "A lending prototype that exposes missing policy",
-      "summary": "I found 13 gaps in the rules for five lenders while building EduLoans. What should the prototype do when it’s missing the number that decides a match?",
+      "summary": "I found 13 missing thresholds in the rules for five lenders. I blocked release for each of those lenders until we could confirm the numbers.",
       "role": "PRD, rule-model and workflow author; AI-assisted prototyping",
       "period": "March 2025–Present",
       "order": 3,
@@ -1082,7 +1084,7 @@
           "id": "problem",
           "title": "The challenge",
           "body": [
-            "The gaps were missing policy thresholds. A score could look convincing even if the rule behind it was incomplete. I blocked release for each affected lender until a relationship manager could confirm the rule with a screenshot of the policy."
+            "A student could get a convincing score even when we didn’t know whether they qualified. I asked each relationship manager for a screenshot of the lender’s policy so we could check the missing number against the original rule."
           ],
           "group": "story"
         },
@@ -1500,7 +1502,7 @@
           "category": "prototype-screenshot",
           "src": "/work/eduloans/prototype/student-intake.png",
           "alt": "Student conversational intake with captured information and progress",
-          "caption": "Student intake: collect the information the case needs. Original interaction prototype — sample data; scripted responses.",
+          "caption": "Student application. Original interaction prototype — sample data; scripted responses.",
           "width": 1440,
           "height": 1000,
           "provenance": {
@@ -1514,7 +1516,7 @@
           "category": "prototype-screenshot",
           "src": "/work/eduloans/prototype/partner-pipeline.png",
           "alt": "Partner pipeline and stage filters using sample leads",
-          "caption": "Partner pipeline: submit and manage cases, with payout context. Original interaction prototype — sample data; scripted responses.",
+          "caption": "Partner applications and payouts. Original interaction prototype — sample data; scripted responses.",
           "width": 1440,
           "height": 1000,
           "provenance": {
@@ -1542,7 +1544,7 @@
           "category": "prototype-screenshot",
           "src": "/work/eduloans/prototype/kam-inspector.png",
           "alt": "KAM case inspector and confirmation before an action",
-          "caption": "KAM case inspection and confirmation before an action. Original interaction prototype — sample data; scripted responses.",
+          "caption": "A reviewer checks a case before acting. Original interaction prototype — sample data; scripted responses.",
           "width": 1440,
           "height": 1000,
           "provenance": {
@@ -1575,7 +1577,7 @@
       },
       "visualSummary": {
         "title": "A lending prototype that exposes missing policy",
-        "summary": "I found 13 gaps in the rules for five lenders while building EduLoans. What should the prototype do when it’s missing the number that decides a match?",
+        "summary": "I found 13 missing thresholds in the rules for five lenders. I blocked release for each of those lenders until we could confirm the numbers.",
         "challenge": "Thirteen lender thresholds were missing. A polished interface could still produce a convincing match, but it could not supply the policy evidence behind that answer. I treated those gaps as restrictions on affected-lender release rather than letting the prototype guess.",
         "role": "I wrote the policy model and requirements, then built a prototype for students, partners and reviewers.",
         "decision": "Restrict affected-lender release until policy is confirmed; verify uncertain evidence before matching.",
@@ -1713,7 +1715,8 @@
             "label": "Explore the public EduLoans prototype"
           }
         ],
-        "workAnchor": "project-cashkaro-eduloans-policy-workflow"
+        "workAnchor": "project-cashkaro-eduloans-policy-workflow",
+        "reflection": "I’d give a reviewer a case with one rule missing and watch what they do. Can they tell why the score has to wait and who can clear it?"
       },
       "engagement": {
         "title": "Make uncertainty explicit before automating it",
@@ -3075,7 +3078,7 @@
       "slug": "absolute-silkroute-marketplace",
       "companyId": "absolute",
       "title": "Helping commodity traders complete the trade",
-      "summary": "A buyer finds a seller on SilkRoute. They still have to agree on a price, move the money and get the shipment out. I followed the deal through all three steps.",
+      "summary": "The traders I spoke to already found buyers through brokers and messages. I wanted to know where a deal could still fall apart after that introduction.",
       "role": "Trader research, product requirements and delivery across the marketplace and transaction workflow.",
       "period": "October 2021–November 2024",
       "order": 8,
@@ -3092,7 +3095,7 @@
           "id": "problem",
           "title": "The problem",
           "body": [
-            "When I spoke to farmers, producer organisations and small-town traders, they already knew how to find each other through brokers and messages. What interested me was how much work went on after that introduction, often in conversations and contracts away from the screen."
+            "Farmers, producer organisations and small-town traders worked out prices and terms in conversations and contracts away from the screen. I had to figure out when both sides were ready to commit, and how to carry that agreement into the order."
           ],
           "group": "story"
         },
@@ -3278,7 +3281,7 @@
           "kind": "image",
           "src": "/work/workflows/absolute-silkroute-marketplace.svg",
           "alt": "Catalogue and discovery → Negotiation and price matching → Trade and compliance checks → Payment and operations → Shipment and transaction completion",
-          "caption": "Reconstructed trade workflow. The original screens and technical schema are unavailable.",
+          "caption": "I reconstructed the path from a buyer’s first enquiry to shipment.",
           "width": 1400,
           "height": 780,
           "provenance": {
@@ -3289,7 +3292,7 @@
         }
       ],
       "sourceNotes": [
-        "Historical career records support the remit, mobile/web delivery and programme scale; these are self-reported. No historical production interface or implementation export is supplied.",
+        "My career records cover my role, delivery on mobile and web, and the scale of the programme. I no longer have the original product screens or technical schema.",
         "Buyer, supplier and average-order counts differ across career-record versions and are not consolidated. The reference workflow is an authored reconstruction."
       ],
       "aliases": [
@@ -3309,9 +3312,9 @@
       },
       "visualSummary": {
         "title": "Helping commodity traders complete the trade",
-        "summary": "A buyer finds a seller on SilkRoute. They still have to agree on a price, move the money and get the shipment out. I followed the deal through all three steps.",
+        "summary": "The traders I spoke to already found buyers through brokers and messages. I wanted to know where a deal could still fall apart after that introduction.",
         "challenge": "Farmers, farmer producer organisations and traders already found counterparties through brokers and messages. Moving discovery online would leave much of a large-ticket commodity transaction outside the product.",
-        "role": "I researched how traders made deals and led product requirements across the marketplace, payments and trade operations.",
+        "role": "I led product requirements for SilkRoute and followed the trade from negotiation through payment to shipment.",
         "decision": "Keep direct negotiation and connect agreed terms to the trade record, payment and operational requirements, rather than model the transaction as a fixed-price retail checkout.",
         "impact": "$100M reported programme GMV over nine months; transaction value, not revenue.",
         "workflow": {
@@ -3411,7 +3414,8 @@
             }
           ]
         },
-        "workAnchor": "project-absolute-silkroute-marketplace"
+        "workAnchor": "project-absolute-silkroute-marketplace",
+        "reflection": "If I started again, I’d sit down with finance and trace one failed payment before I drew the checkout screen. It’s a quick way to find out who else is waiting on that money."
       },
       "engagement": {
         "title": "Discuss a similar problem",
@@ -5637,7 +5641,8 @@
             }
           ]
         },
-        "workAnchor": "upaj-stack-title"
+        "workAnchor": "upaj-stack-title",
+        "reflection": "I still want to know what brought farmers back the next morning. I’d test the shorter sign-up and the alerts separately this time."
       },
       "engagement": {
         "title": "Discuss a similar problem",
@@ -6026,8 +6031,7 @@
             ],
             "body": [
               "A farmer can see a change on a plot and still need help interpreting it. The monitoring work stopped at showing conditions. I can’t confirm any automatic change to physical controls in response to a reading.",
-              "The Upaj app work looked at how farmers found that information and whether they returned. The crop-health work went further into what happens when someone photographs a damaged leaf and waits for a diagnosis.",
-              "If I were writing those requirements again, I’d spell out what the system can observe, what it can reasonably conclude and who acts on the result."
+              "The Upaj app work looked at how farmers found that information and whether they returned. The crop-health work went further into what happens when someone photographs a damaged leaf and waits for a diagnosis."
             ],
             "mainMediaIds": []
           }
@@ -6085,7 +6089,8 @@
             }
           ]
         },
-        "workAnchor": "upaj-stack-title"
+        "workAnchor": "project-absolute-farm-os-iot-gis",
+        "reflection": "If I were writing those requirements again, I’d spell out what the system can observe, what it can reasonably conclude and who acts on the result."
       },
       "engagement": {
         "title": "Discuss a similar problem",
@@ -6098,7 +6103,7 @@
       "slug": "absolute-crop-health-ai",
       "companyId": "absolute",
       "title": "Making crop diagnosis usable in the field",
-      "summary": "A farmer can be standing beside a damaged leaf with no signal. We made it possible to take the photo offline and get a diagnosis when the phone reconnected.",
+      "summary": "A farmer might have to leave the field to get a signal. If we asked for a clearer photo then, they’d have to walk all the way back to the plant.",
       "role": "Product delivery across the farmer journey, with engineering, modelling and agronomy teams.",
       "period": "October 2021–November 2024",
       "order": 14,
@@ -6115,7 +6120,7 @@
           "id": "problem",
           "title": "The problem",
           "body": [
-            "The farmer might have to leave the field to get a signal. Asking for another photo later could mean a trip back to the plant. That made the quality of the first photo as much a product question for me as the diagnosis itself."
+            "That walk back is why I cared so much about the first photo. Even a good model would struggle with a blurry leaf, and the farmer might only have one chance to get the picture right."
           ],
           "group": "story"
         },
@@ -6305,7 +6310,7 @@
           "kind": "image",
           "src": "/work/workflows/absolute-crop-health-ai.svg",
           "alt": "Earlier broad reconstruction combining delivered capture and diagnosis with intended guidance and farmer advice; not a record of the full delivered flow.",
-          "caption": "Earlier broad workflow reconstruction. Its final advice stages describe intended extensions, not confirmed production delivery.",
+          "caption": "Earlier reconstruction showing the proposed advice steps after diagnosis.",
           "width": 1400,
           "height": 780,
           "provenance": {
@@ -6319,7 +6324,7 @@
           "kind": "image",
           "src": "/work/workflows/absolute-crop-health-ai-delivery.svg",
           "alt": "Delivered: offline leaf capture, compression and synchronisation after reconnection, then diagnosis. Separate intended extension: agronomy playbooks and conversational advice.",
-          "caption": "Reconstructed field workflow. Farmers received a diagnosis after reconnecting. Conversational advice was a proposed extension.",
+          "caption": "I reconstructed the steps we built. Crop guides and chat advice were proposals.",
           "width": 520,
           "height": 620,
           "provenance": {
@@ -6350,9 +6355,9 @@
       },
       "visualSummary": {
         "title": "Making crop diagnosis usable in the field",
-        "summary": "A farmer can be standing beside a damaged leaf with no signal. We made it possible to take the photo offline and get a diagnosis when the phone reconnected.",
+        "summary": "A farmer might have to leave the field to get a signal. If we asked for a clearer photo then, they’d have to walk all the way back to the plant.",
         "challenge": "A diagnosis product had to work where the farmer needed help, including on constrained phones with uneven connectivity. A crop label alone would not resolve the practical question of what to do next.",
-        "role": "I led the work on how farmers took photos and received results, alongside engineers, modelling specialists and agronomists. Conversational advice remained a plan.",
+        "role": "I worked with engineers, modelling specialists and agronomists so farmers could take a photo offline and get a diagnosis when their phone reconnected.",
         "decision": "Separate the moment of image capture from network availability, then distinguish delivered diagnosis from intended advisory extensions.",
         "impact": "Reported offline capture and diagnosis after reconnection, with 500K+ images across 14 crops; no diagnostic-quality result is established.",
         "workflow": {
@@ -6393,7 +6398,7 @@
               "capture-to-advice"
             ],
             "body": [
-              "We separated taking the picture from processing it. The phone could capture the leaf in the field and return the diagnosis once it reconnected. We had to consider processing time on a basic phone and how someone would find the answer and decide what to do next."
+              "We let the farmer take the photo first and left processing until the phone had a connection. I also had to think about the wait on a basic phone. Where would the farmer find the result later, and would they know what to do with it?"
             ],
             "mainMediaIds": [
               "workflow-diagram"
@@ -6418,7 +6423,7 @@
               "takeaway"
             ],
             "body": [
-              "For a future evaluation, I would compare the model’s answers with expert assessments for each crop, including poor-quality photographs. I would test when to request a new image and when to escalate uncertainty. Crop-specific playbooks and conversational guidance were planned extensions."
+              "I’d compare the model’s answers with an agronomist’s assessment for each crop, including photos taken in poor conditions. When the two disagree, I’d look at which cases need a new picture and which need an expert."
             ],
             "mainMediaIds": []
           }
@@ -6463,7 +6468,8 @@
             }
           ]
         },
-        "workAnchor": "project-absolute-crop-health-ai"
+        "workAnchor": "project-absolute-crop-health-ai",
+        "reflection": "The first thing I’d test in the field is whether someone can tell they need another photo while the leaf is still in front of them."
       },
       "engagement": {
         "title": "Discuss a similar problem",
@@ -7847,7 +7853,7 @@
       "slug": "urbankhet-farm-to-fork",
       "companyId": "urbankhet",
       "title": "UrbanKhet: the business behind a fresh-produce order",
-      "summary": "I started UrbanKhet with an idea for terrace gardens. It turned out people wanted the vegetables without having to grow them. I found our first 44 customers one by one.",
+      "summary": "I thought people wanted to grow vegetables on their terraces. They wanted the vegetables. I found our first 44 customers one by one.",
       "role": "Founder & Director",
       "period": "July 2019–September 2021",
       "order": 19,
@@ -7858,7 +7864,7 @@
           "id": "problem",
           "title": "From growing food to delivering it",
           "body": [
-            "That change took me from helping people grow food to working out how to get fresh vegetables to their door. Once someone picked a delivery day, we had to find the produce, pack it and get it there while it was still fresh."
+            "Once a family picked a delivery day, we had to get fresh produce to their door. How many orders could we take for a day when we didn’t yet know how much we could harvest?"
           ],
           "group": "story"
         },
@@ -8156,11 +8162,11 @@
           "title": "Original UrbanKhet storefront walkthrough",
           "mime": "video/mp4",
           "duration": "0:20",
-          "caption": "Watch how the original storefront turns produce into a selectable pack and a delivery plan. Historical 20-second silent excerpt.",
-          "transcript": "The recording shows the mobile homepage, delivery calendar, custom produce pack and a pack added to the cart. Storefront campaign artwork and design are credited to Studio Sorted. This excerpt shows ordering, not fulfilment performance; checkout, contact details and the business-account console are omitted.",
+          "caption": "The original UrbanKhet storefront",
+          "transcript": "From the mobile homepage, a shopper picks a delivery date, chooses vegetables and adds the pack to the cart.",
           "provenance": {
             "kind": "historical",
-            "label": "Original UrbanKhet storefront recording · date unrecorded"
+            "label": "Silent video"
           },
           "frame": "portrait"
         },
@@ -8363,7 +8369,7 @@
           "category": "illustration",
           "src": "/work/urbankhet/linkedin/khet-direct-launch.jpg",
           "alt": "Khet Direct launch poster with eight labelled subscription packs",
-          "caption": "Original Khet Direct launch artwork from UrbanKhet’s company post. Website and phone details are part of the historical artwork, not current ordering contacts.",
+          "caption": "Khet Direct’s eight-hour promise. The contact details are historical.",
           "width": 800,
           "height": 1000,
           "provenance": {
@@ -8379,7 +8385,7 @@
           "category": "illustration",
           "src": "/work/urbankhet/linkedin/sorted-packs-proposition.jpg",
           "alt": "Original UrbanKhet Sorted-Packs graphic showing curated vegetable combinations and proportions",
-          "caption": "Original Sorted-Packs value proposition: curated combinations, household proportions and doorstep delivery. Historical company marketing material.",
+          "caption": "Sorted-Packs sized for different households.",
           "width": 800,
           "height": 800,
           "provenance": {
@@ -8426,7 +8432,7 @@
         "The original company posts, June 2020 GUSEC interview and Startup Gujarat newsletter provide contemporary context. Team, customer, farmer and later operating figures come from founder career accounts.",
         "Customer totals have different periods and units; farmer reach is not active-supplier count. ₹1.2 crore has conflicting P&L/ARR labels, so no consolidated financial result is claimed. The 10% waste statement uses an asserted 35% industry comparator, not a before-and-after baseline.",
         "The October 2020 eight-hour delivery promise and later six-hour account are separately dated descriptions, not independently measured service performance.",
-        "The silent 20-second storefront excerpt omits checkout, contacts and the business-account console. Its recording date is unrecorded. The full recording remains private.",
+        "Studio Sorted designed the storefront campaign artwork. The original silent recording is undated. This 20-second excerpt shows ordering only and omits checkout, contacts and the business-account console. It cannot establish delivery performance. The full recording remains private.",
         "The LinkedIn farm cover is contextual company photography; its date, photographer, exact location and ownership are unrecorded. Original campaign and later editorial-art credits remain with the evidence."
       ],
       "featured": true,
@@ -8444,7 +8450,7 @@
       },
       "visualSummary": {
         "title": "UrbanKhet: fresh-produce orders and delivery",
-        "summary": "I started UrbanKhet with an idea for terrace gardens. It turned out people wanted the vegetables without having to grow them. I found our first 44 customers one by one.",
+        "summary": "I thought people wanted to grow vegetables on their terraces. They wanted the vegetables. I found our first 44 customers one by one.",
         "challenge": "A produce order depends on perishable supply and delivery.",
         "role": "I founded UrbanKhet, built the storefront and ran sourcing, delivery and the P&L.",
         "decision": "Move into produce supply and build the operating service around the order.",
@@ -8480,6 +8486,18 @@
         "resultsTitle": "The operating business",
         "decisionBeats": [
           {
+            "id": "delivery",
+            "title": "Working back from the delivery date",
+            "sectionIds": [
+              "delivery"
+            ],
+            "body": [
+              "I worked backwards from the calendar I’d put on the storefront. For every custom pack, we had to check the harvest, what we had in stock, how much we could pack and which route could reach that home.",
+              "I coordinated local distribution across Maharashtra and Gujarat, wrote procedures for the team and brought in business customers. Those customers included Marriott, BigBasket, Udaan and Ninjacart."
+            ],
+            "mainMediaIds": []
+          },
+          {
             "id": "decision",
             "title": "A family’s order and a hotel’s order",
             "sectionIds": [
@@ -8494,18 +8512,6 @@
               "urbankhet-linkedin-sorted-packs",
               "urbankhet-linkedin-khet-direct-launch"
             ]
-          },
-          {
-            "id": "delivery",
-            "title": "Working back from the delivery date",
-            "sectionIds": [
-              "delivery"
-            ],
-            "body": [
-              "In the recording you can pick vegetables, build a custom pack and choose a day on the calendar. I built the storefront around those choices. Behind each one was a question about the harvest, what we had in stock, how much we could pack and which route could reach that home.",
-              "I coordinated local distribution across Maharashtra and Gujarat, wrote procedures for the team and brought in business customers. Those customers included Marriott, BigBasket, Udaan and Ninjacart."
-            ],
-            "mainMediaIds": []
           }
         ],
         "supportingGroups": [
@@ -8572,7 +8578,8 @@
             "label": "The 15-day logistics rebuild and wind-down",
             "href": "/product/urbankhet-covid-pivot"
           }
-        ]
+        ],
+        "reflection": "If I ran UrbanKhet again, I’d look at what we earned on each delivery route as closely as I watched the number of orders going out."
       },
       "engagement": {
         "title": "When the customer promise depends on the operation",

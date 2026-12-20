@@ -24,7 +24,7 @@ export default function Header({ wordmarkOnly = true }: { wordmarkOnly?: boolean
     if (menuOpen && destination === pathname) menuButton.current?.focus();
   }
   return <header className={`${styles.header} no-print`} id="nav-header" onKeyDown={event => {
-    if (event.key === 'Escape' && menuOpen) { setMenuOpen(false); menuButton.current?.focus(); }
+    if (event.key === 'Escape' && menuOpen && !(event.target as HTMLElement).closest('dialog')) { setMenuOpen(false); menuButton.current?.focus(); }
   }}>
     <Link href="/" aria-label="Priyam Sameer — home" className={styles.identity} onClick={() => closeMenu('/')}>
       {!wordmarkOnly && <span className={styles.monogram} aria-hidden="true">ps.</span>}<span>Priyam Sameer</span>
@@ -35,10 +35,10 @@ export default function Header({ wordmarkOnly = true }: { wordmarkOnly?: boolean
         const active = item.path === '/' ? pathname === '/' : pathname === item.path || pathname.startsWith(`${item.path}/`);
         return <Link key={item.path} href={item.path} aria-current={active ? 'page' : undefined} onClick={() => closeMenu(item.path)}>{item.label}</Link>;
       })}
+      <div className={styles.headerActions}>
+        <CvDownload className={styles.cvButton} />
+        <ContactChooser className={styles.contactButton}><span className={styles.contactLong}>Contact Priyam</span><span className={styles.contactShort}>Contact</span> <span aria-hidden="true"><Icon name="arrow-up-right" /></span></ContactChooser>
+      </div>
     </nav>
-    <div className={styles.headerActions}>
-      <CvDownload className={styles.cvButton} />
-      <ContactChooser className={styles.contactButton}><span className={styles.contactLong}>Contact Priyam</span><span className={styles.contactShort}>Contact</span> <span aria-hidden="true"><Icon name="arrow-up-right" /></span></ContactChooser>
-    </div>
   </header>;
 }

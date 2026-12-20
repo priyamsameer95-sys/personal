@@ -25,7 +25,8 @@
     "Clipboard tries the native API, then user-initiated execCommand, then selects visible text without claiming a successful copy.",
     "Sandbox keyboard correction: Escape posts only the priyam-demo-close intent to the parent. The parent must verify event.source against the active iframe before closing.",
     "Mobile-only compatibility CSS at 600px and below preserves desktop styling while fitting the original controls and content within a phone viewport.",
-    "Publishing normalization: trailing whitespace removed; final newline normalized. No logic or layout change."
+    "Publishing normalization: trailing whitespace removed; final newline normalized. No logic or layout change.",
+    "Play starts the daily round immediately when embedded. Fit letter buttons on narrow screens and support typing and Backspace."
   ],
-  "indexSha256": "f5561fb201a33d5ba29a0605357c557a4cda28d78e19b38d04d726eebbb08c6c"
+  "indexSha256": "8f2cd3b269e6a9aba34575f9d7e9e2b54153959fa854fd30b41698ef0acde068"
 }

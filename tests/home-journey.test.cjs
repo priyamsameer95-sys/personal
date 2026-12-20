@@ -35,6 +35,10 @@ const home = load('app/page.tsx', {
   'next/link': link,
   '@/lib/work': { findCaseStudy: slug => registry.caseStudies.find(study => study.slug === slug) },
   '@/components/Header': Header,
+  '@/components/github/PlayShelf': load('components/github/PlayShelf.tsx', {
+    './play-shelf.module.css': css,
+    './DemoLauncher': load('components/github/DemoLauncher.tsx', { './demo.module.css': css }).default,
+  }).default,
   '@/components/Footer': load('components/Footer.tsx', { './site-chrome.module.css': css, './EmailContact': EmailContact }).default,
   '@/components/PublicShell': load('components/PublicShell.tsx', { '@/components/SiteAnalytics': () => null }).default,
   '@/components/BrandMarks': BrandMarks,
@@ -82,8 +86,8 @@ const descendant = (node, parent) => {
   for (let current = node.parent; current; current = current.parent) if (current === parent) return true;
   return false;
 };
-const delivered = ['urbankhet-farm-to-fork', 'absolute-crop-health-ai', 'absolute-silkroute-marketplace'];
-const exploration = ['cashkaro-eduloans-policy-workflow', 'cashkaro-lending-mcp-feedback'];
+const featured = ['urbankhet-farm-to-fork', 'absolute-crop-health-ai', 'cashkaro-eduloans-policy-workflow'];
+const exploration = ['cashkaro-lending-mcp-feedback'];
 
 test('the opening introduces curiosity and hands-on work without a repeated biography or project cards', () => {
   const heading = nodes.find(node => node.tag === 'h1');
@@ -137,9 +141,9 @@ test('the compact CV footer does not repeat its already complete contact record'
 });
 
 test('three questions lead to concrete answers, direct case links and visible evidence', () => {
-  const projects = delivered.map(project);
-  const assets = ['urbankhet-storefront-excerpt', 'crop-delivery-boundary', 'workflow-diagram'];
-  const answers = [/growers.*first 44 customers.*to their doors/, /photo offline.*Diagnosis.*reconnected/, /terms they negotiated.*payment and shipment.*\$100M in trade value.*nine months/];
+  const projects = featured.map(project);
+  const assets = ['urbankhet-storefront-excerpt', 'crop-delivery-boundary', 'eduloans-prototype-inspector'];
+  const answers = [/first 44 customers.*growers.*delivery routes/, /leave the field.*offline.*diagnosis.*reconnected/, /prototype.*13 missing thresholds.*five lenders.*reviewer.*evidence/];
   const selected = nodes.find(n => n.attributes.id === 'selected-work');
   let previous = selected.start;
   for (const [i, article] of projects.entries()) {
@@ -152,7 +156,7 @@ test('three questions lead to concrete answers, direct case links and visible ev
     assert.match(textContent(heading), /\?$/);
     assert.match(textContent(article), answers[i]);
     assert.equal(nodes.filter(n => n.tag === 'a' && descendant(n, article)).length, 1);
-    const media = mediaFor(delivered[i], assets[i]);
+    const media = mediaFor(featured[i], assets[i]);
     const asset = nodes.find(n => n.attributes.src === media.src && descendant(n, article));
     assert.ok(asset && asset.start > heading.end);
     assert.ok(existsSync(path.join(root, 'public', asset.attributes.src)));
@@ -178,30 +182,35 @@ test('three questions lead to concrete answers, direct case links and visible ev
       assert.equal(asset.tag, 'img');
       assert.equal(ancestor(asset, 'button').attributes['aria-haspopup'], 'dialog');
       assert.ok(Number(asset.attributes.width) && Number(asset.attributes.height));
-      assert.match(content(article), /<ol class="steps".*Open full diagram/);
-      assert.match(textContent(article), /reconstruct/i);
+      if (i === 1) {
+        assert.match(content(article), /<ol class="steps".*Open full diagram/);
+        assert.match(textContent(article), /reconstruct/i);
+      } else {
+        assert.match(textContent(article), /Original interaction prototype — sample data; scripted responses/);
+      }
     }
   }
-  assert.match(textContent(projects[1]), /chat feature was a proposal/);
+  assert.match(textContent(projects[1]), /proposed adding chat/);
   for (const slug of exploration) assert.ok(!html.includes('/product/' + slug));
-  for (const id of ['home-founder', 'home-agriculture', 'home-trade']) {
+  for (const id of ['home-founder', 'home-agriculture', 'home-lending']) {
     assert.ok(nodes.some(n => n.attributes.id === id && n.attributes.tabindex === '-1'), id);
   }
 });
 
-test('Scrambl and further work follow the three stories, with a direct route to College.money', () => {
-  const experiment = nodes.find(n => n.tag === 'a' && n.attributes.href === '/github#project-scrambl');
-  assert.ok(experiment && experiment.start > projectsEnd());
-  assert.match(textContent(experiment), /Try Scrambl/);
-  assert.match(textContent(ancestor(experiment, 'aside')), /word game.*date/);
-  const more = nodes.find(n => n.tag === 'nav' && n.attributes['aria-label'] === 'More from the portfolio');
-  assert.ok(more && more.start > experiment.end);
-  const lending = nodes.find(n => n.attributes.id === 'home-lending');
-  assert.ok(lending && lending.start > projectsEnd(), 'The original lending bookmark stays available after the featured work');
-  if (lending.tag === 'a') assert.equal(lending.attributes.href, '/product/cashkaro-college-money-education-loans');
-  else assert.equal(lending.attributes.tabindex, '-1', 'Keyboard focus follows the lending bookmark');
-  for (const href of ['/product', '/cv', '/github', '/product/cashkaro-college-money-education-loans']) {
-    assert.ok(nodes.some(n => n.tag === 'a' && n.attributes.href === href && descendant(n, more)), href);
+test('three hands-on experiments follow the stories with links to the full portfolio', () => {
+  const shelf = nodes.find(n => n.attributes.id === 'experiments');
+  assert.ok(shelf && shelf.start > projectsEnd());
+  assert.match(textContent(shelf), /Things I couldn’t leave alone.*Play Scrambl.*TV Surf.*Colour Palette.*Shuffle colours/);
+  assert.equal(nodes.filter(n => descendant(n, shelf) && n.attributes['aria-label']?.startsWith('Copy #')).length, 5);
+  const tv = nodes.find(n => descendant(n, shelf) && n.attributes['aria-label'] === 'TV Surf channel controls');
+  assert.ok(tv && tv.attributes.role === 'group');
+  assert.equal(nodes.filter(n => descendant(n, tv) && n.tag === 'button').length, 2);
+  assert.match(textContent(shelf), /Simulated channels. No video playback/);
+  const trade = nodes.find(n => n.attributes.id === 'home-trade');
+  assert.equal(trade.attributes.href, '/product/absolute-silkroute-marketplace');
+  assert.ok(trade.start > projectsEnd() && trade.end < shelf.start);
+  for (const href of ['/product', '/cv', '/github', '/art']) {
+    assert.ok(nodes.some(n => n.tag === 'a' && n.attributes.href === href && n.start > projectsEnd() && ancestor(n, 'main')), href);
   }
 });
 
@@ -227,5 +236,5 @@ test('the hero shows a full original painting and the shared footer offers direc
 });
 
 function projectsEnd() {
-  return Math.max(...delivered.map(slug => project(slug).end));
+  return Math.max(...featured.map(slug => project(slug).end));
 }

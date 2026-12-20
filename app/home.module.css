@@ -27,12 +27,12 @@
 .decision figure > button { border: 0; }
 .decision figure > video { display: block; width: min(100%, 13rem); height: auto; max-height: none; aspect-ratio: 332 / 720; margin-inline: auto; }
 .decision figure:has(video) figcaption { max-width: 34ch; margin-inline: auto; }
-.tradeResult strong { font-weight: 600; }
 .caseLink { display: inline-flex; align-items: center; gap: .7rem; min-height: 44px; color: var(--ink); font-size: 1.0625rem; text-decoration: underline; text-underline-offset: .3em; }
-.caseLink svg { transition: transform 180ms ease-out; }
+.caseLink svg { flex-shrink: 0; transition: transform 180ms ease-out; }
 .caseLink:is(:hover, :focus-visible) svg { transform: translateX(.25rem); }
-.experiment { border-block: 1px solid var(--rule); padding-block: clamp(2rem, 5vw, 4rem); }
-.experiment p { max-width: 45ch; margin: 0 0 1.25rem; font: italic clamp(1.6rem, 3vw, 2.5rem)/1.25 var(--font-editorial); letter-spacing: -.025em; text-wrap: pretty; }
+.selected > .next { border-top: 1px solid var(--rule); padding-block: 1.25rem; }
+.experiment { border-top: 1px solid var(--rule); padding-top: var(--section-space); }
+.experiment > h2 { margin: 0 0 2rem; font: 500 clamp(2.2rem, 4.5vw, 4rem)/1.1 var(--font-editorial); letter-spacing: -.035em; text-wrap: balance; }
 .next { display: flex; flex-wrap: wrap; gap: .5rem 2.5rem; padding-top: 1.5rem; }
 .next .caseLink:first-child { font-weight: 600; }
 @media (max-width: 840px) {
@@ -47,7 +47,7 @@
   .location span + span::before { margin-inline: .5rem; }
 }
 @media (max-width: 600px) {
- .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: end; gap: 1.75rem 1rem; min-height: calc(100svh - 10rem); padding: 1.5rem 0 1.5rem; }
+ .hero { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); grid-template-rows: auto auto; align-content: center; gap: clamp(1.5rem, 4svh, 2.5rem) 1rem; min-height: calc(100svh - 6rem); padding: 1.5rem 0; }
  .introduction { grid-column: 1 / -1; }
  .pitch { margin-bottom: .875rem; font-size: clamp(1rem, 4.5vw, 1.125rem); }
  .hero h1 { margin: 0 0 1.25rem; font-size: clamp(2.5rem, 13.7vw, 5rem); line-height: 1.03; }
@@ -55,7 +55,7 @@
  .painting img { box-shadow: 5px 5px 0 var(--colour-lime); }
  .personalArt figcaption { display: block; margin-top: .5rem; font-size: .9375rem; line-height: 1.5; }
  .personalArt figcaption span { display: block; }
- .location { grid-column: 1; grid-row: 2; align-self: end; display: grid; gap: .75rem; line-height: 1.35; padding-bottom: .25rem; }
+ .location { grid-column: 1; grid-row: 2; align-self: center; display: grid; gap: .75rem; line-height: 1.35; padding-bottom: .25rem; }
  .location span + span::before { content: none; }
  .location strong { display: block; }
  .next { display: grid; justify-items: start; }

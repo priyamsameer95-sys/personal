@@ -53,6 +53,7 @@
 .sourceLinks a, .mediaSource { display: inline-flex; align-items: center; gap: .45rem; min-height: var(--target-size); max-width: 100%; text-underline-offset: .25em; overflow-wrap: anywhere; }
 .resultsSection, .evidenceSection { padding: clamp(2.25rem, 4vw, 3.5rem) 0; border-top: 1px solid var(--rule); }
 .resultsSection { margin-top: 1.5rem; }
+.reflection { max-width: 46ch; margin: clamp(1.5rem, 4vw, 2.75rem) 0 0; font: italic clamp(1.375rem, 2.2vw, 1.875rem)/1.35 var(--font-editorial); letter-spacing: -.015em; text-wrap: pretty; }
 .caseCharts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 2rem; margin: 2rem 0; }
 .caseCharts > :only-child { grid-column: 1 / -1; width: 100%; }
 .outcomes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.5rem 2rem; margin: 2rem 0; }
@@ -116,8 +117,7 @@
 .provenance { display: block; margin-top: .3rem; }
 .video { display: block; width: 100%; max-height: 36rem; aspect-ratio: 16 / 9; object-fit: contain; background: var(--ink); border-radius: .2rem; }
 .portraitVideo { width: min(100%, 17rem); height: auto; max-height: none; aspect-ratio: 332 / 720; object-fit: cover; margin-inline: auto; }
-.videoDescription { max-width: 75ch; margin: 1rem 0; font-size: 1rem; line-height: 1.75; white-space: pre-line; }
-.videoDescription > span { display: block; margin-bottom: .35rem; font-weight: 550; }
+.videoDescription { max-width: 65ch; margin: .75rem 0 0; font-size: 1rem; line-height: 1.6; white-space: pre-line; }
 .imageDialog { width: min(84rem, calc(100vw - 2rem)); max-width: none; max-height: calc(100dvh - 2rem); padding: 0; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: .4rem; overflow: hidden; overscroll-behavior: contain; }
 .imageDialog::backdrop { background: rgb(23 23 23 / 72%); }
 .dialogLayout { display: flex; flex-direction: column; height: calc(100dvh - 2rem); max-height: calc(100dvh - 2rem); }

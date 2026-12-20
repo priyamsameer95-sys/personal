@@ -60,3 +60,10 @@
   .directory li { grid-template-columns: minmax(0, 1fr); padding-bottom: 1rem; }
   .thumbnails { gap: .5rem; }
 }
+
+@media (max-width: 36rem) {
+  .index { gap: .25rem .8rem; padding-block: .75rem 1.25rem; }
+  .index button, .index a { font-size: .9375rem; gap: .25rem; }
+  .index button { padding-inline: .6rem; }
+  .index button svg { display: none; }
+}

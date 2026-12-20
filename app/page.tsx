@@ -7,6 +7,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PublicShell from '@/components/PublicShell';
 import Media from '@/components/work/Media';
+import PlayShelf from '@/components/github/PlayShelf';
 import HomeMotion from '@/components/HomeMotion';
 import styles from './home.module.css';
 import { pageMetadata, profileStructuredData, serializeJsonLd } from '@/lib/seo';
@@ -20,7 +21,7 @@ function asset(slug: string, id: string): CaseStudyMedia | undefined {
 
 export default function HomePage() {
   const storefront = asset('urbankhet-farm-to-fork', 'urbankhet-storefront-excerpt');
-  const silkRoute = asset('absolute-silkroute-marketplace', 'workflow-diagram');
+  const inspector = asset('cashkaro-eduloans-policy-workflow', 'eduloans-prototype-inspector');
   const crop = asset('absolute-crop-health-ai', 'crop-delivery-boundary');
   return <PublicShell>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(profileStructuredData('/', title, description)) }} />
@@ -48,42 +49,44 @@ export default function HomePage() {
           <div>
             <p className={styles.byline}>UrbanKhet <span>Founder</span></p>
             <h3 id="founder-title">Did people want a terrace garden or just the vegetables?</h3>
-            <p>I started with an idea for growing food on rooftops. I ended up finding growers, signing up our first 44 customers myself and figuring out how to get fresh produce to their doors.</p>
+            <p>I started UrbanKhet to help people grow food on their rooftops. People kept asking if we could just deliver the vegetables. I signed up our first 44 customers myself, found growers and worked out the delivery routes.</p>
             <Link href="/product/urbankhet-farm-to-fork" className={styles.caseLink}>How I built UrbanKhet <Icon name="arrow-right" /></Link>
           </div>
-          {storefront && <Media media={{ ...storefront, caption: 'On our original storefront, you could pick a pack and a delivery date.' }} compact />}
+          {storefront && <Media media={{ ...storefront, caption: 'Choosing a pack and delivery day on our original storefront' }} compact />}
         </article>
         <article id="home-agriculture" tabIndex={-1} className={styles.decision} aria-labelledby="crop-title">
           <div>
             <p className={styles.byline}>Crop-health AI <span>Absolute</span></p>
-            <h3 id="crop-title">What if the sick plant is in a field with no signal?</h3>
-            <p>The best time to photograph a leaf is when you’re standing next to it. I worked with engineers and agronomists so farmers could take the photo offline. Diagnosis could wait until the phone reconnected.</p>
+            <h3 id="crop-title">What if asking for another photograph meant walking back to the field?</h3>
+            <p>A farmer might have to leave the field to get a signal. That made the first photo matter. I worked with engineers and agronomists so farmers could photograph a leaf offline and get a diagnosis once the phone reconnected.</p>
             <Link href="/product/absolute-crop-health-ai" className={styles.caseLink}>Follow a leaf photo <Icon name="arrow-right" /></Link>
           </div>
-          {crop && <Media media={{ ...crop, caption: 'I’ve reconstructed the steps here. The chat feature was a proposal.' }} compact />}
+          {crop && <Media media={{ ...crop, caption: 'My reconstruction of the field workflow. We proposed adding chat later.' }} compact />}
         </article>
-        <article id="home-trade" tabIndex={-1} className={styles.decision} aria-labelledby="silkroute-title">
+        <article id="home-lending" tabIndex={-1} className={styles.decision} aria-labelledby="loans-title">
           <div>
-            <p className={styles.byline}>SilkRoute <span>Absolute</span></p>
-            <h3 id="silkroute-title">Why would a trader want to talk before checking out?</h3>
-            <p>Talking to traders taught me how much of a deal gets settled after someone sees the price. I made sure the terms they negotiated stayed with the order through payment and shipment.</p>
-            <p className={styles.tradeResult}>SilkRoute reported <strong>$100M in trade value</strong> across the marketplace in nine months.</p>
-            <Link href="/product/absolute-silkroute-marketplace" className={styles.caseLink}>Follow a SilkRoute trade <Icon name="arrow-right" /></Link>
+            <p className={styles.byline}>EduLoans <span>CashKaro · Prototype</span></p>
+            <h3 id="loans-title">What should an intelligent system do when it doesn’t know enough?</h3>
+            <p>While building a prototype to match students with lenders, I found 13 missing thresholds across five lenders. I put those matches on hold. A reviewer had to check the evidence before we could use those rules.</p>
+            <Link href="/product/cashkaro-eduloans-policy-workflow" className={styles.caseLink}>Inside the review prototype <Icon name="arrow-right" /></Link>
           </div>
-          {silkRoute && <Media media={{ ...silkRoute, caption: 'A reconstruction of how a trade went from listing to settlement.' }} compact />}
+          {inspector && <Media media={{ ...inspector, caption: 'Original interaction prototype — sample data; scripted responses.' }} compact />}
         </article>
+        <nav aria-label="More work" className={styles.next}>
+          <Link href="/product" className={styles.caseLink}>Explore my work <Icon name="arrow-right" /></Link>
+          <Link id="home-trade" href="/product/absolute-silkroute-marketplace" className={styles.caseLink}>Follow a SilkRoute trade <Icon name="arrow-right" /></Link>
+          <Link href="/cv" className={styles.caseLink}>Experience <Icon name="arrow-right" /></Link>
+        </nav>
       </section>
 
-      <aside className={styles.experiment}>
-        <p>Could two friends play the same word game every day without sharing a code? I used the date.</p>
-        <Link href="/github#project-scrambl" className={styles.caseLink}>Try Scrambl <Icon name="arrow-right" /></Link>
-      </aside>
-      <nav aria-label="More from the portfolio" className={styles.next}>
-        <Link href="/product" className={styles.caseLink}>More of my work <Icon name="arrow-right" /></Link>
-        <Link href="/cv" className={styles.caseLink}>Experience <Icon name="arrow-right" /></Link>
-        <Link href="/github" className={styles.caseLink}>Experiments <Icon name="arrow-right" /></Link>
-        <Link id="home-lending" href="/product/cashkaro-college-money-education-loans" className={styles.caseLink}>Lending at College.money <Icon name="arrow-right" /></Link>
-      </nav>
+      <section className={styles.experiment} id="experiments" aria-labelledby="experiments-title">
+        <h2 id="experiments-title">Things I couldn’t leave alone.</h2>
+        <PlayShelf />
+        <nav aria-label="More from the portfolio" className={styles.next}>
+          <Link href="/github" className={styles.caseLink}>All my experiments <Icon name="arrow-right" /></Link>
+          <Link href="/art" className={styles.caseLink}>My paintings <Icon name="arrow-right" /></Link>
+        </nav>
+      </section>
     </HomeMotion></main>
     <Footer />
   </PublicShell>;

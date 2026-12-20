@@ -225,7 +225,9 @@ test('Experience has a brief opening, three useful jumps and a company-versus-co
   const html = experienceHtml();
   const introduction = html.match(/<header class="introduction">([\s\S]*?)<\/header>/)?.[1];
   assert.ok(introduction);
-  assert.doesNotMatch(introduction, /Priyam Sameer<\/h1>|mailto:|tel:|Copy email|LinkedIn|<p\b|<button\b/);
+  assert.doesNotMatch(introduction, /Priyam Sameer<\/h1>|mailto:|tel:|Copy email|LinkedIn|<button\b/);
+  assert.match(introduction, /I founded .*UrbanKhet.*Absolute.*farmers and traders.*CashKaro/);
+  for (const id of ['urbankhet','absolute','cashkaro']) assert.ok(introduction.includes(`href="#${id}"`));
   assert.equal(occurrences(html, 'aria-label="Get CV — PDF, email required"'), 1, 'Only one extra trigger beyond the site header');
   assert.ok(html.indexOf('class="cvAction"') > html.indexOf('id="skills"'));
   assert.match(html, /href="\/privacy" class="caseLink">How I use your email/);

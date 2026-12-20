@@ -90,7 +90,7 @@ export default function CaseStudy({ study }: { study: CaseStudyData }) {
     return !(numbers.length && chartValues.some(values => numbers.every(number => values.includes(number))));
   });
   const resultParagraphs = study.workType === 'creative' || presentation.format === 'archive' ? [] : results.flatMap(section => section.body);
-  const hasResults = resultParagraphs.length || shownOutcomes.length || study.visualSummary?.charts?.length;
+  const hasResults = resultParagraphs.length || shownOutcomes.length || study.visualSummary?.charts?.length || presentation.reflection;
   const related = relatedCaseStudies(study).filter(item =>
     study.relatedSlugs?.includes(item.slug) && !presentation.links?.some(link => link.href === `/product/${item.slug}`)
   ).slice(0, 2);
@@ -131,6 +131,7 @@ export default function CaseStudy({ study }: { study: CaseStudyData }) {
       {!!hasResults && <section id="responsibility-and-results" className={styles.resultsSection} aria-labelledby="outcomes-title" data-case-section>{results.map(section => <SectionAnchors key={section.id} section={section} />)}<h2 id="outcomes-title" data-case-heading tabIndex={-1}>{resultsTitle}</h2><div className={styles.chapterText}>{paragraphs(resultParagraphs).map(text => <p key={text}>{text}</p>)}</div>
         {!!study.visualSummary?.charts?.length && <div className={styles.caseCharts}>{study.visualSummary.charts.map(chart => <Chart key={chart.id} chart={chart} />)}</div>}
         {!!shownOutcomes.length && <dl className={styles.outcomes}>{shownOutcomes.map((outcome,index) => <div key={index}><dt>{outcome.label}</dt>{outcome.value && <dd className={styles.outcomeValue}>{outcome.value}</dd>}{outcome.detail && <dd className={styles.outcomeDetail}>{outcome.detail}</dd>}</div>)}</dl>}
+        {presentation.reflection && <p className={styles.reflection}>{presentation.reflection}</p>}
       </section>}
       {!hasResults && results.map(section => <SectionAnchors key={section.id} section={section} />)}
       {!hasResults && <span id="responsibility-and-results" className={styles.anchorAlias}><span id="outcomes-title" /></span>}

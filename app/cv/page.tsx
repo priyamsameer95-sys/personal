@@ -53,6 +53,7 @@ export default function ExperiencePage() {
     <main id="main-content" className={styles.document}>
       <header className={styles.introduction}>
         <h1>Experience.</h1>
+        <p className={styles.careerIntro}>I founded <a href="#urbankhet">UrbanKhet</a> to bring fresh produce to people’s doors. At <a href="#absolute">Absolute</a>, I built tools for farmers and traders. Today I lead lending at <a href="#cashkaro">CashKaro</a>.</p>
         <nav className={styles.pageNav} aria-label="On this page">
           <a href="#career">Career</a>
           <a href="#background">Background</a>

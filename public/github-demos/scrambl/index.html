@@ -36,8 +36,8 @@
         .timer.danger { color: var(--red); }
 
         /* Letter Tiles */
-        .tiles { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; padding: 16px 0; }
-        .tile { width: 52px; height: 58px; background: var(--card); border: 2px solid var(--border); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 800; text-transform: uppercase; cursor: pointer; transition: all 0.15s; user-select: none; -webkit-user-select: none; }
+        .tiles { width: 100%; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; padding: 16px 0; }
+        .tile { width: min(52px, calc((100% - 24px) / 5)); color: inherit; padding: 0; height: 58px; background: var(--card); border: 2px solid var(--border); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 800; text-transform: uppercase; cursor: pointer; transition: all 0.15s; user-select: none; -webkit-user-select: none; }
         .tile:hover { border-color: var(--accent); transform: translateY(-2px); }
         .tile.selected { background: var(--accent); color: #fff; border-color: var(--accent); transform: scale(0.92); }
         .tile.correct { background: var(--green); color: #fff; border-color: var(--green); }
@@ -325,6 +325,8 @@ window.onload = function () {
     const rng = mulberry32(todaySeed());
     const shuffled = seededShuffle(WORDS, rng);
     todaysWords = shuffled.slice(0, GAME_LENGTH);
+    // The portfolio's Play button already opted into this timed round.
+    if (window.parent !== window) startGame();
 };
 
 // ═══════════════════════════════════════
@@ -398,8 +400,9 @@ function renderTiles() {
     const area = document.getElementById('tiles-area');
     area.innerHTML = '';
     scrambledLetters.forEach(function (letter, i) {
-        const div = document.createElement('div');
+        const div = document.createElement('button');
         div.className = 'tile';
+        div.disabled = selectedLetters.includes(i);
         div.textContent = letter;
         div.dataset.index = i;
         if (selectedLetters.includes(i)) div.classList.add('selected');
@@ -460,7 +463,21 @@ function updateTimerDisplay() {
 // ═══════════════════════════════════════
 //  INTERACTION
 // ═══════════════════════════════════════
+document.addEventListener('keydown', function (event) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
+    if (!document.getElementById('play-screen').classList.contains('active')) return;
+    if (event.key === 'Backspace' && selectedLetters.length) {
+        event.preventDefault();
+        deselectLetter(selectedLetters.length - 1);
+    } else if (/^[a-z]$/i.test(event.key)) {
+        const index = scrambledLetters.findIndex((letter, i) =>
+            letter === event.key.toLowerCase() && !selectedLetters.includes(i));
+        if (index >= 0) selectLetter(index);
+    }
+});
+
 function selectLetter(tileIndex) {
+    if (results.length > currentIndex) return;
     if (selectedLetters.includes(tileIndex)) return;
     selectedLetters.push(tileIndex);
     renderTiles();

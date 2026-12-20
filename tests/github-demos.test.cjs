@@ -205,3 +205,38 @@ test('TV Surf shows the selected channel on load and after keyboard or button ch
   assert.equal(fields.channel.textContent, 'Nature');
   assert.match(fields.selection.textContent, /Clip [12] of 2 · Start [0-4]:[0-5]\d/);
 });
+
+test('the Scrambl launcher opens a playable timed round immediately while standalone visits wait', () => {
+  const page = fs.readFileSync(path.join(demoRoot, 'scrambl', 'index.html'), 'utf8');
+  const engine = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].find(([, script]) => script.includes('function startGame()'))[1];
+  const nodes = new Map();
+  const createElement = () => {
+    const classes = new Set();
+    return { dataset: {}, appendChild() {}, classList: {
+      add: name => classes.add(name), remove: name => classes.delete(name), contains: name => classes.has(name),
+    } };
+  };
+  function getElementById(id) {
+    if (!nodes.has(id)) nodes.set(id, createElement());
+    return nodes.get(id);
+  }
+  let type;
+  const window = {};
+  window.parent = window;
+  const context = vm.createContext({
+    document: { createElement, getElementById, querySelectorAll: () => [], addEventListener(name, handler) { if (name === 'keydown') type = handler; } },
+    window, clearInterval() {}, setInterval() {}, setTimeout() {},
+  });
+  vm.runInContext(engine, context);
+  window.onload();
+  assert.equal(nodes.has('timer-display'), false);
+  window.parent = {};
+  window.onload();
+  assert.ok(getElementById('play-screen').classList.contains('active'));
+  assert.equal(getElementById('timer-display').textContent, '0:10');
+  const word = vm.runInContext('todaysWords[0]', context);
+  type({ key: word[0] });
+  type({ key: 'Backspace', preventDefault() {} });
+  for (const key of word) type({ key });
+  assert.equal(vm.runInContext('score', context), 1);
+});

@@ -22,7 +22,7 @@ function fixture(fetcher, options = {}) {
       if (id === 'next/link') return ({ children, ...props }) => createElement('a', props, children);
       if (id === '@/components/PublicShell') return ({ children }) => createElement('div', null, children);
       if (id === '@/components/work/Media') return load('components/work/Media.tsx');
-      if (id === '@/components/github/DemoLauncher') return load('components/github/DemoLauncher.tsx');
+      if (id === '@/components/github/DemoLauncher' || id === './DemoLauncher') return load('components/github/DemoLauncher.tsx');
       if (id.startsWith('@/components/')) return () => null;
       if (id.startsWith('@/')) return load(id.slice(2) + (id.endsWith('.json') ? '' : '.ts'));
       return require(id);
@@ -442,4 +442,21 @@ test('new public code has stable links without publishing remote descriptions as
     assert.ok(html.includes(`href="https://github.com/${snapshot.owner}/${name}"`));
     assert.ok(html.includes(`id="project-repository-${name}"`));
   }
+});
+
+test('Home has three hands-on questions with a single timed launch, an inline remote and five copyable colours', () => {
+  const Shelf = fixture().load('components/github/PlayShelf.tsx').default;
+  const html = renderToStaticMarkup(createElement(Shelf));
+  assert.match(html, /Could two friends play the same puzzle without sharing a code\?/);
+  assert.match(html, /Why do I enjoy stumbling into a show halfway through\?/);
+  assert.match(html, /What colours would I never think to put together\?/);
+  assert.match(html, /data-analytics-id="demo:scrambl"/);
+  assert.doesNotMatch(html, /src="\/github-demos\/scrambl/);
+  assert.match(html, /aria-label="TV Surf channel controls"/);
+  assert.match(html, /aria-label="Previous channel"/);
+  assert.match(html, /aria-label="Next channel"/);
+  assert.doesNotMatch(html, /<iframe/);
+  assert.match(html, /Simulated channels. No video playback/);
+  assert.equal(html.match(/aria-label="Copy #[0-9A-F]{6}"/g).length, 5);
+  assert.match(html, /Shuffle colours/);
 });

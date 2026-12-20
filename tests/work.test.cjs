@@ -821,3 +821,24 @@ test('case guides link to real public chapters, and page headers return to exact
     if (item.id === 'rainfall-grid-insurance') assert.match(main, /4 cells[\s\S]+25 cells/);
   }
 });
+
+test('featured cases show the situation up front and close with a personal reflection before sources', () => {
+  const data = JSON.parse(readFileSync(path.join(root, 'content/work/case-studies.json'), 'utf8'));
+  const Main = caseRenderer(data);
+  const openings = {
+    'crop-health-ai': /walk all the way back/,
+    'silkroute-marketplace': /brokers and messages/,
+    'eduloans-policy-workflow': /13 missing thresholds/,
+    'urbankhet-farm-to-fork': /first 44 customers/,
+  };
+  for (const [id, opening] of Object.entries(openings)) {
+    const item = data.caseStudies.find(entry => entry.id === id);
+    const main = renderToStaticMarkup(createElement(Main, { study: item }));
+    const media = main.indexOf('id="product-reference"');
+    assert.ok(media > 0, id);
+    assert.match(main.slice(0, media), opening);
+    assert.ok(item.presentation.reflection, id);
+    const reflection = main.indexOf(escaped(item.presentation.reflection));
+    assert.ok(reflection > main.indexOf('id="responsibility-and-results"') && reflection < main.indexOf('id="case-sources"'), id);
+  }
+});

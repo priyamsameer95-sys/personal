@@ -1,0 +1,72 @@
+.shelf {
+  display: grid;
+  gap: 2rem;
+}
+.shelf > section {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: .8rem;
+  min-width: 0;
+  border-top: 1px solid var(--rule);
+  padding-top: 1.4rem;
+}
+.shelf h3 { margin: 0; font-size: 1.4rem; line-height: 1.2; letter-spacing: -.035em; }
+.shelf > section > p { margin: 0; font-size: 1.0625rem; line-height: 1.45; text-wrap: pretty; }
+.shelf > section > .note { font-size: .9375rem; color: var(--muted); }
+.letters, .swatches, .remote { width: 100%; border-radius: 8px; margin-top: .5rem; }
+.letters, .swatches { display: flex; height: 5.5rem; }
+.letters { gap: .35rem; align-items: center; justify-content: center; background: var(--paper-soft); }
+.letters span {
+  display: grid; place-items: center; width: min(19%, 3rem); aspect-ratio: 1;
+  font-size: 1.5rem; font-weight: 600; color: var(--ink); background: var(--paper);
+  border: 1px solid var(--rule); border-bottom-width: 3px; border-radius: 6px;
+}
+.round { position: relative; }
+/* A tap on the tiles and the labelled button starts the same round. */
+.round > button:active { transform: none; }
+.round > button::after { content: ""; position: absolute; inset: 0; }
+.letters span:nth-child(2) { transform: rotate(-8deg); background: #FFCC50; }
+.remote {
+  display: grid; align-content: center; justify-items: center; gap: .875rem;
+  min-height: 11rem; padding: .75rem; color: white; font: 1rem/1.25 monospace; text-align: center;
+}
+.remote span { color: #9cfdb2; font-weight: 600; }
+.remote strong { display: block; font-size: 1.5rem; margin: .25rem 0; }
+.remote button {
+  min-width: 4.75rem; min-height: 46px; padding: .5rem; border: 0;
+  background: #9cfdb2; color: #111; font: inherit; font-weight: 600;
+}
+.remote button + button { margin-left: .75rem; }
+.remote button:active { background: white; }
+.remote button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.swatches { overflow: hidden; outline: 1px solid rgb(0 0 0 / 12%); }
+.swatches button { flex: 1; cursor: copy; padding: 0; border: 0; min-width: 44px; }
+.swatches button:focus-visible { outline: 3px solid #fff; outline-offset: -5px; box-shadow: inset 0 0 0 8px #111; }
+.shuffle {
+  padding: .6rem 1rem; min-height: 46px; border: 1px solid var(--ink);
+  background: transparent; border-radius: 8px; font: inherit; font-size: 1rem;
+  color: var(--ink); cursor: pointer;
+}
+.shuffle:hover { background: var(--paper-soft); }
+@media (hover:hover) { .swatches button:hover { flex-grow: 1.4; } }
+@media (prefers-reduced-motion:no-preference) {
+  .remote { transition: background-color .2s ease; }
+  .swatches button { transition: flex-grow .2s ease; }
+  .letters span { transition: transform .2s ease; }
+  .round:is(:hover, :focus-within) .letters span:first-child { transform: translateX(calc(100% + .35rem)); }
+  .round:is(:hover, :focus-within) .letters span:nth-child(2) { transform: translateX(calc(-100% - .35rem)); }
+  .shuffle:active { transform: scale(.98); }
+}
+@media (min-width: 38rem) and (max-width: 53.99rem) {
+  .shelf > section { grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+  .shelf h3, .shelf > section > p:first-of-type { grid-column: 1; }
+  .shelf > section > p:first-of-type { grid-row: 2 / 4; }
+  .letters, .swatches, .remote { grid-column: 2; grid-row: 1; margin: 0; }
+  .shelf > section > .note, .shelf > section > button { grid-column: 2; }
+}
+@media (min-width: 54rem) {
+  .shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem clamp(1.5rem, 3vw, 3.5rem); }
+  .shelf > section { grid-row: span 5; grid-template-rows: subgrid; }
+  .remote { grid-row: span 2; height: calc(100% - .5rem); min-height: 11rem; }
+}
