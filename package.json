@@ -12,7 +12,7 @@
     "test": "node --test tests/*.test.cjs"
   },
   "dependencies": {
-    "@uiw/react-md-editor": "^4.1.1",
+    "@uiw/react-md-editor": "^4.2.7",
     "@vercel/blob": "^2.4.0",
     "@vercel/postgres": "^0.10.0",
     "next": "15.5.28",
@@ -20,7 +20,7 @@
     "pdf-parse": "^2.4.5",
     "react": "^18",
     "react-dom": "^18",
-    "sharp": "0.35.5"
+    "sharp": "0.35.6"
   },
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.13",
@@ -30,7 +30,7 @@
     "dotenv": "^17.4.2",
     "eslint": "^8",
     "eslint-config-next": "15.5.28",
-    "postcss": "8.5.23",
+    "postcss": "8.5.35",
     "tailwindcss": "^3.4.1",
     "typescript": "^5"
   },
